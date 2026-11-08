@@ -2,7 +2,7 @@
 id: SPEC-032
 title: Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu
 version: 1
-status: approved
+status: implemented
 features: [F1, F2, F3]   # PRD mục 11: cổng quy trình, áp cho mọi tính năng
 owns: [scripts/lib/lock.mjs, scripts/spec.mjs, scripts/trace.mjs, scripts/scope.mjs, specs/locks/**, specs/SPEC-014-story-mode.md, tests/spec-014/story.test.mjs, tests/tooling/bug-001.test.mjs, AGENTS.md, CLAUDE.md, README.md, specs/README.md]
 owner: anh Son
