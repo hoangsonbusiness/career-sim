@@ -321,11 +321,28 @@ Chọn cách **tarball chính thức vào `~/opt`** (không snap, không PPA) �
 
 Kết quả: xuất GLB bằng `bpy.ops.export_scene.gltf(export_format="GLB", export_apply=True)` chạy được không cần màn hình; file 1 944 B, 1 mesh, 1 primitive, đọc lại chunk JSON hợp lệ. Tức **B2 khả thi về mặt công cụ** — chưa chứng minh được gì về chất lượng model hay hiệu năng.
 
-### Chưa cài: gltfpack
+### gltfpack đã cài (binary phát hành, không dùng bản npm)
 
-`gltfpack` (bước nén/gộp mesh của pipeline) **chưa có** trên máy. Hai đường, chưa chọn:
+Chọn **binary phát hành** vì bản npm không nén được texture (`-tc`/`-tw`), mà KTX2 nằm trong ngân sách ADR-009.
 
-1. `npm i -D gltfpack` (bản npm hiện là **1.3.0**) — nhẹ, ghim theo `package-lock`, nhưng theo README của meshoptimizer thì **bản npm không hỗ trợ nén texture** (`-tc`/`-tw`), mà texture KTX2 là một phần ngân sách của ADR-009.
-2. Tải binary phát hành của meshoptimizer vào `~/opt/gltfpack` — hỗ trợ đầy đủ kể cả nén texture, nhưng phải tự ghim phiên bản và ghi sha256 như Blender ở trên.
+| Mục | Giá trị |
+|---|---|
+| Đường dẫn | `~/opt/gltfpack/gltfpack` |
+| Phiên bản | `gltfpack 1.3` (release tag `v1.3` của `zeux/meshoptimizer`) |
+| Nguồn | `https://github.com/zeux/meshoptimizer/releases/download/v1.3/gltfpack-ubuntu.zip` (1 977 681 B) |
+| SHA-256 | `0666d9dc40d60fe5b9a45f3fc24f8e6ca87112974bd5de9ca57152aa13d06017` — **em tự tính**; release này **không công bố** file checksum, nên đây chỉ là dấu vân tay để phát hiện đổi file, không phải chữ ký của tác giả |
+| Giấy phép | MIT (README của `gltfpack` và của meshoptimizer) |
 
-Quyết định này thuộc `SPEC-036` (B2), cùng với ngân sách model và điều kiện dừng.
+### Đo nén thật trên asset của repo (`gltfpack -cc -tc -kn`)
+
+| File | Trước | Sau | Giảm | Primitive | Ghi chú |
+|---|---|---|---|---|---|
+| `kenney-furniture/desk.glb` | 15 048 B | **4 820 B** | **68 %** | 3 → 3 | không có texture |
+| `kenney-mini/male-a.glb` | 246 916 B | **74 064 B** | **70 %** | 2 → 2 | 32 animation giữ nguyên, texture PNG → **KTX2** |
+
+`extensionsRequired` của file sau khi nén: `KHR_mesh_quantization`, `EXT_meshopt_compression`, và (với file có texture) `KHR_texture_basisu`.
+
+Hệ quả kỹ thuật cho B2:
+- `MeshoptDecoder` đã gắn trong `scene3d.ts` ✅; `KHR_mesh_quantization` được `GLTFLoader` đọc trực tiếp ✅.
+- **`KTX2Loader` CHƯA gắn** → nếu thả file có `-tc` vào app ngay, tải model sẽ thất bại. B2 phải thêm `KTX2Loader` (kèm transcoder basis) trước khi dùng texture KTX2, và giữ nhánh `-tw` (WebP) hoặc PNG làm dự phòng vì MDN ghi rõ không có định dạng nén phổ quát.
+- gltfpack **không gộp** primitive ở hai file này (primitive giữ nguyên) → draw call mỗi model không đổi; việc giảm draw call vẫn dựa vào `InstancedMesh` của SPEC-034.
