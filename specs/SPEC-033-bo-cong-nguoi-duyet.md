@@ -2,7 +2,7 @@
 id: SPEC-033
 title: Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge
 version: 1
-status: approved
+status: implemented
 features: [F1, F2, F3]   # PRD mục 11: cổng quy trình, áp cho mọi tính năng
 owns: [specs/_template.md, specs/STANDARD.md, specs/SPEC-008-deep-profession-pack.md, specs/SPEC-015-duoc-si.md, specs/SPEC-016-luat-su.md, specs/SPEC-018-giao-dich-vien-ngan-hang.md, specs/SPEC-032-bo-khoa-test.md, specs/adr/ADR-008-bo-cong-approve-nguoi.md, specs/adr/ADR-006-three-3d-world.md, scripts/scope.mjs, scripts/spec.mjs, AGENTS.md, CLAUDE.md, README.md, specs/README.md, PRD.md, .gitlab-ci.yml]
 owner: agent

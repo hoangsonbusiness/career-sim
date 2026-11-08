@@ -11,7 +11,7 @@
 | [SPEC-005](SPEC-005-day-player.md) Màn chơi "một ngày làm nghề" trên trình duyệt | 2 | implemented | ✓ Son 2026-11-03 | [F3] | 16/16 |
 | [SPEC-006](SPEC-006-world-game.md) Game thế giới 2D — đi lại và làm việc trong một ngày làm nghề | 1 | implemented | ✓ Son 2026-11-03 | [F3] | 14/14 |
 | [SPEC-007](SPEC-007-minigame-scenes.md) Hoạt cảnh mini-game trong thế giới 2D | 2 | implemented | ✓ Son 2026-11-03 | [F3] | 10/10 |
-| [SPEC-008](SPEC-008-deep-profession-pack.md) Chuẩn đóng gói một nghề trải nghiệm sâu (nội dung + bản đồ game) | 2 | approved | ✓ agent 2026-11-08 | [F2, F3] | 11/11 |
+| [SPEC-008](SPEC-008-deep-profession-pack.md) Chuẩn đóng gói một nghề trải nghiệm sâu (nội dung + bản đồ game) | 2 | implemented | ✓ agent 2026-11-08 | [F2, F3] | 11/11 |
 | [SPEC-009](SPEC-009-dieu-duong.md) Gói nghề Điều dưỡng (nội dung + bản đồ bệnh viện) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-010](SPEC-010-lap-trinh-vien.md) Gói nghề Lập trình viên (nội dung + bản đồ văn phòng phần mềm) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-011](SPEC-011-ke-toan.md) Gói nghề Kế toán (nội dung + bản đồ văn phòng doanh nghiệp) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
@@ -36,7 +36,7 @@
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 5 | implemented | ✓ Son 2026-11-05 | [F3] | 23/23 |
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
-| [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | approved | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
+| [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
