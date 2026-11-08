@@ -23,4 +23,4 @@ reported: 2026-11-02
 `spawnSync("npm", …)` không có `shell`. Trên Windows `npm` là `npm.cmd`, không chạy được nếu không qua shell → `spawnSync` trả `error`, `stdout`/`stderr` = `null`, và `null + null` là số. Sửa: chạy `npm test` qua shell (đối số là hằng số, không có dữ liệu người dùng), và báo lỗi rõ ràng nếu tiến trình không khởi động được.
 
 ## Ghi chú
-`scripts/spec.mjs`, `scripts/trace.mjs`, `scripts/scope.mjs`, `scripts/lib/*` chưa có spec sở hữu. Nên viết một SPEC cho bộ công cụ SDD để các lỗi sau có AC để bám.
+`scripts/spec.mjs`, `scripts/trace.mjs`, `scripts/scope.mjs`, `scripts/lib/*` chưa có spec sở hữu khi bug này được sửa. Từ 2026-11-08 bộ công cụ có một phần thuộc SPEC-032 (bỏ cơ chế khóa test); phần còn lại vẫn chưa có spec riêng. Test `tests/tooling/bug-001.test.mjs` vẫn giữ nguyên giá trị hồi quy.
