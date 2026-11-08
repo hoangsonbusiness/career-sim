@@ -152,13 +152,13 @@ Bảng này là **quyết định kỹ thuật của dự án**, không phải t
 
 ## 6. Chi phí và thời gian: Blender 3D so với sprite 2D hiện tại
 
-### 6.1 Cái đang có (đo)
+### 6.1 Cái đang có (dòng ảnh/model là số đo; dòng chi phí là ước lượng, xem 6.2)
 
 | | Sprite 2D (hiện tại) | 3D CC0 (hiện tại, 1 nghề) | 3D model riêng bằng Blender |
 |---|---|---|---|
 | Ảnh/model dùng chung | 4 tilesheet, ~34 KB | 36 GLB, 2,73 MB | chưa có |
 | Nghề đang phủ | 22/22 | 1/22 | 0/22 |
-| Chi phí thêm 1 nghề (phần hình) | **0** (dùng lại tilesheet) | **2–4 giờ** (dựng `worlds3d` JSON + gán model) | ước lượng **30–90 giờ** (xem 6.2) |
+| Chi phí thêm 1 nghề (phần hình) — *ước lượng* | **0** (dùng lại tilesheet) | **2–4 giờ** (dựng `worlds3d` JSON + gán model) | **30–90 giờ** (xem công thức 6.2) |
 | Hình ảnh | ô 16×16, nhìn từ trên xuống | low-poly 3D, camera góc thứ ba | low-poly theo phong cách riêng |
 | Rủi ro bản quyền | CC0 | CC0 (Kenney, có `License.txt`) | do mình tạo, sạch |
 

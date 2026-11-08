@@ -18,7 +18,7 @@ Ba số đo quyết định phạm vi ADR này:
 ## Các phương án
 
 1. **Giữ nguyên 2D + 3D-CC0 như hiện tại.** Rẻ nhất, không rủi ro. Nhưng không giải quyết yêu cầu chất lượng hình ảnh, và 361 draw call vẫn là nợ kỹ thuật.
-2. **Bỏ 2D, chuyển 22 nghề sang 3D dùng asset CC0.** Đồng nhất một đường render, bỏ được Phaser (354 KB gzip). Nhưng 34 model Kenney không đủ cho 22 nghề đặc thù (bếp, bệnh viện, công trường, đội chữa cháy); hình ảnh vẫn "đồ chơi" và không giải quyết draw call.
+2. **Bỏ 2D, chuyển 22 nghề sang 3D dùng asset CC0.** Đồng nhất một đường render, bỏ được Phaser (354 KB gzip). Nhưng 36 model Kenney (15 nội thất, 10 nhân vật, 11 cây cỏ) không đủ cho 22 nghề đặc thù (bếp, bệnh viện, công trường, đội chữa cháy); hình ảnh vẫn "đồ chơi" và không giải quyết draw call.
 3. **Blender làm pipeline chính, model riêng cho từng nghề, thay dần sprite 2D.** Chất lượng cao nhất, kiểm soát bản quyền và phong cách. Chi phí ước lượng 22–96 giờ/nghề; cần người biết dựng 3D; rủi ro hiệu năng mobile cao nếu không gom draw call.
 4. **Blender là pipeline bổ sung, có lộ trình: sửa nút thắt trước, pilot 8–12 model sau** (đề xuất). Giữ asset CC0 làm nền, dùng Blender cho mô hình thiếu và cho phong cách riêng; mỗi bước có cổng đo và điều kiện dừng.
 
