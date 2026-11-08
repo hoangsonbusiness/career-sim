@@ -11,13 +11,13 @@ Repo có hai đường hiển thị song song: Phaser 4.2.1 (thế giới 2D, 22
 
 Ba số đo quyết định phạm vi ADR này:
 
-1. **Draw call 361/lượt vẽ** cho nghề giáo viên, vì mỗi prop là một object riêng. Gom `InstancedMesh` theo model → **47**. Nút thắt hiệu năng nằm ở đây, không ở dung lượng.
+1. **Draw call 332/lượt vẽ ở bản đồ trường** (bản đồ nhà 29) cho nghề giáo viên, vì mỗi prop là một object riêng. Gom `InstancedMesh` theo model → **33** và **26** — đã thi hành ở **SPEC-034** (2026-11-08). Nút thắt hiệu năng nằm ở đây, không ở dung lượng.
 2. **Dung lượng model chỉ 255 KB** trên ngân sách 12 MB/nghề (SPEC-031). Dư địa để thay bằng model đẹp hơn là rất lớn.
 3. **Chi phí 2D gần bằng 0 mỗi nghề** (4 tilesheet 33 KB dùng chung + file thế giới JSON). Đó cũng là lý do hình ảnh bị đánh giá là quá đơn giản (ADR-006).
 
 ## Các phương án
 
-1. **Giữ nguyên 2D + 3D-CC0 như hiện tại.** Rẻ nhất, không rủi ro. Nhưng không giải quyết yêu cầu chất lượng hình ảnh, và 361 draw call vẫn là nợ kỹ thuật.
+1. **Giữ nguyên 2D + 3D-CC0 như hiện tại.** Rẻ nhất, không rủi ro. Nhưng không giải quyết yêu cầu chất lượng hình ảnh; nợ draw call nay đã được trả ở SPEC-034.
 2. **Bỏ 2D, chuyển 22 nghề sang 3D dùng asset CC0.** Đồng nhất một đường render, bỏ được Phaser (354 KB gzip). Nhưng 36 model Kenney (15 nội thất, 10 nhân vật, 11 cây cỏ) không đủ cho 22 nghề đặc thù (bếp, bệnh viện, công trường, đội chữa cháy); hình ảnh vẫn "đồ chơi" và không giải quyết draw call.
 3. **Blender làm pipeline chính, model riêng cho từng nghề, thay dần sprite 2D.** Chất lượng cao nhất, kiểm soát bản quyền và phong cách. Chi phí ước lượng 22–96 giờ/nghề; cần người biết dựng 3D; rủi ro hiệu năng mobile cao nếu không gom draw call.
 4. **Blender là pipeline bổ sung, có lộ trình: sửa nút thắt trước, pilot 8–12 model sau** (đề xuất). Giữ asset CC0 làm nền, dùng Blender cho mô hình thiếu và cho phong cách riêng; mỗi bước có cổng đo và điều kiện dừng.
@@ -29,13 +29,13 @@ Ba số đo quyết định phạm vi ADR này:
 - **Công cụ ghim**: Blender **4.5.15 LTS** (nhánh LTS, add-on `glTF 2.0 format` 4.5.51 xuất GLB có sẵn — nguồn S1/S2/S3 trong báo cáo), `gltfpack -cc -tc -kn`, `gltf-validator`, `gltf-transform` khi cần. three.js giữ 0.187.0 với `GLTFLoader` + `MeshoptDecoder` + `KTX2Loader`.
 - **Quy ước asset**: 1 ô = 1 m; tâm ở gốc; áp dụng transform; 1 UV; không normal map; tên node trùng file; clip chuẩn hoá `Idle`/`Walk`; chỉ commit `.glb` + `License.txt`, không commit `.blend`.
 - **Ngân sách** (chi tiết ở báo cáo mục 5): draw call ≤ 100; model tĩnh ≤ 60 KB và ≤ 5 000 tam giác; nhân vật ≤ 250 KB và ≤ 8 clip; texture ≤ 512², KTX2; tổng GLB tải lần đầu mỗi nghề ≤ 1,5 MB; JS tải lười ≤ 700 KB gzip (giữ SPEC-031 R-18); ≥ 30 FPS ở mức `low`.
-- **Thứ tự thi hành**: B0 đo baseline trên thiết bị thật → B1 gom `InstancedMesh` (không liên quan Blender, lợi ngay) → B2 pilot 8–12 model Blender cho 1 nghề → B3 tái dùng cho 3 nghề văn phòng → B4 mở 22 nghề.
+- **Thứ tự thi hành**: B0 đo FPS trên máy thật → B1 gom `InstancedMesh` ✅ **đã xong ở SPEC-034** → B2 pilot 8–12 model Blender cho 1 nghề → B3 tái dùng cho 3 nghề văn phòng → B4 mở 22 nghề.
 - **Điều kiện dừng**: pilot B2 vượt 3 giờ/model **hoặc** dưới 30 FPS ở mức `low` → dừng pipeline Blender, quay lại asset CC0 + instancing.
 
 ## Hệ quả
 
-- **Được**: (a) nút thắt 361 → 47 draw call được sửa ở B1, độc lập với quyết định Blender; (b) chất lượng hình ảnh nâng dần mà không phải viết lại engine (chỉ thay asset, giữ `GameHandle`); (c) asset tự dựng → sạch bản quyền, không phụ thuộc bộ CC0; (d) có ngân sách đo được thay vì cảm tính.
+- **Được**: (a) nút thắt 332 → 33 draw call (bản đồ trường) đã được sửa ở B1/SPEC-034, độc lập với quyết định Blender; (b) chất lượng hình ảnh nâng dần mà không phải viết lại engine (chỉ thay asset, giữ `GameHandle`); (c) asset tự dựng → sạch bản quyền, không phụ thuộc bộ CC0; (d) có ngân sách đo được thay vì cảm tính.
 - **Mất**: (a) thêm một chuỗi công cụ ngoài Node (Blender, gltfpack) phải ghim version và cài trên máy dev/CI; (b) chi phí giờ công tăng mạnh so với sprite 2D (báo cáo mục 6); (c) `.blend` không vào repo → phải có kho asset ngoài và kỷ luật `CREDITS`; (d) thời gian tải lần đầu tăng (hiện 255 KB model).
 - **Rủi ro còn lại**: hiệu năng trên Android tầm trung **chưa đo** (máy này không có thiết bị thật); `gltfpack`/`KTX2` chưa chạy thử trên asset của repo nên con số nén vẫn là lý thuyết; kết luận "asset xuất từ Blender không bị GPL" là lập luận kỹ thuật, chưa trích được FAQ chính thức (blender.org trả 403 từ máy này).
-- **Việc phải làm trước khi thi hành**: (1) anh Son chọn phương án 1/2/3/4; (2) đo baseline B0 trên thiết bị thật; (3) tạo `SPEC-034` cho B1 (instancing) và `SPEC-035` cho B2 (pilot Blender) — mỗi bước một spec có AC đo được, theo D1. **Không code trước khi (1) và (2) xong.**
+- **Việc phải làm trước khi thi hành**: (1) ✅ anh Son đã chốt phương án 4 (2026-11-08); (2) ✅ `SPEC-034` thi hành B1; (3) còn lại: đo FPS thật (B0) và tạo `SPEC-035` cho B2 (pilot Blender) — mỗi bước một spec có AC đo được, theo D1. **Không code B2 trước khi có số FPS thật.**
 - **Nếu sau này thấy pipeline Blender không hiệu quả**: quay lại phương án 2 (asset CC0) — không mất gì ở phần code, vì B1 (instancing) vẫn cần cho mọi phương án.

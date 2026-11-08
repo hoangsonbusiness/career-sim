@@ -12,7 +12,7 @@
 
 1. Repo **đã có** đường 3D chạy được: three.js 0.187.0 + `WebGPURenderer` (tự lùi WebGL2), GLB của Kenney, `GLTFLoader` + `MeshoptDecoder`. Blender hiện **chưa** tham gia pipeline: toàn bộ model lấy từ bộ CC0 có sẵn.
 2. Đường 3D mới phủ **1/22 nghề** (`content/worlds3d/giao-vien-thpt.json`); 21 nghề còn lại vẫn là Phaser 2D.
-3. **Nút thắt hiệu năng không nằm ở dung lượng**: model đang dùng chỉ **255 KB** (ngân sách SPEC-031 là 12 MB/nghề). Nút thắt là **draw call: 361/lượt vẽ** vì mỗi món đồ là một object riêng. Gom bằng `InstancedMesh` theo model → **47 draw call** (giảm 7,7 lần), không cần đổi asset.
+3. **Nút thắt hiệu năng không nằm ở dung lượng**: model đang dùng chỉ **255 KB** (ngân sách SPEC-031 là 12 MB/nghề). Nút thắt là **draw call: 332/lượt vẽ ở bản đồ trường** (bản đồ nhà 29) vì mỗi món đồ là một object riêng. Gom bằng `InstancedMesh` theo model → **33** (trường) và **26** (nhà), không cần đổi asset. *Đã thi hành xong ở SPEC-034.*
 4. JS đường 3D: **264 KB gzip** (ngân sách 700 KB). Phaser: 354 KB gzip. Không có vấn đề tải trang.
 5. Blender **4.5.15 LTS** có sẵn add-on `glTF 2.0 format` (bản 4.5.51) xuất GLB trực tiếp; kiểm chứng trong mã nguồn Blender (mục 3).
 6. Chi phí: sprite 2D hiện tại gần như **0 giờ/nghề** về phần vẽ (4 tilesheet 33 KB dùng chung + bản đồ sinh bằng code/JSON). 3D mà **model riêng bằng Blender** tốn ước lượng **30–90 giờ/nghề**; 3D mà **tái dùng asset CC0 + chỉ dựng file thế giới** tốn **2–4 giờ/nghề** (đúng cách SPEC-031 đang làm).
@@ -62,13 +62,14 @@ for (const p of m3.scenery ?? []) this.mapGroup.add(this.instance(p.model, p, p.
 
 Đo bằng cách đếm primitive của từng GLB được dùng trong `content/worlds3d/giao-vien-thpt.json`:
 
-| Bản đồ | Prop | Cảnh trí | Draw call ước tính |
-|---|---|---|---|
-| `truong` (trường) | 68 | 96 | **332** |
-| `nha` (nhà) | 10 | 0 | **29** |
-| **Tổng** | 78 | 96 | **361** |
+| Bản đồ | Prop | Cảnh trí | Draw call hiện tại | Sau khi gom (`InstancedMesh`) | Model dùng |
+|---|---|---|---|---|---|
+| `truong` (trường) | 68 | 96 | **332** | **33** | 18 |
+| `nha` (nhà) | 10 | 0 | **29** | **26** | 9 |
 
-Nếu gom theo model bằng `InstancedMesh` (three.js có sẵn lớp này — S14): **47 draw call** cho 21 model được dùng. Tức cùng asset, cùng hình ảnh, giảm **7,7 lần** số lượt vẽ.
+Mỗi lúc chỉ **một** bản đồ được dựng (`build()` xoá `mapGroup` rồi dựng lại), nên con số theo khung hình là **332**, không phải tổng hai bản đồ. Nếu gom theo model bằng `InstancedMesh` (three.js có sẵn lớp này — S14): trường **33** draw call và nhà **26**. Tức cùng asset, cùng hình ảnh, bản đồ trường giảm **10 lần**. Bản đồ nhà gần như không giảm vì chỉ có 10 món thuộc 9 model — đó là giới hạn của instancing, không phải lỗi.
+
+> **Đính chính (2026-11-08, khi implement SPEC-034):** bản đầu của báo cáo ghi "361 draw call mỗi khung hình" và "47 sau khi gom". Đó là **tổng của hai bản đồ** (và tổng 21 model), không phải số của một khung hình. Số đúng theo từng bản đồ ở bảng trên.
 
 ### 2.5 Hiện trạng nén asset
 
@@ -135,7 +136,7 @@ Bảng này là **quyết định kỹ thuật của dự án**, không phải t
 
 | Hạng mục | Ngân sách đề xuất | Cơ sở |
 |---|---|---|
-| Draw call / khung hình (đường 3D) | **≤ 100** | hiện **361**; gom instancing còn **47** → 100 là mức dư cho nhân vật + marker + HUD 3D |
+| Draw call / khung hình (đường 3D) | **≤ 100** | trước **332** (trường) / 29 (nhà); sau gom instancing còn **33** / 26 (SPEC-034) → 100 là mức dư cho nhân vật + marker + HUD 3D |
 | Model tĩnh (đồ đạc) | ≤ 5 000 tam giác, ≤ **60 KB** GLB sau gltfpack | đo: `desk.glb` 15 KB / 2 mesh; furniture hiện ≤ 15 KB |
 | Nhân vật | ≤ 15 000 tam giác, ≤ **8 clip** animation, ≤ **250 KB** | đo: `male-a.glb` 247 KB cho **32 clip** — quá nhiều cho nhu cầu `Idle`/`Walk` |
 | Texture | ≤ **512×512**, 1 atlas mỗi bộ, KTX2 (`-tc`), không normal map | S8, S16; bộ Kenney hiện dùng 1 `colormap.png` chung |
@@ -191,7 +192,7 @@ giờ/nghề = (10 × 1–3 h) + 2–4 h = 12–34 h  → làm 1 lần, dùng l�
 
 | Rủi ro | Mức | Cách giảm |
 |---|---|---|
-| Draw call phình khi thêm đồ đạc | **Cao** (đo được: 361) | bắt buộc gom `InstancedMesh` theo model; `gltfpack -cc` gộp mesh; đặt trần 100 trong test |
+| Draw call phình khi thêm đồ đạc | **Đã xử lý ở B1** (đo được: 332 → 33) | gom `InstancedMesh` theo model (SPEC-034) + trần 100 trong test; `gltfpack -cc` gộp mesh khi làm asset mới |
 | Nghẽn CPU/GPU trên Android tầm trung, máy nóng, tụt pin | **Cao** | đo trên thiết bị thật trước khi mở rộng; `chooseQuality` hạ `pixelRatio`, tắt bóng ở mức `low`; LOD bằng `gltfpack -si` |
 | Không có người dựng 3D | **Cao** | giữ asset CC0 làm mặc định; Blender chỉ để bổ sung; nếu thuê ngoài thì chốt ngân sách theo model |
 | Bản quyền asset | Trung bình | chỉ CC0/CC-BY + `License.txt`, đúng R-19 của SPEC-031; model tự dựng ghi `CREDITS` |
@@ -208,13 +209,13 @@ giờ/nghề = (10 × 1–3 h) + 2–4 h = 12–34 h  → làm 1 lần, dùng l�
 
 | Bước | Nội dung | Cổng đo được | Điều kiện dừng |
 |---|---|---|---|
-| **B0** (0,5 ngày) | Đo baseline trên 1 Android tầm trung + 1 iPhone: FPS, draw call, thời gian tải | ghi số vào `specs/research/` | nếu máy yếu đã < 30 FPS với 361 draw call → **B1 phải làm instancing trước** |
-| **B1** (SPEC mới) | Gom `InstancedMesh` cho prop + cảnh trí; **chưa** đụng Blender | 361 → ≤ 100 draw call, FPS không giảm | — |
+| **B0** (0,5 ngày) | Đo FPS thật: Chrome trên Linux cho cận trên; SwiftShader hoặc CPU throttle 6× cho cận dưới; thiết bị Android mượn được thì tốt nhất | ghi số vào `specs/research/` | nếu < 30 FPS ở cận dưới → hạ ngân sách texture/bóng trước khi làm asset mới |
+| **B1** ✅ `SPEC-034` | Gom `InstancedMesh` cho prop + cảnh trí; **chưa** đụng Blender | 332 → **33** (trường), 29 → 26 (nhà); test chặn hồi quy ở 100 | đã xong 2026-11-08 |
 | **B2** (SPEC mới) | Pilot Blender 4.5.15: dựng **8–12 model** thay/bổ sung Kenney cho nghề giáo viên; gltfpack `-cc -tc`; so sánh trước/sau | mỗi model ≤ 60 KB, ≤ 5 000 tam giác; ≥ 30 FPS mức `low`; tổng GLB ≤ 1,5 MB | nếu > 3 h/model hoặc FPS < 30 → **quay lại asset CC0 + instancing**, dừng pipeline Blender |
 | **B3** | 3 nghề văn phòng dùng chung bộ nội thất → kiểm tính tái dùng | 0 model mới cho nghề thứ 2, thứ 3 | — |
 | **B4** | Mở cho 22 nghề, mỗi nghề một bộ đồ nghề riêng | ngân sách mục 5 giữ nguyên | — |
 
-Chỉ **B1** là có lợi ngay cả khi sau này không dùng Blender: nó sửa nút thắt thật (361 draw call). Đề xuất làm B1 trước, độc lập với quyết định Blender.
+**B1** đã xong ở SPEC-034 và có lợi ngay cả khi sau này không dùng Blender: nó sửa nút thắt thật (332 → 33 draw call ở bản đồ trường).
 
 ---
 

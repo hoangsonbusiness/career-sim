@@ -37,6 +37,7 @@
 | [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 5 | implemented | ✓ Son 2026-11-05 | [F3] | 23/23 |
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
+| [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
@@ -523,3 +524,14 @@
 | AC-033-12 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-12 không còn dấu vết chức năng của cơ chế khóa test" |
 | AC-033-13 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-13 ADR-008 được giữ và ghi việc thi hành bằng SPEC-03" |
 | AC-033-14 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-14 ADR-006 không còn trạng thái chờ anh Son" |
+
+## SPEC-034 — Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33
+
+| AC | Test |
+|---|---|
+| AC-034-01 | tests/spec-034/instancing.test.mjs — "AC-034-01 collectPlacements giữ đủ props rồi scenery, đúng t" |
+| AC-034-02 | tests/spec-034/instancing.test.mjs — "AC-034-02 groupByModel gom 164 placement thành 18 nhóm, giữ " |
+| AC-034-03 | tests/spec-034/instancing.test.mjs — "AC-034-03 placementMatrix khớp toàn bộ conformance vectors" |
+| AC-034-04 | tests/spec-034/instancing.test.mjs — "AC-034-04 estimateDrawCalls = 33 (trường) và 26 (nhà), cả ha" |
+| AC-034-05 | tests/spec-034/instancing.test.mjs — "AC-034-05 scene3d dùng InstancedMesh cho prop, có cầu bao và" |
+| AC-034-06 | tests/spec-034/instancing.test.mjs — "AC-034-06 model có animation không bị instance, nhân vật vẫn" |

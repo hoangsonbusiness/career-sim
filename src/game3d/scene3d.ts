@@ -11,7 +11,8 @@ import { canInteract } from "../game/quest";
 import { MoveInput } from "../game/input";
 import type { GameCallbacks, GameHandle } from "../game/scene";
 import type { WorldData, WorldMap } from "../game/types";
-import { chooseQuality, createKeyTracker, isTap, keyAction, pickTile, rotateDir, snapQuarter, stepPose, tileToWorld, type KeyEffect, type Quarter } from "./layout";
+import { chooseQuality, createKeyTracker, isTap, keyAction, pickTile, rotateDir, snapQuarter, stepPose, tileToWorld, type KeyEffect, type Quarter, type Vec3 } from "./layout";
+import { collectPlacements, groupByModel, placementMatrix, shouldInstance } from "./instancing";
 import type { FloorMaterial, Lighting, Map3D, WallMaterial, World3D } from "./types";
 
 const STEP_MS = 150; // R-5 (= SPEC-006 R-8)
@@ -97,6 +98,8 @@ class World3DScene {
   fade: HTMLDivElement;
 
   gltfs = new Map<string, GLTF>();
+  /** SPEC-034 R-4: offset hộp bao theo cặp (model, rot), cache để không clone model mỗi lượt vẽ. */
+  boxOffsets = new Map<string, Vec3>();
   map!: WorldMap;
   map3d!: Map3D;
   player!: Actor;
@@ -219,11 +222,61 @@ class World3DScene {
     a.current = name;
   }
 
+  /** SPEC-034 R-4..R-7: prop và cảnh trí vẽ bằng InstancedMesh — mỗi (model, primitive) một lượt vẽ. */
+  paintInstanced(m3: Map3D) {
+    const mat4 = new THREE.Matrix4();
+    const local = new THREE.Matrix4();
+    for (const g of groupByModel(collectPlacements(m3))) {
+      const gltf = this.gltfs.get(g.model);
+      if (!gltf) throw err(`Thiếu model ${g.model} trong bộ GLB`);
+      if (!shouldInstance(gltf.animations.length > 0)) continue; // R-6: nhân vật đi đường clone
+      const scale = this.world3d.models[g.model].scale;
+      gltf.scene.updateMatrixWorld(true);
+      const toRoot = new THREE.Matrix4().copy(gltf.scene.matrixWorld).invert();
+      gltf.scene.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const im = new THREE.InstancedMesh(mesh.geometry, mesh.material as THREE.Material, g.placements.length);
+        local.multiplyMatrices(toRoot, mesh.matrixWorld);
+        g.placements.forEach((p, i) => {
+          mat4.fromArray(placementMatrix(p, scale, this.boxOffset(g.model, p.rot))).multiply(local);
+          im.setMatrixAt(i, mat4);
+        });
+        im.instanceMatrix.needsUpdate = true;
+        im.castShadow = true;
+        im.receiveShadow = true;
+        im.userData.sharedGeometry = true; // R-5: geometry/material của GLTF gốc, không được dispose
+        im.computeBoundingSphere(); // R-7: ba tính cầu bao từ geometry, không từ instance
+        this.mapGroup.add(im);
+      });
+    }
+  }
+
+  /** R-3: đáy hộp bao chạm đất, tâm hộp bao trùng tâm ô; hộp bao đổi theo góc quay nên cache theo (model, rot). */
+  boxOffset(key: string, rotDeg: number): Vec3 {
+    const ck = `${key}|${rotDeg}`;
+    const cached = this.boxOffsets.get(ck);
+    if (cached) return cached;
+    const gltf = this.gltfs.get(key);
+    if (!gltf) throw err(`Thiếu model ${key} trong bộ GLB`);
+    const probe = gltf.scene.clone(true);
+    probe.scale.setScalar(this.world3d.models[key].scale);
+    probe.rotation.y = -THREE.MathUtils.degToRad(rotDeg);
+    const holder = new THREE.Group();
+    holder.add(probe);
+    holder.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(holder);
+    const c = box.getCenter(new THREE.Vector3());
+    const off = { x: -c.x, y: -box.min.y, z: -c.z };
+    this.boxOffsets.set(ck, off);
+    return off;
+  }
+
   build(mapId: string) {
-    // Chỉ InstancedMesh sàn/tường là của riêng bản đồ; model GLB dùng chung hình học với bản gốc nên không dispose.
+    // R-5 (SPEC-034): chỉ dispose geometry/material tự tạo; geometry của GLTF gốc dùng chung nên phải giữ.
     this.mapGroup.traverse((o) => {
       const m = o as THREE.InstancedMesh;
-      if (m.isInstancedMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); }
+      if (m.isInstancedMesh && !m.userData.sharedGeometry) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); }
     });
     this.mapGroup.clear();
     this.npcs.clear();
@@ -274,9 +327,8 @@ class World3DScene {
     ground.setMatrixAt(0, mat4.makeTranslation(m.width / 2, -0.06, m.height / 2));
     ground.receiveShadow = true;
     this.mapGroup.add(ground);
-    for (const p of m3.props) this.mapGroup.add(this.instance(p.model, p, p.rot).root);
-    // R-3b: cảnh nền ngoài lưới, chỉ để vẽ (không vào lưới va chạm).
-    for (const p of m3.scenery ?? []) this.mapGroup.add(this.instance(p.model, p, p.rot).root);
+    // SPEC-034 R-4: gom prop + cảnh trí (R-3b) theo model; nhân vật vẫn clone ở dưới.
+    this.paintInstanced(m3);
 
     for (const n of this.world.npcs.filter((n) => n.map === mapId)) {
       const a = this.instance(this.world3d.npc_models[n.id], n, 0); // NPC nhìn về "down"

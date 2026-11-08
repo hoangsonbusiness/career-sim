@@ -1,13 +1,13 @@
 ---
 id: SPEC-034
-title: Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call từ 361 xuống dưới 100
-version: 1
-status: approved
+title: Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33
+version: 2
+status: implemented
 features: [F3]
 owns: [src/game3d/instancing.ts, src/game3d/scene3d.ts, tests/spec-034/**]
 owner: agent
 created: 2026-11-08
-approved_hash: 5b38dbd52e504c4d
+approved_hash: d56aa174d53924f1
 approved_by: agent
 approved_at: 2026-11-08
 ---
@@ -18,7 +18,7 @@ approved_at: 2026-11-08
 > Bước **B1** của lộ trình trong `specs/adr/ADR-009-pipeline-blender-thay-sprite-2d.md`.
 
 ## 1. Bối cảnh & lý do
-Đo trong repo ngày 2026-11-08 (báo cáo `specs/research/2026-11-08-pipeline-blender-3d.md` mục 2.4): cảnh 3D của nghề giáo viên THPT tốn **361 lượt vẽ** mỗi khung hình (bản đồ `truong` 332, `nha` 29), vì `src/game3d/scene3d.ts` thêm **từng** prop và từng món cảnh trí thành một object riêng (dòng 277 và 279). Sàn, tường, nền đất đã dùng `InstancedMesh` từ SPEC-031 R-12, nhưng prop thì chưa.
+Đo trong repo ngày 2026-11-08 (báo cáo `specs/research/2026-11-08-pipeline-blender-3d.md` mục 2.4): bản đồ `truong` của nghề giáo viên THPT tốn **332 lượt vẽ** mỗi khung hình, bản đồ `nha` 29 (mỗi lúc chỉ một bản đồ được dựng, xem `build()`). Nguyên nhân: `src/game3d/scene3d.ts` thêm **từng** prop và từng món cảnh trí thành một object riêng (dòng 277 và 279). Sàn, tường, nền đất đã dùng `InstancedMesh` từ SPEC-031 R-12, nhưng prop thì chưa.
 
 Đây là nút thắt hiệu năng lớn nhất của đường 3D và là rủi ro số một trên mobile (ADR-009: "draw call phình khi thêm đồ đạc"). Sửa nút thắt này **không cần asset mới**, không cần Blender, và có lợi cho mọi phương án trong ADR-009.
 
@@ -79,9 +79,9 @@ Spec này không thêm mã lỗi mới. Model thiếu trong `this.gltfs` là l�
 | ID | Given | When | Then |
 |---|---|---|---|
 | AC-034-01 | `content/worlds3d/giao-vien-thpt.json`, bản đồ `truong` | `collectPlacements(map)` | Độ dài 164; 68 phần tử đầu bằng đúng `props` theo thứ tự file; 96 phần tử sau bằng đúng `scenery` |
-| AC-034-02 | 164 placement đó | `groupByModel` | 21 nhóm; tổng placement = 164; thứ tự model = lần xuất hiện đầu; mảng rỗng → `[]` |
+| AC-034-02 | 164 placement của bản đồ `truong` | `groupByModel` | 18 nhóm; tổng placement = 164; thứ tự model = lần xuất hiện đầu; mảng rỗng → `[]` |
 | AC-034-03 | `tests/spec-034/vectors.json` | `placementMatrix` từng vector | Khớp 16 số với sai số < 1e-9 |
-| AC-034-04 | Primitive đếm từ GLB thật của 21 model được dùng | `estimateDrawCalls` | Bằng 47 và ≤ 100 |
+| AC-034-04 | Primitive đếm từ GLB thật, áp cho từng bản đồ của file thật | `estimateDrawCalls` | Bản đồ `truong` = 33, bản đồ `nha` = 26; cả hai ≤ 100 |
 | AC-034-05 | `src/game3d/scene3d.ts` | Đọc mã | Có `InstancedMesh` cho prop, có `placementMatrix`, có `computeBoundingSphere`, có `sharedGeometry`; không còn `for (const p of m3.props)` gọi `this.instance` |
 | AC-034-06 | `shouldInstance` | Gọi với `true` và `false` | Trả `false` và `true`; `scene3d.ts` dùng `shouldInstance` và vẫn gọi `this.instance(` cho NPC và người chơi |
 
@@ -102,4 +102,5 @@ Giả định của agent (chế độ tự chủ):
 ## 7. Lịch sử thay đổi
 | Version | Ngày | Thay đổi | Lý do (BUG/ADR nếu có) |
 |---|---|---|---|
-| 1 | 2026-11-08 | Bản đầu: gom prop/cảnh trí bằng InstancedMesh | ADR-009 bước B1: 361 draw call là nút thắt hiệu năng lớn nhất của đường 3D |
+| 1 | 2026-11-08 | Bản đầu: gom prop/cảnh trí bằng InstancedMesh | ADR-009 bước B1: draw call là nút thắt hiệu năng lớn nhất của đường 3D |
+| 2 | 2026-11-08 | Sửa số: bản đồ `truong` 332 → **33** với **18** model, bản đồ `nha` 29 → **26** với 9 model; bỏ con số 361 và 21 model vì đó là tổng hai bản đồ, không đồng thời | Khi implement mới đo đúng theo từng bản đồ; v1 gộp hai bản đồ nên sai (D6) |

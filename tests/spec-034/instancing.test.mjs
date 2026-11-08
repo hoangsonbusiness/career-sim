@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import {
   collectPlacements, groupByModel, placementMatrix, estimateDrawCalls, shouldInstance,
 } from "../../src/game3d/instancing.ts";
+import { tileToWorld } from "../../src/game3d/layout.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -30,9 +31,9 @@ test("AC-034-01 collectPlacements giữ đủ props rồi scenery, đúng thứ 
   assert.deepEqual(got.slice(68), map.scenery.map(({ model, x, y, rot }) => ({ model, x, y, rot })));
 });
 
-test("AC-034-02 groupByModel gom 164 placement thành 21 nhóm, giữ thứ tự", () => {
+test("AC-034-02 groupByModel gom 164 placement thành 18 nhóm, giữ thứ tự", () => {
   const got = groupByModel(collectPlacements(W.maps.truong));
-  assert.equal(got.length, 21);
+  assert.equal(got.length, 18);
   assert.equal(got.reduce((n, g) => n + g.placements.length, 0), 164);
   const order = [];
   for (const p of collectPlacements(W.maps.truong)) if (!order.includes(p.model)) order.push(p.model);
@@ -47,14 +48,21 @@ test("AC-034-03 placementMatrix khớp toàn bộ conformance vectors", () => {
     assert.equal(got.length, 16, JSON.stringify(v));
     got.forEach((x, i) => assert.ok(Math.abs(x - v.expect[i]) < 1e-9, `${JSON.stringify(v)} [${i}] ${x} ≠ ${v.expect[i]}`));
   }
+  // Chống lệch quy ước: phép dịch của placementMatrix phải bằng tileToWorld của layout.ts.
+  for (const p of [{ x: 0, y: 0 }, { x: 7, y: 3 }, { x: 29, y: 15 }]) {
+    const w = tileToWorld(p);
+    const m = placementMatrix({ model: "m", ...p, rot: 0 }, 1, { x: 0, y: 0, z: 0 });
+    assert.equal(m[12], w.x, `x ${JSON.stringify(p)}`);
+    assert.equal(m[14], w.z, `z ${JSON.stringify(p)}`);
+  }
 });
 
-test("AC-034-04 estimateDrawCalls = 47 và ≤ 100 trên nội dung thật", () => {
-  const groups = groupByModel(collectPlacements(W.maps.truong));
+test("AC-034-04 estimateDrawCalls = 33 (trường) và 26 (nhà), cả hai ≤ 100", () => {
   const prims = Object.fromEntries(Object.entries(W.models).map(([k, v]) => [k, primitives(v.file)]));
-  const calls = estimateDrawCalls(groups, prims);
-  assert.equal(calls, 47);
-  assert.ok(calls <= 100, `draw call ${calls}`);
+  const calls = (mapId) => estimateDrawCalls(groupByModel(collectPlacements(W.maps[mapId])), prims);
+  assert.equal(calls("truong"), 33);
+  assert.equal(calls("nha"), 26);
+  for (const id of ["truong", "nha"]) assert.ok(calls(id) <= 100, `${id}: ${calls(id)}`);
 });
 
 test("AC-034-05 scene3d dùng InstancedMesh cho prop, có cầu bao và cờ geometry dùng chung", () => {
