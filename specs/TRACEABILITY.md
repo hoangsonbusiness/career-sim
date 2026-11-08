@@ -17,7 +17,7 @@
 | [SPEC-011](SPEC-011-ke-toan.md) Gói nghề Kế toán (nội dung + bản đồ văn phòng doanh nghiệp) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-012](SPEC-012-ky-su-xay-dung.md) Gói nghề Kỹ sư xây dựng (nội dung + bản đồ công trường) | 2 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-013](SPEC-013-nhan-vien-marketing.md) Gói nghề Nhân viên Marketing (nội dung + bản đồ agency) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-014](SPEC-014-story-mode.md) Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề | 3 | implemented | ✓ Son 2026-11-04 | [F3] | 11/11 |
+| [SPEC-014](SPEC-014-story-mode.md) Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề | 4 | approved | ✓ agent 2026-11-08 | [F3] | 10/10 |
 | [SPEC-015](SPEC-015-duoc-si.md) Gói nghề Dược sĩ nhà thuốc (nội dung + bản đồ nhà thuốc) | 3 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-016](SPEC-016-luat-su.md) Gói nghề Luật sư (nội dung + bản đồ văn phòng luật) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-017](SPEC-017-thiet-ke-do-hoa.md) Gói nghề Nhà thiết kế đồ họa (nội dung + bản đồ studio) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
@@ -34,455 +34,472 @@
 | [SPEC-028](SPEC-028-nhan-vien-logistics.md) Gói nghề Nhân viên logistics (nội dung + bản đồ văn phòng và kho vận) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-029](SPEC-029-chuyen-vien-phan-tich-du-lieu.md) Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 5 | approved | ✓ Son 2026-11-05 | [F3] | 23/23 |
+| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 5 | implemented | ✓ Son 2026-11-05 | [F3] | 23/23 |
+| [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | approved | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
 | AC | Test |
 |---|---|
-| AC-001-01 | tests\spec-001\validate.test.mjs — "AC-001-01 file mẫu hợp lệ → exit 0" |
-| AC-001-02 | tests\spec-001\validate.test.mjs — "AC-001-02 JSON hỏng → exit 1" |
-| AC-001-03 | tests\spec-001\validate.test.mjs — "AC-001-03 thiếu trường bắt buộc → lỗi schema" |
-| AC-001-04 | tests\spec-001\validate.test.mjs — "AC-001-04 fact không nguồn mà không needs_verification → R1" |
-| AC-001-05 | tests\spec-001\validate.test.mjs — "AC-001-05 source_id không tồn tại" |
-| AC-001-06 | tests\spec-001\validate.test.mjs — "AC-001-06 nguồn law thiếu effective_date → R2" |
-| AC-001-07 | tests\spec-001\validate.test.mjs — "AC-001-07 verified chỉ với 1 nguồn press → R3" |
-| AC-001-08 | tests\spec-001\validate.test.mjs — "AC-001-08 needs_verification thiếu note" |
-| AC-001-09 | tests\spec-001\validate.test.mjs — "AC-001-09 advice chứa con số → R1" |
-| AC-001-10 | tests\spec-001\validate.test.mjs — "AC-001-10 downsides < 3 fact → R7" |
-| AC-001-11 | tests\spec-001\validate.test.mjs — "AC-001-11 ladder edge trỏ node không tồn tại" |
-| AC-001-12 | tests\spec-001\validate.test.mjs — "AC-001-12 effect dùng stat chưa khai báo" |
-| AC-001-13 | tests\spec-001\validate.test.mjs — "AC-001-13 nguồn mồ côi → chỉ cảnh báo, exit 0" |
-| AC-001-14 | tests\spec-001\validate.test.mjs — "AC-001-14 segment basis là advice → R6" |
+| AC-001-01 | tests/spec-001/validate.test.mjs — "AC-001-01 file mẫu hợp lệ → exit 0" |
+| AC-001-02 | tests/spec-001/validate.test.mjs — "AC-001-02 JSON hỏng → exit 1" |
+| AC-001-03 | tests/spec-001/validate.test.mjs — "AC-001-03 thiếu trường bắt buộc → lỗi schema" |
+| AC-001-04 | tests/spec-001/validate.test.mjs — "AC-001-04 fact không nguồn mà không needs_verification → R1" |
+| AC-001-05 | tests/spec-001/validate.test.mjs — "AC-001-05 source_id không tồn tại" |
+| AC-001-06 | tests/spec-001/validate.test.mjs — "AC-001-06 nguồn law thiếu effective_date → R2" |
+| AC-001-07 | tests/spec-001/validate.test.mjs — "AC-001-07 verified chỉ với 1 nguồn press → R3" |
+| AC-001-08 | tests/spec-001/validate.test.mjs — "AC-001-08 needs_verification thiếu note" |
+| AC-001-09 | tests/spec-001/validate.test.mjs — "AC-001-09 advice chứa con số → R1" |
+| AC-001-10 | tests/spec-001/validate.test.mjs — "AC-001-10 downsides < 3 fact → R7" |
+| AC-001-11 | tests/spec-001/validate.test.mjs — "AC-001-11 ladder edge trỏ node không tồn tại" |
+| AC-001-12 | tests/spec-001/validate.test.mjs — "AC-001-12 effect dùng stat chưa khai báo" |
+| AC-001-13 | tests/spec-001/validate.test.mjs — "AC-001-13 nguồn mồ côi → chỉ cảnh báo, exit 0" |
+| AC-001-14 | tests/spec-001/validate.test.mjs — "AC-001-14 segment basis là advice → R6" |
 
 ## SPEC-002 — Engine mô phỏng "một ngày làm việc" (lõi logic, không gồm render)
 
 | AC | Test |
 |---|---|
-| AC-002-01 | tests\spec-002\engine.test.mjs — "AC-002-01 khởi tạo từ fixture → intro, stats initial, histor" |
-| AC-002-02 | tests\spec-002\engine.test.mjs — "AC-002-02 không có day_simulation → NO_SIMULATION" |
-| AC-002-03 | tests\spec-002\engine.test.mjs — "AC-002-03 task.type lạ → UNKNOWN_TASK_TYPE ngay khi khởi tạo" |
-| AC-002-04 | tests\spec-002\engine.test.mjs — "AC-002-04 mọi ô lỗi trong bảng chuyển trạng thái → ILLEGAL_S" |
-| AC-002-05 | tests\spec-002\engine.test.mjs — "AC-002-05 mỗi vi phạm R-4..R-11 → INVALID_ANSWER, state khôn" |
-| AC-002-06 | tests\spec-002\engine.test.mjs — "AC-002-06 sequence đúng thứ tự → success, a = 60" |
-| AC-002-07 | tests\spec-002\engine.test.mjs — "AC-002-07 sequence sai thứ tự → fail, a = 40" |
-| AC-002-08 | tests\spec-002\engine.test.mjs — "AC-002-08 choice chặn trên 100: rawDelta 20, appliedDelta 10" |
-| AC-002-09 | tests\spec-002\engine.test.mjs — "AC-002-09 drag_sort một item sai bucket → on_fail" |
-| AC-002-10 | tests\spec-002\engine.test.mjs — "AC-002-10 spot_error so khớp tập dòng lỗi, không phụ thuộc t" |
-| AC-002-11 | tests\spec-002\engine.test.mjs — "AC-002-11 dialogue cộng effect các lượt, feedback theo lượt" |
-| AC-002-12 | tests\spec-002\engine.test.mjs — "AC-002-12 time_budget [60,30] → rawDelta {a:5, b:-1}" |
-| AC-002-13 | tests\spec-002\engine.test.mjs — "AC-002-13 retry khôi phục stats, xóa history, đếm retries" |
-| AC-002-14 | tests\spec-002\engine.test.mjs — "AC-002-14 next ở segment cuối → reflection, finish → done" |
-| AC-002-15 | tests\spec-002\engine.test.mjs — "AC-002-15 state() trả bản sao sâu" |
-| AC-002-16 | tests\spec-002\engine.test.mjs — "AC-002-16 toàn bộ conformance vectors đạt" |
-| AC-002-17 | tests\spec-002\engine.test.mjs — "AC-002-17 mọi nghề có day_simulation chơi hết ngày tới done" |
+| AC-002-01 | tests/spec-002/engine.test.mjs — "AC-002-01 khởi tạo từ fixture → intro, stats initial, histor" |
+| AC-002-02 | tests/spec-002/engine.test.mjs — "AC-002-02 không có day_simulation → NO_SIMULATION" |
+| AC-002-03 | tests/spec-002/engine.test.mjs — "AC-002-03 task.type lạ → UNKNOWN_TASK_TYPE ngay khi khởi tạo" |
+| AC-002-04 | tests/spec-002/engine.test.mjs — "AC-002-04 mọi ô lỗi trong bảng chuyển trạng thái → ILLEGAL_S" |
+| AC-002-05 | tests/spec-002/engine.test.mjs — "AC-002-05 mỗi vi phạm R-4..R-11 → INVALID_ANSWER, state khôn" |
+| AC-002-06 | tests/spec-002/engine.test.mjs — "AC-002-06 sequence đúng thứ tự → success, a = 60" |
+| AC-002-07 | tests/spec-002/engine.test.mjs — "AC-002-07 sequence sai thứ tự → fail, a = 40" |
+| AC-002-08 | tests/spec-002/engine.test.mjs — "AC-002-08 choice chặn trên 100: rawDelta 20, appliedDelta 10" |
+| AC-002-09 | tests/spec-002/engine.test.mjs — "AC-002-09 drag_sort một item sai bucket → on_fail" |
+| AC-002-10 | tests/spec-002/engine.test.mjs — "AC-002-10 spot_error so khớp tập dòng lỗi, không phụ thuộc t" |
+| AC-002-11 | tests/spec-002/engine.test.mjs — "AC-002-11 dialogue cộng effect các lượt, feedback theo lượt" |
+| AC-002-12 | tests/spec-002/engine.test.mjs — "AC-002-12 time_budget [60,30] → rawDelta {a:5, b:-1}" |
+| AC-002-13 | tests/spec-002/engine.test.mjs — "AC-002-13 retry khôi phục stats, xóa history, đếm retries" |
+| AC-002-14 | tests/spec-002/engine.test.mjs — "AC-002-14 next ở segment cuối → reflection, finish → done" |
+| AC-002-15 | tests/spec-002/engine.test.mjs — "AC-002-15 state() trả bản sao sâu" |
+| AC-002-16 | tests/spec-002/engine.test.mjs — "AC-002-16 toàn bộ conformance vectors đạt" |
+| AC-002-17 | tests/spec-002/engine.test.mjs — "AC-002-17 mọi nghề có day_simulation chơi hết ngày tới done" |
 
 ## SPEC-003 — Khung app — Next.js static export, nạp nội dung nghề, sinh type từ schema
 
 | AC | Test |
 |---|---|
-| AC-003-01 | tests\spec-003\content.test.mjs — "AC-003-01 nạp thư mục nội dung thật: đủ file, có giao-vien-t" |
-| AC-003-02 | tests\spec-003\content.test.mjs — "AC-003-02 sắp xếp theo id, không theo thứ tự đọc file" |
-| AC-003-03 | tests\spec-003\content.test.mjs — "AC-003-03 tên file khác id → CONTENT_ID_MISMATCH" |
-| AC-003-04 | tests\spec-003\content.test.mjs — "AC-003-04 JSON hỏng → CONTENT_PARSE_ERROR" |
-| AC-003-05 | tests\spec-003\content.test.mjs — "AC-003-05 bỏ qua file không phải .json, đuôi .JSON và thư mụ" |
-| AC-003-06 | tests\spec-003\content.test.mjs — "AC-003-06 getProfession khớp chính xác id, phân biệt hoa thư" |
-| AC-003-07 | tests\spec-003\tooling.test.mjs — "AC-003-07 type đã sinh khớp schema → types:check exit 0" |
-| AC-003-08 | tests\spec-003\tooling.test.mjs — "AC-003-08 schema đổi mà chưa sinh lại type → types:check exi" |
-| AC-003-09 | tests\spec-003\tooling.test.mjs — "AC-003-09 typecheck strict không lỗi" |
-| AC-003-10 | tests\spec-003\tooling.test.mjs — "AC-003-10 script check chạy types:check và typecheck trước n" |
-| AC-003-11 | tests\spec-003\build.test.mjs — "AC-003-11 trang chủ: lang vi, mỗi nghề đúng một link /nghe/<" |
-| AC-003-12 | tests\spec-003\build.test.mjs — "AC-003-12 trang nghề giáo viên THPT có đúng một h1 là tên ng" |
-| AC-003-13 | tests\spec-003\build.test.mjs — "AC-003-13 sinh trang cho đúng tập id, không thừa không thiếu" |
-| AC-003-14 | tests\spec-003\build.test.mjs — "AC-003-14 JS trên trình duyệt không tải file nội dung" |
-| AC-003-15 | tests\spec-003\build.test.mjs — "AC-003-15 tổng JS gzip của trang chủ ≤ 300 KB" |
-| AC-003-16 | tests\spec-003\tooling.test.mjs — "AC-003-16 6 gói lõi được ghim phiên bản chính xác" |
+| AC-003-01 | tests/spec-003/content.test.mjs — "AC-003-01 nạp thư mục nội dung thật: đủ file, có giao-vien-t" |
+| AC-003-02 | tests/spec-003/content.test.mjs — "AC-003-02 sắp xếp theo id, không theo thứ tự đọc file" |
+| AC-003-03 | tests/spec-003/content.test.mjs — "AC-003-03 tên file khác id → CONTENT_ID_MISMATCH" |
+| AC-003-04 | tests/spec-003/content.test.mjs — "AC-003-04 JSON hỏng → CONTENT_PARSE_ERROR" |
+| AC-003-05 | tests/spec-003/content.test.mjs — "AC-003-05 bỏ qua file không phải .json, đuôi .JSON và thư mụ" |
+| AC-003-06 | tests/spec-003/content.test.mjs — "AC-003-06 getProfession khớp chính xác id, phân biệt hoa thư" |
+| AC-003-07 | tests/spec-003/tooling.test.mjs — "AC-003-07 type đã sinh khớp schema → types:check exit 0" |
+| AC-003-08 | tests/spec-003/tooling.test.mjs — "AC-003-08 schema đổi mà chưa sinh lại type → types:check exi" |
+| AC-003-09 | tests/spec-003/tooling.test.mjs — "AC-003-09 typecheck strict không lỗi" |
+| AC-003-10 | tests/spec-003/tooling.test.mjs — "AC-003-10 script check chạy types:check và typecheck trước n" |
+| AC-003-11 | tests/spec-003/build.test.mjs — "AC-003-11 trang chủ: lang vi, mỗi nghề đúng một link /nghe/<" |
+| AC-003-12 | tests/spec-003/build.test.mjs — "AC-003-12 trang nghề giáo viên THPT có đúng một h1 là tên ng" |
+| AC-003-13 | tests/spec-003/build.test.mjs — "AC-003-13 sinh trang cho đúng tập id, không thừa không thiếu" |
+| AC-003-14 | tests/spec-003/build.test.mjs — "AC-003-14 JS trên trình duyệt không tải file nội dung" |
+| AC-003-15 | tests/spec-003/build.test.mjs — "AC-003-15 tổng JS gzip của trang chủ ≤ 300 KB" |
+| AC-003-16 | tests/spec-003/tooling.test.mjs — "AC-003-16 6 gói lõi được ghim phiên bản chính xác" |
 
 ## SPEC-004 — Trang hồ sơ nghề và trích dẫn nguồn
 
 | AC | Test |
 |---|---|
-| AC-004-01 | tests\spec-004\view.test.mjs — "AC-004-01 bỏ nhóm rỗng và mục không tồn tại" |
-| AC-004-02 | tests\spec-004\view.test.mjs — "AC-004-02 heading mục và nhóm theo bảng R-2" |
-| AC-004-03 | tests\spec-004\view.test.mjs — "AC-004-03 trích dẫn giữ thứ tự và phần tử trùng" |
-| AC-004-04 | tests\spec-004\view.test.mjs — "AC-004-04 source_id không tồn tại → UNKNOWN_SOURCE" |
-| AC-004-05 | tests\spec-004\view.test.mjs — "AC-004-05 nhãn độ tin cậy và cảnh báo" |
-| AC-004-06 | tests\spec-004\view.test.mjs — "AC-004-06 nhãn loại nguồn và ngày hiệu lực" |
-| AC-004-07 | tests\spec-004\view.test.mjs — "AC-004-07 simulationHref, aliases, scopeNote khi có và không" |
-| AC-004-08 | tests\spec-004\view.test.mjs — "AC-004-08 không đổi đối số; lộ trình theo thứ tự nodes" |
-| AC-004-09 | tests\spec-004\build.test.mjs — "AC-004-09 nhãn bản nháp, một h1, thứ tự h2" |
-| AC-004-10 | tests\spec-004\build.test.mjs — "AC-004-10 mỗi trích dẫn là một details có đúng một link mở t" |
-| AC-004-11 | tests\spec-004\build.test.mjs — "AC-004-11 số cảnh báo bằng số item cần kiểm chứng" |
-| AC-004-12 | tests\spec-004\build.test.mjs — "AC-004-12 có đúng một link chơi thử" |
-| AC-004-13 | tests\spec-004\build.test.mjs — "AC-004-13 trang hồ sơ không thêm script riêng" |
+| AC-004-01 | tests/spec-004/view.test.mjs — "AC-004-01 bỏ nhóm rỗng và mục không tồn tại" |
+| AC-004-02 | tests/spec-004/view.test.mjs — "AC-004-02 heading mục và nhóm theo bảng R-2" |
+| AC-004-03 | tests/spec-004/view.test.mjs — "AC-004-03 trích dẫn giữ thứ tự và phần tử trùng" |
+| AC-004-04 | tests/spec-004/view.test.mjs — "AC-004-04 source_id không tồn tại → UNKNOWN_SOURCE" |
+| AC-004-05 | tests/spec-004/view.test.mjs — "AC-004-05 nhãn độ tin cậy và cảnh báo" |
+| AC-004-06 | tests/spec-004/view.test.mjs — "AC-004-06 nhãn loại nguồn và ngày hiệu lực" |
+| AC-004-07 | tests/spec-004/view.test.mjs — "AC-004-07 simulationHref, aliases, scopeNote khi có và không" |
+| AC-004-08 | tests/spec-004/view.test.mjs — "AC-004-08 không đổi đối số; lộ trình theo thứ tự nodes" |
+| AC-004-09 | tests/spec-004/build.test.mjs — "AC-004-09 nhãn bản nháp, một h1, thứ tự h2" |
+| AC-004-10 | tests/spec-004/build.test.mjs — "AC-004-10 mỗi trích dẫn là một details có đúng một link mở t" |
+| AC-004-11 | tests/spec-004/build.test.mjs — "AC-004-11 số cảnh báo bằng số item cần kiểm chứng" |
+| AC-004-12 | tests/spec-004/build.test.mjs — "AC-004-12 có đúng một link chơi thử" |
+| AC-004-13 | tests/spec-004/build.test.mjs — "AC-004-13 trang hồ sơ không thêm script riêng" |
 
 ## SPEC-005 — Màn chơi "một ngày làm nghề" trên trình duyệt
 
 | AC | Test |
 |---|---|
-| AC-005-01 | tests\spec-005\controller.test.mjs — "AC-005-01 displayOrder đúng bảng mẫu" |
-| AC-005-02 | tests\spec-005\controller.test.mjs — "AC-005-02 mọi segment thật: hoán vị và không phải đồng nhất" |
-| AC-005-03 | tests\spec-005\controller.test.mjs — "AC-005-03 initialDraft sequence xáo theo displayOrder" |
-| AC-005-04 | tests\spec-005\controller.test.mjs — "AC-005-04 move trong biên thì dời, ngoài biên thì giữ nguyên" |
-| AC-005-05 | tests\spec-005\controller.test.mjs — "AC-005-05 choice: pick ghi đè, option lạ bị bỏ qua" |
-| AC-005-06 | tests\spec-005\controller.test.mjs — "AC-005-06 drag_sort: place và bucket lạ" |
-| AC-005-07 | tests\spec-005\controller.test.mjs — "AC-005-07 spot_error: toggle giữ tăng dần, dòng ngoài biên b" |
-| AC-005-08 | tests\spec-005\controller.test.mjs — "AC-005-08 dialogue: chỉ trả lời lượt kế tiếp" |
-| AC-005-09 | tests\spec-005\controller.test.mjs — "AC-005-09 time_budget: bước 30 phút, không vượt quỹ, không â" |
-| AC-005-10 | tests\spec-005\controller.test.mjs — "AC-005-10 update không sửa draft truyền vào" |
-| AC-005-11 | tests\spec-005\controller.test.mjs — "AC-005-11 toAnswer của draft đủ được engine chấp nhận" |
-| AC-005-12 | tests\spec-005\controller.test.mjs — "AC-005-12 formatDelta theo thứ tự stats, bỏ 0 và khóa lạ" |
-| AC-005-13 | tests\spec-005\controller.test.mjs — "AC-005-13 toàn bộ conformance vectors đạt" |
-| AC-005-14 | tests\spec-005\build.test.mjs — "AC-005-14 sinh trang màn chơi cho đúng các nghề có day_simul" |
-| AC-005-15 | tests\spec-005\build.test.mjs — "AC-005-15 JS không chứa đường dẫn nội dung" |
-| AC-005-16 | tests\spec-005\build.test.mjs — "AC-005-16 tổng JS gzip trang màn chơi ≤ 300 KB" |
+| AC-005-01 | tests/spec-005/controller.test.mjs — "AC-005-01 displayOrder đúng bảng mẫu" |
+| AC-005-02 | tests/spec-005/controller.test.mjs — "AC-005-02 mọi segment thật: hoán vị và không phải đồng nhất" |
+| AC-005-03 | tests/spec-005/controller.test.mjs — "AC-005-03 initialDraft sequence xáo theo displayOrder" |
+| AC-005-04 | tests/spec-005/controller.test.mjs — "AC-005-04 move trong biên thì dời, ngoài biên thì giữ nguyên" |
+| AC-005-05 | tests/spec-005/controller.test.mjs — "AC-005-05 choice: pick ghi đè, option lạ bị bỏ qua" |
+| AC-005-06 | tests/spec-005/controller.test.mjs — "AC-005-06 drag_sort: place và bucket lạ" |
+| AC-005-07 | tests/spec-005/controller.test.mjs — "AC-005-07 spot_error: toggle giữ tăng dần, dòng ngoài biên b" |
+| AC-005-08 | tests/spec-005/controller.test.mjs — "AC-005-08 dialogue: chỉ trả lời lượt kế tiếp" |
+| AC-005-09 | tests/spec-005/controller.test.mjs — "AC-005-09 time_budget: bước 30 phút, không vượt quỹ, không â" |
+| AC-005-10 | tests/spec-005/controller.test.mjs — "AC-005-10 update không sửa draft truyền vào" |
+| AC-005-11 | tests/spec-005/controller.test.mjs — "AC-005-11 toAnswer của draft đủ được engine chấp nhận" |
+| AC-005-12 | tests/spec-005/controller.test.mjs — "AC-005-12 formatDelta theo thứ tự stats, bỏ 0 và khóa lạ" |
+| AC-005-13 | tests/spec-005/controller.test.mjs — "AC-005-13 toàn bộ conformance vectors đạt" |
+| AC-005-14 | tests/spec-005/build.test.mjs — "AC-005-14 sinh trang màn chơi cho đúng các nghề có day_simul" |
+| AC-005-15 | tests/spec-005/build.test.mjs — "AC-005-15 JS không chứa đường dẫn nội dung" |
+| AC-005-16 | tests/spec-005/build.test.mjs — "AC-005-16 tổng JS gzip trang màn chơi ≤ 300 KB" |
 
 ## SPEC-006 — Game thế giới 2D — đi lại và làm việc trong một ngày làm nghề
 
 | AC | Test |
 |---|---|
-| AC-006-01 | tests\spec-006\grid.test.mjs — "AC-006-01 toàn bộ conformance vectors đạt" |
-| AC-006-02 | tests\spec-006\bug-004.test.mjs — "BUG-004 AC-006-02 giữ phím thì luôn có hướng đi tiếp, nhả th"<br>tests\spec-006\bug-004.test.mjs — "BUG-004 AC-006-02 phím nhấn sau cùng được ưu tiên; nhả nó th"<br>tests\spec-006\bug-004.test.mjs — "BUG-004 AC-006-02 chạm nhanh trong lúc đang bước vẫn được áp"<br>tests\spec-006\bug-004.test.mjs — "BUG-004 AC-006-02 nhấn lại phím đang giữ (sự kiện lặp) không"<br>tests\spec-006\bug-004.test.mjs — "BUG-004 AC-006-02 clear() xóa mọi phím (mất focus, mở bảng t"<br>tests\spec-006\grid.test.mjs — "AC-006-02 step: tường, biên, ô bị chặn" |
-| AC-006-03 | tests\spec-006\grid.test.mjs — "AC-006-03 findPath: BFS ưu tiên up, right, down, left" |
-| AC-006-04 | tests\spec-006\grid.test.mjs — "AC-006-04 standSpots: thứ tự up, right, down, left và hướng " |
-| AC-006-05 | tests\spec-006\grid.test.mjs — "AC-006-05 canInteract chỉ khi quay mặt đúng vào target" |
-| AC-006-06 | tests\spec-006\world.test.mjs — "AC-006-06 thế giới mẫu hợp lệ → exit 0" |
-| AC-006-07 | tests\spec-006\world.test.mjs — "AC-006-07 các lỗi cấu trúc → exit 1, có tên file" |
-| AC-006-08 | tests\spec-006\world.test.mjs — "AC-006-08 target bị tường bao kín → exit 1" |
-| AC-006-09 | tests\spec-006\world.test.mjs — "AC-006-09 thế giới giáo viên THPT hợp lệ và đủ 7 segment" |
-| AC-006-10 | tests\spec-006\world.test.mjs — "AC-006-10 check chạy validate:world ngay sau validate" |
-| AC-006-11 | tests\spec-006\build.test.mjs — "AC-006-11 trang màn chơi có nút bắt đầu, script ban đầu khôn" |
-| AC-006-12 | tests\spec-006\build.test.mjs — "AC-006-12 chunk Phaser tải lười ≤ 600 KB gzip" |
-| AC-006-13 | tests\spec-006\build.test.mjs — "AC-006-13 ảnh tileset tồn tại và có giấy phép cho từng bộ as" |
-| AC-006-14 | tests\spec-006\playthrough.test.mjs — "AC-006-14 chơi hết ngày giáo viên trong thế giới, tới được m" |
+| AC-006-01 | tests/spec-006/grid.test.mjs — "AC-006-01 toàn bộ conformance vectors đạt" |
+| AC-006-02 | tests/spec-006/bug-004.test.mjs — "BUG-004 AC-006-02 giữ phím thì luôn có hướng đi tiếp, nhả th"<br>tests/spec-006/bug-004.test.mjs — "BUG-004 AC-006-02 phím nhấn sau cùng được ưu tiên; nhả nó th"<br>tests/spec-006/bug-004.test.mjs — "BUG-004 AC-006-02 chạm nhanh trong lúc đang bước vẫn được áp"<br>tests/spec-006/bug-004.test.mjs — "BUG-004 AC-006-02 nhấn lại phím đang giữ (sự kiện lặp) không"<br>tests/spec-006/bug-004.test.mjs — "BUG-004 AC-006-02 clear() xóa mọi phím (mất focus, mở bảng t"<br>tests/spec-006/grid.test.mjs — "AC-006-02 step: tường, biên, ô bị chặn" |
+| AC-006-03 | tests/spec-006/grid.test.mjs — "AC-006-03 findPath: BFS ưu tiên up, right, down, left" |
+| AC-006-04 | tests/spec-006/grid.test.mjs — "AC-006-04 standSpots: thứ tự up, right, down, left và hướng " |
+| AC-006-05 | tests/spec-006/grid.test.mjs — "AC-006-05 canInteract chỉ khi quay mặt đúng vào target" |
+| AC-006-06 | tests/spec-006/world.test.mjs — "AC-006-06 thế giới mẫu hợp lệ → exit 0" |
+| AC-006-07 | tests/spec-006/world.test.mjs — "AC-006-07 các lỗi cấu trúc → exit 1, có tên file" |
+| AC-006-08 | tests/spec-006/world.test.mjs — "AC-006-08 target bị tường bao kín → exit 1" |
+| AC-006-09 | tests/spec-006/world.test.mjs — "AC-006-09 thế giới giáo viên THPT hợp lệ và đủ 7 segment" |
+| AC-006-10 | tests/spec-006/world.test.mjs — "AC-006-10 check chạy validate:world ngay sau validate" |
+| AC-006-11 | tests/spec-006/build.test.mjs — "AC-006-11 trang màn chơi có nút bắt đầu, script ban đầu khôn" |
+| AC-006-12 | tests/spec-006/build.test.mjs — "AC-006-12 chunk Phaser tải lười ≤ 600 KB gzip" |
+| AC-006-13 | tests/spec-006/build.test.mjs — "AC-006-13 ảnh tileset tồn tại và có giấy phép cho từng bộ as" |
+| AC-006-14 | tests/spec-006/playthrough.test.mjs — "AC-006-14 chơi hết ngày giáo viên trong thế giới, tới được m" |
 
 ## SPEC-007 — Hoạt cảnh mini-game trong thế giới 2D
 
 | AC | Test |
 |---|---|
-| AC-007-01 | tests\spec-007\layout.test.mjs — "AC-007-01 toàn bộ conformance vectors đạt" |
-| AC-007-02 | tests\spec-007\layout.test.mjs — "AC-007-02 bong bóng nằm trên điểm neo, căn giữa" |
-| AC-007-03 | tests\spec-007\layout.test.mjs — "AC-007-03 bong bóng bị kẹp trong khung" |
-| AC-007-04 | tests\spec-007\layout.test.mjs — "AC-007-04 dropIndex đếm thẻ khác có tâm phía trên điểm thả" |
-| AC-007-05 | tests\spec-007\layout.test.mjs — "AC-007-05 thả thẻ ở dropIndex tạo đúng action move" |
-| AC-007-06 | tests\spec-007\layout.test.mjs — "AC-007-06 timeSlots tô ô theo thứ tự activity" |
-| AC-007-07 | tests\spec-007\layout.test.mjs — "AC-007-07 timeSlots chưa phân bổ thì toàn ô trống" |
-| AC-007-08 | tests\spec-007\layout.test.mjs — "AC-007-08 hitBucket: biên trái/trên tính vào khay, khe giữa " |
-| AC-007-09 | tests\spec-007\build.test.mjs — "AC-007-09 mã nguồn có đủ 6 hoạt cảnh" |
-| AC-007-10 | tests\spec-007\build.test.mjs — "AC-007-10 chunk game (Phaser) vẫn ≤ 600 KB gzip" |
+| AC-007-01 | tests/spec-007/layout.test.mjs — "AC-007-01 toàn bộ conformance vectors đạt" |
+| AC-007-02 | tests/spec-007/layout.test.mjs — "AC-007-02 bong bóng nằm trên điểm neo, căn giữa" |
+| AC-007-03 | tests/spec-007/layout.test.mjs — "AC-007-03 bong bóng bị kẹp trong khung" |
+| AC-007-04 | tests/spec-007/layout.test.mjs — "AC-007-04 dropIndex đếm thẻ khác có tâm phía trên điểm thả" |
+| AC-007-05 | tests/spec-007/layout.test.mjs — "AC-007-05 thả thẻ ở dropIndex tạo đúng action move" |
+| AC-007-06 | tests/spec-007/layout.test.mjs — "AC-007-06 timeSlots tô ô theo thứ tự activity" |
+| AC-007-07 | tests/spec-007/layout.test.mjs — "AC-007-07 timeSlots chưa phân bổ thì toàn ô trống" |
+| AC-007-08 | tests/spec-007/layout.test.mjs — "AC-007-08 hitBucket: biên trái/trên tính vào khay, khe giữa " |
+| AC-007-09 | tests/spec-007/build.test.mjs — "AC-007-09 mã nguồn có đủ 6 hoạt cảnh" |
+| AC-007-10 | tests/spec-007/build.test.mjs — "AC-007-10 chunk game (Phaser) vẫn ≤ 600 KB gzip" |
 
 ## SPEC-008 — Chuẩn đóng gói một nghề trải nghiệm sâu (nội dung + bản đồ game)
 
 | AC | Test |
 |---|---|
-| AC-008-01 | tests\spec-008\pack.test.mjs — "AC-008-01 gói hợp lệ → exit 0" |
-| AC-008-02 | tests\spec-008\pack.test.mjs — "AC-008-02 không đủ 7 segment → R-1" |
-| AC-008-03 | tests\spec-008\pack.test.mjs — "AC-008-03 ít loại task hoặc một loại quá 2 lần → R-2" |
-| AC-008-04 | tests\spec-008\pack.test.mjs — "AC-008-04 vượt giới hạn chữ → R-3" |
-| AC-008-05 | tests\spec-008\pack.test.mjs — "AC-008-05 stats không đúng 3 hoặc label dài → R-4" |
-| AC-008-06 | tests\spec-008\pack.test.mjs — "AC-008-06 thiếu testimony, trùng publisher, testimony không " |
-| AC-008-07 | tests\spec-008\pack.test.mjs — "AC-008-07 reviewed thiếu reviewed_by → chỉ cảnh báo, exit 0" |
-| AC-008-08 | tests\spec-008\pack.test.mjs — "AC-008-08 bản đồ có target bị bao kín → R-7" |
-| AC-008-09 | tests\spec-008\pack.test.mjs — "AC-008-09 check chạy check:pack ngay sau validate:world" |
-| AC-008-10 | tests\spec-008\playthrough.test.mjs — "AC-008-10 mọi gói sâu chơi hết ngày trong thế giới tới done" |
-| AC-008-11 | tests\spec-008\pack.test.mjs — "AC-008-11 nội dung thật đạt chuẩn gói sâu" |
+| AC-008-01 | tests/spec-008/pack.test.mjs — "AC-008-01 gói hợp lệ → exit 0" |
+| AC-008-02 | tests/spec-008/pack.test.mjs — "AC-008-02 không đủ 7 segment → R-1" |
+| AC-008-03 | tests/spec-008/pack.test.mjs — "AC-008-03 ít loại task hoặc một loại quá 2 lần → R-2" |
+| AC-008-04 | tests/spec-008/pack.test.mjs — "AC-008-04 vượt giới hạn chữ → R-3" |
+| AC-008-05 | tests/spec-008/pack.test.mjs — "AC-008-05 stats không đúng 3 hoặc label dài → R-4" |
+| AC-008-06 | tests/spec-008/pack.test.mjs — "AC-008-06 thiếu testimony, trùng publisher, testimony không " |
+| AC-008-07 | tests/spec-008/pack.test.mjs — "AC-008-07 reviewed thiếu reviewed_by → chỉ cảnh báo, exit 0" |
+| AC-008-08 | tests/spec-008/pack.test.mjs — "AC-008-08 bản đồ có target bị bao kín → R-7" |
+| AC-008-09 | tests/spec-008/pack.test.mjs — "AC-008-09 check chạy check:pack ngay sau validate:world" |
+| AC-008-10 | tests/spec-008/playthrough.test.mjs — "AC-008-10 mọi gói sâu chơi hết ngày trong thế giới tới done" |
+| AC-008-11 | tests/spec-008/pack.test.mjs — "AC-008-11 nội dung thật đạt chuẩn gói sâu" |
 
 ## SPEC-009 — Gói nghề Điều dưỡng (nội dung + bản đồ bệnh viện)
 
 | AC | Test |
 |---|---|
-| AC-009-01 | tests\spec-009\dieu-duong.test.mjs — "AC-009-01 hồ sơ Điều dưỡng qua validate" |
-| AC-009-02 | tests\spec-009\dieu-duong.test.mjs — "AC-009-02 bản đồ Điều dưỡng qua validate:world" |
-| AC-009-03 | tests\spec-009\dieu-duong.test.mjs — "AC-009-03 gói Điều dưỡng đạt check:pack" |
-| AC-009-04 | tests\spec-009\dieu-duong.test.mjs — "AC-009-04 chơi hết ngày Điều dưỡng tới done" |
-| AC-009-05 | tests\spec-009\dieu-duong.test.mjs — "AC-009-05 có nguồn pháp luật có ngày hiệu lực, draft, có phạ" |
-| AC-009-06 | tests\spec-009\dieu-duong.test.mjs — "AC-009-06 không có liều thuốc, nhiệt độ, huyết áp trong chữ " |
-| AC-009-07 | tests\spec-009\dieu-duong.test.mjs — "AC-009-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-009-01 | tests/spec-009/dieu-duong.test.mjs — "AC-009-01 hồ sơ Điều dưỡng qua validate" |
+| AC-009-02 | tests/spec-009/dieu-duong.test.mjs — "AC-009-02 bản đồ Điều dưỡng qua validate:world" |
+| AC-009-03 | tests/spec-009/dieu-duong.test.mjs — "AC-009-03 gói Điều dưỡng đạt check:pack" |
+| AC-009-04 | tests/spec-009/dieu-duong.test.mjs — "AC-009-04 chơi hết ngày Điều dưỡng tới done" |
+| AC-009-05 | tests/spec-009/dieu-duong.test.mjs — "AC-009-05 có nguồn pháp luật có ngày hiệu lực, draft, có phạ" |
+| AC-009-06 | tests/spec-009/dieu-duong.test.mjs — "AC-009-06 không có liều thuốc, nhiệt độ, huyết áp trong chữ " |
+| AC-009-07 | tests/spec-009/dieu-duong.test.mjs — "AC-009-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-010 — Gói nghề Lập trình viên (nội dung + bản đồ văn phòng phần mềm)
 
 | AC | Test |
 |---|---|
-| AC-010-01 | tests\spec-010\lap-trinh-vien.test.mjs — "AC-010-01 hồ sơ Lập trình viên qua validate" |
-| AC-010-02 | tests\spec-010\lap-trinh-vien.test.mjs — "AC-010-02 bản đồ Lập trình viên qua validate:world" |
-| AC-010-03 | tests\spec-010\lap-trinh-vien.test.mjs — "AC-010-03 gói Lập trình viên đạt check:pack" |
-| AC-010-04 | tests\spec-010\lap-trinh-vien.test.mjs — "AC-010-04 chơi hết ngày Lập trình viên tới done" |
-| AC-010-05 | tests\spec-010\lap-trinh-vien.test.mjs — "AC-010-05 có ≥ 2 nguồn thị trường từ 2 nơi phát hành, mỗi ng" |
-| AC-010-06 | tests\spec-010\lap-trinh-vien.test.mjs — "AC-010-06 review code dùng mã giả: dòng ≤ 70 ký tự, không có" |
-| AC-010-07 | tests\spec-010\lap-trinh-vien.test.mjs — "AC-010-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-010-01 | tests/spec-010/lap-trinh-vien.test.mjs — "AC-010-01 hồ sơ Lập trình viên qua validate" |
+| AC-010-02 | tests/spec-010/lap-trinh-vien.test.mjs — "AC-010-02 bản đồ Lập trình viên qua validate:world" |
+| AC-010-03 | tests/spec-010/lap-trinh-vien.test.mjs — "AC-010-03 gói Lập trình viên đạt check:pack" |
+| AC-010-04 | tests/spec-010/lap-trinh-vien.test.mjs — "AC-010-04 chơi hết ngày Lập trình viên tới done" |
+| AC-010-05 | tests/spec-010/lap-trinh-vien.test.mjs — "AC-010-05 có ≥ 2 nguồn thị trường từ 2 nơi phát hành, mỗi ng" |
+| AC-010-06 | tests/spec-010/lap-trinh-vien.test.mjs — "AC-010-06 review code dùng mã giả: dòng ≤ 70 ký tự, không có" |
+| AC-010-07 | tests/spec-010/lap-trinh-vien.test.mjs — "AC-010-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-011 — Gói nghề Kế toán (nội dung + bản đồ văn phòng doanh nghiệp)
 
 | AC | Test |
 |---|---|
-| AC-011-01 | tests\spec-011\ke-toan.test.mjs — "AC-011-01 hồ sơ Kế toán qua validate" |
-| AC-011-02 | tests\spec-011\ke-toan.test.mjs — "AC-011-02 bản đồ Kế toán qua validate:world" |
-| AC-011-03 | tests\spec-011\ke-toan.test.mjs — "AC-011-03 gói Kế toán đạt check:pack" |
-| AC-011-04 | tests\spec-011\ke-toan.test.mjs — "AC-011-04 chơi hết ngày Kế toán tới done" |
-| AC-011-05 | tests\spec-011\ke-toan.test.mjs — "AC-011-05 có ≥ 2 nguồn law có effective_date" |
-| AC-011-06 | tests\spec-011\ke-toan.test.mjs — "AC-011-06 phần 4 có lựa chọn làm Độ chính xác giảm" |
-| AC-011-07 | tests\spec-011\ke-toan.test.mjs — "AC-011-07 mã số trong hóa đơn spot_error chỉ gồm chữ số 0" |
-| AC-011-08 | tests\spec-011\ke-toan.test.mjs — "AC-011-08 bản build có trang hồ sơ và trang màn chơi" |
+| AC-011-01 | tests/spec-011/ke-toan.test.mjs — "AC-011-01 hồ sơ Kế toán qua validate" |
+| AC-011-02 | tests/spec-011/ke-toan.test.mjs — "AC-011-02 bản đồ Kế toán qua validate:world" |
+| AC-011-03 | tests/spec-011/ke-toan.test.mjs — "AC-011-03 gói Kế toán đạt check:pack" |
+| AC-011-04 | tests/spec-011/ke-toan.test.mjs — "AC-011-04 chơi hết ngày Kế toán tới done" |
+| AC-011-05 | tests/spec-011/ke-toan.test.mjs — "AC-011-05 có ≥ 2 nguồn law có effective_date" |
+| AC-011-06 | tests/spec-011/ke-toan.test.mjs — "AC-011-06 phần 4 có lựa chọn làm Độ chính xác giảm" |
+| AC-011-07 | tests/spec-011/ke-toan.test.mjs — "AC-011-07 mã số trong hóa đơn spot_error chỉ gồm chữ số 0" |
+| AC-011-08 | tests/spec-011/ke-toan.test.mjs — "AC-011-08 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-012 — Gói nghề Kỹ sư xây dựng (nội dung + bản đồ công trường)
 
 | AC | Test |
 |---|---|
-| AC-012-01 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-01 hồ sơ Kỹ sư xây dựng qua validate" |
-| AC-012-02 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-02 bản đồ Kỹ sư xây dựng qua validate:world" |
-| AC-012-03 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-03 gói Kỹ sư xây dựng đạt check:pack" |
-| AC-012-04 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-04 chơi hết ngày Kỹ sư xây dựng tới done" |
-| AC-012-05 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-05 có ≥ 2 nguồn law có effective_date" |
-| AC-012-06 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-06 phần 3 có lựa chọn làm an toàn giảm" |
-| AC-012-07 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-07 mọi tileset của gói có License.txt cùng thư mục" |
-| AC-012-08 | tests\spec-012\ky-su-xay-dung.test.mjs — "AC-012-08 bản build có trang hồ sơ và trang màn chơi" |
+| AC-012-01 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-01 hồ sơ Kỹ sư xây dựng qua validate" |
+| AC-012-02 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-02 bản đồ Kỹ sư xây dựng qua validate:world" |
+| AC-012-03 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-03 gói Kỹ sư xây dựng đạt check:pack" |
+| AC-012-04 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-04 chơi hết ngày Kỹ sư xây dựng tới done" |
+| AC-012-05 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-05 có ≥ 2 nguồn law có effective_date" |
+| AC-012-06 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-06 phần 3 có lựa chọn làm an toàn giảm" |
+| AC-012-07 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-07 mọi tileset của gói có License.txt cùng thư mục" |
+| AC-012-08 | tests/spec-012/ky-su-xay-dung.test.mjs — "AC-012-08 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-013 — Gói nghề Nhân viên Marketing (nội dung + bản đồ agency)
 
 | AC | Test |
 |---|---|
-| AC-013-01 | tests\spec-013\nhan-vien-marketing.test.mjs — "AC-013-01 hồ sơ Nhân viên Marketing qua validate" |
-| AC-013-02 | tests\spec-013\nhan-vien-marketing.test.mjs — "AC-013-02 bản đồ Nhân viên Marketing qua validate:world và c" |
-| AC-013-03 | tests\spec-013\nhan-vien-marketing.test.mjs — "AC-013-03 gói Nhân viên Marketing đạt check:pack" |
-| AC-013-04 | tests\spec-013\nhan-vien-marketing.test.mjs — "AC-013-04 chơi hết ngày Nhân viên Marketing tới done" |
-| AC-013-05 | tests\spec-013\nhan-vien-marketing.test.mjs — "AC-013-05 có nguồn law có effective_date và market có issued" |
-| AC-013-06 | tests\spec-013\nhan-vien-marketing.test.mjs — "AC-013-06 phần 6 chia đúng 180 phút bằng time_budget" |
-| AC-013-07 | tests\spec-013\nhan-vien-marketing.test.mjs — "AC-013-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-013-01 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-01 hồ sơ Nhân viên Marketing qua validate" |
+| AC-013-02 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-02 bản đồ Nhân viên Marketing qua validate:world và c" |
+| AC-013-03 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-03 gói Nhân viên Marketing đạt check:pack" |
+| AC-013-04 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-04 chơi hết ngày Nhân viên Marketing tới done" |
+| AC-013-05 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-05 có nguồn law có effective_date và market có issued" |
+| AC-013-06 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-06 phần 6 chia đúng 180 phút bằng time_budget" |
+| AC-013-07 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-014 — Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề
 
 | AC | Test |
 |---|---|
-| AC-014-01 | tests\spec-014\story.test.mjs — "AC-014-01 đạt toàn bộ conformance vectors" |
-| AC-014-02 | tests\spec-014\story.test.mjs — "AC-014-02 createStory ném INVALID_STORY khi tham số sai" |
-| AC-014-03 | tests\spec-014\story.test.mjs — "AC-014-03 thao tác không có trong bảng trả về chính state cũ" |
-| AC-014-04 | tests\spec-014\story.test.mjs — "AC-014-04 reduce không sửa state gốc" |
-| AC-014-05 | tests\spec-014\story.test.mjs — "AC-014-05 interact không thêm trùng vào seen" |
-| AC-014-06 | tests\spec-014\story.test.mjs — "AC-014-06 mọi gói sâu chơi trọn ngày bằng story.ts" |
-| AC-014-07 | tests\spec-014\story.test.mjs — "AC-014-07 game không gọi engine, controller hay mini-game" |
-| AC-014-08 | tests\spec-014\story.test.mjs — "AC-014-08 GamePlayer không còn chữ chấm đúng/sai" |
-| AC-014-09 | tests\spec-014\story.test.mjs — "AC-014-09 GamePlayer có thẻ Ngoài đời thật và màn kết mới" |
-| AC-014-10 | tests\spec-014\story.test.mjs — "AC-014-10 trang một ngày của mọi nghề có bản đồ có nút bắt đ" |
-| AC-014-11 | tests\spec-014\story.test.mjs — "AC-014-11 không file test đã khóa nào bị sửa" |
+| AC-014-01 | tests/spec-014/story.test.mjs — "AC-014-01 đạt toàn bộ conformance vectors" |
+| AC-014-02 | tests/spec-014/story.test.mjs — "AC-014-02 createStory ném INVALID_STORY khi tham số sai" |
+| AC-014-03 | tests/spec-014/story.test.mjs — "AC-014-03 thao tác không có trong bảng trả về chính state cũ" |
+| AC-014-04 | tests/spec-014/story.test.mjs — "AC-014-04 reduce không sửa state gốc" |
+| AC-014-05 | tests/spec-014/story.test.mjs — "AC-014-05 interact không thêm trùng vào seen" |
+| AC-014-06 | tests/spec-014/story.test.mjs — "AC-014-06 mọi gói sâu chơi trọn ngày bằng story.ts" |
+| AC-014-07 | tests/spec-014/story.test.mjs — "AC-014-07 game không gọi engine, controller hay mini-game" |
+| AC-014-08 | tests/spec-014/story.test.mjs — "AC-014-08 GamePlayer không còn chữ chấm đúng/sai" |
+| AC-014-09 | tests/spec-014/story.test.mjs — "AC-014-09 GamePlayer có thẻ Ngoài đời thật và màn kết mới" |
+| AC-014-10 | tests/spec-014/story.test.mjs — "AC-014-10 trang một ngày của mọi nghề có bản đồ có nút bắt đ" |
 
 ## SPEC-015 — Gói nghề Dược sĩ nhà thuốc (nội dung + bản đồ nhà thuốc)
 
 | AC | Test |
 |---|---|
-| AC-015-01 | tests\spec-015\duoc-si.test.mjs — "AC-015-01 hồ sơ Dược sĩ qua validate" |
-| AC-015-02 | tests\spec-015\duoc-si.test.mjs — "AC-015-02 bản đồ Dược sĩ qua validate:world và chỉ có một bả" |
-| AC-015-03 | tests\spec-015\duoc-si.test.mjs — "AC-015-03 gói Dược sĩ đạt check:pack" |
-| AC-015-04 | tests\spec-015\duoc-si.test.mjs — "AC-015-04 chơi hết ngày Dược sĩ tới done" |
-| AC-015-05 | tests\spec-015\duoc-si.test.mjs — "AC-015-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-015-06 | tests\spec-015\duoc-si.test.mjs — "AC-015-06 phần 6 chia đúng 180 phút bằng time_budget" |
-| AC-015-07 | tests\spec-015\duoc-si.test.mjs — "AC-015-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-015-01 | tests/spec-015/duoc-si.test.mjs — "AC-015-01 hồ sơ Dược sĩ qua validate" |
+| AC-015-02 | tests/spec-015/duoc-si.test.mjs — "AC-015-02 bản đồ Dược sĩ qua validate:world và chỉ có một bả" |
+| AC-015-03 | tests/spec-015/duoc-si.test.mjs — "AC-015-03 gói Dược sĩ đạt check:pack" |
+| AC-015-04 | tests/spec-015/duoc-si.test.mjs — "AC-015-04 chơi hết ngày Dược sĩ tới done" |
+| AC-015-05 | tests/spec-015/duoc-si.test.mjs — "AC-015-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-015-06 | tests/spec-015/duoc-si.test.mjs — "AC-015-06 phần 6 chia đúng 180 phút bằng time_budget" |
+| AC-015-07 | tests/spec-015/duoc-si.test.mjs — "AC-015-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-016 — Gói nghề Luật sư (nội dung + bản đồ văn phòng luật)
 
 | AC | Test |
 |---|---|
-| AC-016-01 | tests\spec-016\luat-su.test.mjs — "AC-016-01 hồ sơ Luật sư qua validate" |
-| AC-016-02 | tests\spec-016\luat-su.test.mjs — "AC-016-02 bản đồ Luật sư qua validate:world và chỉ có một bả" |
-| AC-016-03 | tests\spec-016\luat-su.test.mjs — "AC-016-03 gói Luật sư đạt check:pack" |
-| AC-016-04 | tests\spec-016\luat-su.test.mjs — "AC-016-04 chơi hết ngày Luật sư tới done" |
-| AC-016-05 | tests\spec-016\luat-su.test.mjs — "AC-016-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-016-06 | tests\spec-016\luat-su.test.mjs — "AC-016-06 phần 6 chia đúng 180 phút bằng time_budget" |
-| AC-016-07 | tests\spec-016\luat-su.test.mjs — "AC-016-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-016-01 | tests/spec-016/luat-su.test.mjs — "AC-016-01 hồ sơ Luật sư qua validate" |
+| AC-016-02 | tests/spec-016/luat-su.test.mjs — "AC-016-02 bản đồ Luật sư qua validate:world và chỉ có một bả" |
+| AC-016-03 | tests/spec-016/luat-su.test.mjs — "AC-016-03 gói Luật sư đạt check:pack" |
+| AC-016-04 | tests/spec-016/luat-su.test.mjs — "AC-016-04 chơi hết ngày Luật sư tới done" |
+| AC-016-05 | tests/spec-016/luat-su.test.mjs — "AC-016-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-016-06 | tests/spec-016/luat-su.test.mjs — "AC-016-06 phần 6 chia đúng 180 phút bằng time_budget" |
+| AC-016-07 | tests/spec-016/luat-su.test.mjs — "AC-016-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-017 — Gói nghề Nhà thiết kế đồ họa (nội dung + bản đồ studio)
 
 | AC | Test |
 |---|---|
-| AC-017-01 | tests\spec-017\thiet-ke-do-hoa.test.mjs — "AC-017-01 hồ sơ Thiết kế đồ họa qua validate" |
-| AC-017-02 | tests\spec-017\thiet-ke-do-hoa.test.mjs — "AC-017-02 bản đồ Thiết kế đồ họa qua validate:world và chỉ c" |
-| AC-017-03 | tests\spec-017\thiet-ke-do-hoa.test.mjs — "AC-017-03 gói Thiết kế đồ họa đạt check:pack" |
-| AC-017-04 | tests\spec-017\thiet-ke-do-hoa.test.mjs — "AC-017-04 chơi hết ngày Thiết kế đồ họa tới done" |
-| AC-017-05 | tests\spec-017\thiet-ke-do-hoa.test.mjs — "AC-017-05 có nguồn law có effective_date và market có issued" |
-| AC-017-06 | tests\spec-017\thiet-ke-do-hoa.test.mjs — "AC-017-06 phần 6 chia đúng 180 phút bằng time_budget" |
-| AC-017-07 | tests\spec-017\thiet-ke-do-hoa.test.mjs — "AC-017-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-017-01 | tests/spec-017/thiet-ke-do-hoa.test.mjs — "AC-017-01 hồ sơ Thiết kế đồ họa qua validate" |
+| AC-017-02 | tests/spec-017/thiet-ke-do-hoa.test.mjs — "AC-017-02 bản đồ Thiết kế đồ họa qua validate:world và chỉ c" |
+| AC-017-03 | tests/spec-017/thiet-ke-do-hoa.test.mjs — "AC-017-03 gói Thiết kế đồ họa đạt check:pack" |
+| AC-017-04 | tests/spec-017/thiet-ke-do-hoa.test.mjs — "AC-017-04 chơi hết ngày Thiết kế đồ họa tới done" |
+| AC-017-05 | tests/spec-017/thiet-ke-do-hoa.test.mjs — "AC-017-05 có nguồn law có effective_date và market có issued" |
+| AC-017-06 | tests/spec-017/thiet-ke-do-hoa.test.mjs — "AC-017-06 phần 6 chia đúng 180 phút bằng time_budget" |
+| AC-017-07 | tests/spec-017/thiet-ke-do-hoa.test.mjs — "AC-017-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-018 — Gói nghề Giao dịch viên ngân hàng (nội dung + bản đồ chi nhánh)
 
 | AC | Test |
 |---|---|
-| AC-018-01 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-01 hồ sơ Giao dịch viên ngân hàng qua validate" |
-| AC-018-02 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-02 bản đồ Giao dịch viên ngân hàng qua validate:world" |
-| AC-018-03 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-03 gói Giao dịch viên ngân hàng đạt check:pack" |
-| AC-018-04 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-04 chơi hết ngày Giao dịch viên ngân hàng tới done" |
-| AC-018-05 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-018-06 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-06 phần 6 chia đúng 180 phút bằng time_budget" |
-| AC-018-07 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-07 phần 5 có lựa chọn vì khách hàng không bị trừ chin" |
-| AC-018-08 | tests\spec-018\giao-dich-vien-ngan-hang.test.mjs — "AC-018-08 bản build có trang hồ sơ và trang màn chơi" |
+| AC-018-01 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-01 hồ sơ Giao dịch viên ngân hàng qua validate" |
+| AC-018-02 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-02 bản đồ Giao dịch viên ngân hàng qua validate:world" |
+| AC-018-03 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-03 gói Giao dịch viên ngân hàng đạt check:pack" |
+| AC-018-04 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-04 chơi hết ngày Giao dịch viên ngân hàng tới done" |
+| AC-018-05 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-018-06 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-06 phần 6 chia đúng 180 phút bằng time_budget" |
+| AC-018-07 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-07 phần 5 có lựa chọn vì khách hàng không bị trừ chin" |
+| AC-018-08 | tests/spec-018/giao-dich-vien-ngan-hang.test.mjs — "AC-018-08 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-019 — Gói nghề Đầu bếp nhà hàng (nội dung + bản đồ bếp)
 
 | AC | Test |
 |---|---|
-| AC-019-01 | tests\spec-019\dau-bep.test.mjs — "AC-019-01 hồ sơ Đầu bếp qua validate" |
-| AC-019-02 | tests\spec-019\dau-bep.test.mjs — "AC-019-02 bản đồ Đầu bếp qua validate:world và chỉ có một bả" |
-| AC-019-03 | tests\spec-019\dau-bep.test.mjs — "AC-019-03 gói Đầu bếp đạt check:pack" |
-| AC-019-04 | tests\spec-019\dau-bep.test.mjs — "AC-019-04 chơi hết ngày Đầu bếp tới done" |
-| AC-019-05 | tests\spec-019\dau-bep.test.mjs — "AC-019-05 có nguồn law có effective_date và market có issued" |
-| AC-019-06 | tests\spec-019\dau-bep.test.mjs — "AC-019-06 phần 6 chia đúng 180 phút bằng time_budget" |
-| AC-019-07 | tests\spec-019\dau-bep.test.mjs — "AC-019-07 phần 4 không lựa chọn bỏ qua dị ứng nào làm tăng v" |
-| AC-019-08 | tests\spec-019\dau-bep.test.mjs — "AC-019-08 bản build có trang hồ sơ và trang màn chơi" |
+| AC-019-01 | tests/spec-019/dau-bep.test.mjs — "AC-019-01 hồ sơ Đầu bếp qua validate" |
+| AC-019-02 | tests/spec-019/dau-bep.test.mjs — "AC-019-02 bản đồ Đầu bếp qua validate:world và chỉ có một bả" |
+| AC-019-03 | tests/spec-019/dau-bep.test.mjs — "AC-019-03 gói Đầu bếp đạt check:pack" |
+| AC-019-04 | tests/spec-019/dau-bep.test.mjs — "AC-019-04 chơi hết ngày Đầu bếp tới done" |
+| AC-019-05 | tests/spec-019/dau-bep.test.mjs — "AC-019-05 có nguồn law có effective_date và market có issued" |
+| AC-019-06 | tests/spec-019/dau-bep.test.mjs — "AC-019-06 phần 6 chia đúng 180 phút bằng time_budget" |
+| AC-019-07 | tests/spec-019/dau-bep.test.mjs — "AC-019-07 phần 4 không lựa chọn bỏ qua dị ứng nào làm tăng v" |
+| AC-019-08 | tests/spec-019/dau-bep.test.mjs — "AC-019-08 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-020 — Gói nghề Kiến trúc sư (nội dung + bản đồ văn phòng kiến trúc)
 
 | AC | Test |
 |---|---|
-| AC-020-01 | tests\spec-020\kien-truc-su.test.mjs — "AC-020-01 hồ sơ Kiến trúc sư qua validate" |
-| AC-020-02 | tests\spec-020\kien-truc-su.test.mjs — "AC-020-02 bản đồ Kiến trúc sư qua validate:world và chỉ có m" |
-| AC-020-03 | tests\spec-020\kien-truc-su.test.mjs — "AC-020-03 gói Kiến trúc sư đạt check:pack" |
-| AC-020-04 | tests\spec-020\kien-truc-su.test.mjs — "AC-020-04 chơi hết ngày Kiến trúc sư tới done" |
-| AC-020-05 | tests\spec-020\kien-truc-su.test.mjs — "AC-020-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-020-06 | tests\spec-020\kien-truc-su.test.mjs — "AC-020-06 phần 6 chia đúng 180 phút bằng time_budget" |
-| AC-020-07 | tests\spec-020\kien-truc-su.test.mjs — "AC-020-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-020-01 | tests/spec-020/kien-truc-su.test.mjs — "AC-020-01 hồ sơ Kiến trúc sư qua validate" |
+| AC-020-02 | tests/spec-020/kien-truc-su.test.mjs — "AC-020-02 bản đồ Kiến trúc sư qua validate:world và chỉ có m" |
+| AC-020-03 | tests/spec-020/kien-truc-su.test.mjs — "AC-020-03 gói Kiến trúc sư đạt check:pack" |
+| AC-020-04 | tests/spec-020/kien-truc-su.test.mjs — "AC-020-04 chơi hết ngày Kiến trúc sư tới done" |
+| AC-020-05 | tests/spec-020/kien-truc-su.test.mjs — "AC-020-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-020-06 | tests/spec-020/kien-truc-su.test.mjs — "AC-020-06 phần 6 chia đúng 180 phút bằng time_budget" |
+| AC-020-07 | tests/spec-020/kien-truc-su.test.mjs — "AC-020-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-021 — Gói nghề Giáo viên mầm non (nội dung + bản đồ lớp mẫu giáo)
 
 | AC | Test |
 |---|---|
-| AC-021-01 | tests\spec-021\giao-vien-mam-non.test.mjs — "AC-021-01 hồ sơ Giáo viên mầm non qua validate" |
-| AC-021-02 | tests\spec-021\giao-vien-mam-non.test.mjs — "AC-021-02 bản đồ Giáo viên mầm non qua validate:world và chỉ" |
-| AC-021-03 | tests\spec-021\giao-vien-mam-non.test.mjs — "AC-021-03 gói Giáo viên mầm non đạt check:pack" |
-| AC-021-04 | tests\spec-021\giao-vien-mam-non.test.mjs — "AC-021-04 chơi hết ngày Giáo viên mầm non tới done" |
-| AC-021-05 | tests\spec-021\giao-vien-mam-non.test.mjs — "AC-021-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-021-06 | tests\spec-021\giao-vien-mam-non.test.mjs — "AC-021-06 phần 5 chia đúng 120 phút bằng time_budget" |
-| AC-021-07 | tests\spec-021\giao-vien-mam-non.test.mjs — "AC-021-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-021-01 | tests/spec-021/giao-vien-mam-non.test.mjs — "AC-021-01 hồ sơ Giáo viên mầm non qua validate" |
+| AC-021-02 | tests/spec-021/giao-vien-mam-non.test.mjs — "AC-021-02 bản đồ Giáo viên mầm non qua validate:world và chỉ" |
+| AC-021-03 | tests/spec-021/giao-vien-mam-non.test.mjs — "AC-021-03 gói Giáo viên mầm non đạt check:pack" |
+| AC-021-04 | tests/spec-021/giao-vien-mam-non.test.mjs — "AC-021-04 chơi hết ngày Giáo viên mầm non tới done" |
+| AC-021-05 | tests/spec-021/giao-vien-mam-non.test.mjs — "AC-021-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-021-06 | tests/spec-021/giao-vien-mam-non.test.mjs — "AC-021-06 phần 5 chia đúng 120 phút bằng time_budget" |
+| AC-021-07 | tests/spec-021/giao-vien-mam-non.test.mjs — "AC-021-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-022 — Gói nghề Phóng viên (nội dung + bản đồ tòa soạn)
 
 | AC | Test |
 |---|---|
-| AC-022-01 | tests\spec-022\phong-vien.test.mjs — "AC-022-01 hồ sơ Phóng viên qua validate" |
-| AC-022-02 | tests\spec-022\phong-vien.test.mjs — "AC-022-02 bản đồ Phóng viên qua validate:world và chỉ có một" |
-| AC-022-03 | tests\spec-022\phong-vien.test.mjs — "AC-022-03 gói Phóng viên đạt check:pack" |
-| AC-022-04 | tests\spec-022\phong-vien.test.mjs — "AC-022-04 chơi hết ngày Phóng viên tới done" |
-| AC-022-05 | tests\spec-022\phong-vien.test.mjs — "AC-022-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-022-06 | tests\spec-022\phong-vien.test.mjs — "AC-022-06 phần 5 chia đúng 120 phút bằng time_budget" |
-| AC-022-07 | tests\spec-022\phong-vien.test.mjs — "AC-022-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-022-01 | tests/spec-022/phong-vien.test.mjs — "AC-022-01 hồ sơ Phóng viên qua validate" |
+| AC-022-02 | tests/spec-022/phong-vien.test.mjs — "AC-022-02 bản đồ Phóng viên qua validate:world và chỉ có một" |
+| AC-022-03 | tests/spec-022/phong-vien.test.mjs — "AC-022-03 gói Phóng viên đạt check:pack" |
+| AC-022-04 | tests/spec-022/phong-vien.test.mjs — "AC-022-04 chơi hết ngày Phóng viên tới done" |
+| AC-022-05 | tests/spec-022/phong-vien.test.mjs — "AC-022-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-022-06 | tests/spec-022/phong-vien.test.mjs — "AC-022-06 phần 5 chia đúng 120 phút bằng time_budget" |
+| AC-022-07 | tests/spec-022/phong-vien.test.mjs — "AC-022-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-023 — Gói nghề Hướng dẫn viên du lịch (nội dung + bản đồ điểm tham quan)
 
 | AC | Test |
 |---|---|
-| AC-023-01 | tests\spec-023\huong-dan-vien-du-lich.test.mjs — "AC-023-01 hồ sơ Hướng dẫn viên du lịch qua validate" |
-| AC-023-02 | tests\spec-023\huong-dan-vien-du-lich.test.mjs — "AC-023-02 bản đồ Hướng dẫn viên du lịch qua validate:world v" |
-| AC-023-03 | tests\spec-023\huong-dan-vien-du-lich.test.mjs — "AC-023-03 gói Hướng dẫn viên du lịch đạt check:pack" |
-| AC-023-04 | tests\spec-023\huong-dan-vien-du-lich.test.mjs — "AC-023-04 chơi hết ngày Hướng dẫn viên du lịch tới done" |
-| AC-023-05 | tests\spec-023\huong-dan-vien-du-lich.test.mjs — "AC-023-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-023-06 | tests\spec-023\huong-dan-vien-du-lich.test.mjs — "AC-023-06 phần 5 chia đúng 120 phút bằng time_budget" |
-| AC-023-07 | tests\spec-023\huong-dan-vien-du-lich.test.mjs — "AC-023-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-023-01 | tests/spec-023/huong-dan-vien-du-lich.test.mjs — "AC-023-01 hồ sơ Hướng dẫn viên du lịch qua validate" |
+| AC-023-02 | tests/spec-023/huong-dan-vien-du-lich.test.mjs — "AC-023-02 bản đồ Hướng dẫn viên du lịch qua validate:world v" |
+| AC-023-03 | tests/spec-023/huong-dan-vien-du-lich.test.mjs — "AC-023-03 gói Hướng dẫn viên du lịch đạt check:pack" |
+| AC-023-04 | tests/spec-023/huong-dan-vien-du-lich.test.mjs — "AC-023-04 chơi hết ngày Hướng dẫn viên du lịch tới done" |
+| AC-023-05 | tests/spec-023/huong-dan-vien-du-lich.test.mjs — "AC-023-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-023-06 | tests/spec-023/huong-dan-vien-du-lich.test.mjs — "AC-023-06 phần 5 chia đúng 120 phút bằng time_budget" |
+| AC-023-07 | tests/spec-023/huong-dan-vien-du-lich.test.mjs — "AC-023-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-024 — Gói nghề Chuyên viên nhân sự (nội dung + bản đồ phòng nhân sự)
 
 | AC | Test |
 |---|---|
-| AC-024-01 | tests\spec-024\chuyen-vien-nhan-su.test.mjs — "AC-024-01 hồ sơ Chuyên viên nhân sự qua validate" |
-| AC-024-02 | tests\spec-024\chuyen-vien-nhan-su.test.mjs — "AC-024-02 bản đồ Chuyên viên nhân sự qua validate:world và c" |
-| AC-024-03 | tests\spec-024\chuyen-vien-nhan-su.test.mjs — "AC-024-03 gói Chuyên viên nhân sự đạt check:pack" |
-| AC-024-04 | tests\spec-024\chuyen-vien-nhan-su.test.mjs — "AC-024-04 chơi hết ngày Chuyên viên nhân sự tới done" |
-| AC-024-05 | tests\spec-024\chuyen-vien-nhan-su.test.mjs — "AC-024-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-024-06 | tests\spec-024\chuyen-vien-nhan-su.test.mjs — "AC-024-06 phần 6 chia đúng 120 phút bằng time_budget" |
-| AC-024-07 | tests\spec-024\chuyen-vien-nhan-su.test.mjs — "AC-024-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-024-01 | tests/spec-024/chuyen-vien-nhan-su.test.mjs — "AC-024-01 hồ sơ Chuyên viên nhân sự qua validate" |
+| AC-024-02 | tests/spec-024/chuyen-vien-nhan-su.test.mjs — "AC-024-02 bản đồ Chuyên viên nhân sự qua validate:world và c" |
+| AC-024-03 | tests/spec-024/chuyen-vien-nhan-su.test.mjs — "AC-024-03 gói Chuyên viên nhân sự đạt check:pack" |
+| AC-024-04 | tests/spec-024/chuyen-vien-nhan-su.test.mjs — "AC-024-04 chơi hết ngày Chuyên viên nhân sự tới done" |
+| AC-024-05 | tests/spec-024/chuyen-vien-nhan-su.test.mjs — "AC-024-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-024-06 | tests/spec-024/chuyen-vien-nhan-su.test.mjs — "AC-024-06 phần 6 chia đúng 120 phút bằng time_budget" |
+| AC-024-07 | tests/spec-024/chuyen-vien-nhan-su.test.mjs — "AC-024-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-025 — Gói nghề Kỹ thuật viên ô tô (nội dung + bản đồ xưởng dịch vụ)
 
 | AC | Test |
 |---|---|
-| AC-025-01 | tests\spec-025\ky-thuat-vien-o-to.test.mjs — "AC-025-01 hồ sơ Kỹ thuật viên ô tô qua validate" |
-| AC-025-02 | tests\spec-025\ky-thuat-vien-o-to.test.mjs — "AC-025-02 bản đồ Kỹ thuật viên ô tô qua validate:world và ch" |
-| AC-025-03 | tests\spec-025\ky-thuat-vien-o-to.test.mjs — "AC-025-03 gói Kỹ thuật viên ô tô đạt check:pack" |
-| AC-025-04 | tests\spec-025\ky-thuat-vien-o-to.test.mjs — "AC-025-04 chơi hết ngày Kỹ thuật viên ô tô tới done" |
-| AC-025-05 | tests\spec-025\ky-thuat-vien-o-to.test.mjs — "AC-025-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-025-06 | tests\spec-025\ky-thuat-vien-o-to.test.mjs — "AC-025-06 phần 5 chia đúng 180 phút bằng time_budget" |
-| AC-025-07 | tests\spec-025\ky-thuat-vien-o-to.test.mjs — "AC-025-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-025-01 | tests/spec-025/ky-thuat-vien-o-to.test.mjs — "AC-025-01 hồ sơ Kỹ thuật viên ô tô qua validate" |
+| AC-025-02 | tests/spec-025/ky-thuat-vien-o-to.test.mjs — "AC-025-02 bản đồ Kỹ thuật viên ô tô qua validate:world và ch" |
+| AC-025-03 | tests/spec-025/ky-thuat-vien-o-to.test.mjs — "AC-025-03 gói Kỹ thuật viên ô tô đạt check:pack" |
+| AC-025-04 | tests/spec-025/ky-thuat-vien-o-to.test.mjs — "AC-025-04 chơi hết ngày Kỹ thuật viên ô tô tới done" |
+| AC-025-05 | tests/spec-025/ky-thuat-vien-o-to.test.mjs — "AC-025-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-025-06 | tests/spec-025/ky-thuat-vien-o-to.test.mjs — "AC-025-06 phần 5 chia đúng 180 phút bằng time_budget" |
+| AC-025-07 | tests/spec-025/ky-thuat-vien-o-to.test.mjs — "AC-025-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-026 — Gói nghề Bác sĩ đa khoa (nội dung + bản đồ phòng khám đa khoa)
 
 | AC | Test |
 |---|---|
-| AC-026-01 | tests\spec-026\bac-si-da-khoa.test.mjs — "AC-026-01 hồ sơ Bác sĩ đa khoa qua validate" |
-| AC-026-02 | tests\spec-026\bac-si-da-khoa.test.mjs — "AC-026-02 bản đồ Bác sĩ đa khoa qua validate:world và chỉ có" |
-| AC-026-03 | tests\spec-026\bac-si-da-khoa.test.mjs — "AC-026-03 gói Bác sĩ đa khoa đạt check:pack" |
-| AC-026-04 | tests\spec-026\bac-si-da-khoa.test.mjs — "AC-026-04 chơi hết ngày Bác sĩ đa khoa tới done" |
-| AC-026-05 | tests\spec-026\bac-si-da-khoa.test.mjs — "AC-026-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-026-06 | tests\spec-026\bac-si-da-khoa.test.mjs — "AC-026-06 phần 5 chia đúng 180 phút bằng time_budget" |
-| AC-026-07 | tests\spec-026\bac-si-da-khoa.test.mjs — "AC-026-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-026-01 | tests/spec-026/bac-si-da-khoa.test.mjs — "AC-026-01 hồ sơ Bác sĩ đa khoa qua validate" |
+| AC-026-02 | tests/spec-026/bac-si-da-khoa.test.mjs — "AC-026-02 bản đồ Bác sĩ đa khoa qua validate:world và chỉ có" |
+| AC-026-03 | tests/spec-026/bac-si-da-khoa.test.mjs — "AC-026-03 gói Bác sĩ đa khoa đạt check:pack" |
+| AC-026-04 | tests/spec-026/bac-si-da-khoa.test.mjs — "AC-026-04 chơi hết ngày Bác sĩ đa khoa tới done" |
+| AC-026-05 | tests/spec-026/bac-si-da-khoa.test.mjs — "AC-026-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-026-06 | tests/spec-026/bac-si-da-khoa.test.mjs — "AC-026-06 phần 5 chia đúng 180 phút bằng time_budget" |
+| AC-026-07 | tests/spec-026/bac-si-da-khoa.test.mjs — "AC-026-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-027 — Gói nghề Thợ điện (nội dung + bản đồ tòa nhà đang hoàn thiện)
 
 | AC | Test |
 |---|---|
-| AC-027-01 | tests\spec-027\tho-dien.test.mjs — "AC-027-01 hồ sơ Thợ điện qua validate" |
-| AC-027-02 | tests\spec-027\tho-dien.test.mjs — "AC-027-02 bản đồ Thợ điện qua validate:world và chỉ có một b" |
-| AC-027-03 | tests\spec-027\tho-dien.test.mjs — "AC-027-03 gói Thợ điện đạt check:pack" |
-| AC-027-04 | tests\spec-027\tho-dien.test.mjs — "AC-027-04 chơi hết ngày Thợ điện tới done" |
-| AC-027-05 | tests\spec-027\tho-dien.test.mjs — "AC-027-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-027-06 | tests\spec-027\tho-dien.test.mjs — "AC-027-06 phần 5 chia đúng 180 phút bằng time_budget" |
-| AC-027-07 | tests\spec-027\tho-dien.test.mjs — "AC-027-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-027-01 | tests/spec-027/tho-dien.test.mjs — "AC-027-01 hồ sơ Thợ điện qua validate" |
+| AC-027-02 | tests/spec-027/tho-dien.test.mjs — "AC-027-02 bản đồ Thợ điện qua validate:world và chỉ có một b" |
+| AC-027-03 | tests/spec-027/tho-dien.test.mjs — "AC-027-03 gói Thợ điện đạt check:pack" |
+| AC-027-04 | tests/spec-027/tho-dien.test.mjs — "AC-027-04 chơi hết ngày Thợ điện tới done" |
+| AC-027-05 | tests/spec-027/tho-dien.test.mjs — "AC-027-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-027-06 | tests/spec-027/tho-dien.test.mjs — "AC-027-06 phần 5 chia đúng 180 phút bằng time_budget" |
+| AC-027-07 | tests/spec-027/tho-dien.test.mjs — "AC-027-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-028 — Gói nghề Nhân viên logistics (nội dung + bản đồ văn phòng và kho vận)
 
 | AC | Test |
 |---|---|
-| AC-028-01 | tests\spec-028\nhan-vien-logistics.test.mjs — "AC-028-01 hồ sơ Nhân viên logistics qua validate" |
-| AC-028-02 | tests\spec-028\nhan-vien-logistics.test.mjs — "AC-028-02 bản đồ Nhân viên logistics qua validate:world và c" |
-| AC-028-03 | tests\spec-028\nhan-vien-logistics.test.mjs — "AC-028-03 gói Nhân viên logistics đạt check:pack" |
-| AC-028-04 | tests\spec-028\nhan-vien-logistics.test.mjs — "AC-028-04 chơi hết ngày Nhân viên logistics tới done" |
-| AC-028-05 | tests\spec-028\nhan-vien-logistics.test.mjs — "AC-028-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-028-06 | tests\spec-028\nhan-vien-logistics.test.mjs — "AC-028-06 phần 5 chia đúng 180 phút bằng time_budget" |
-| AC-028-07 | tests\spec-028\nhan-vien-logistics.test.mjs — "AC-028-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-028-01 | tests/spec-028/nhan-vien-logistics.test.mjs — "AC-028-01 hồ sơ Nhân viên logistics qua validate" |
+| AC-028-02 | tests/spec-028/nhan-vien-logistics.test.mjs — "AC-028-02 bản đồ Nhân viên logistics qua validate:world và c" |
+| AC-028-03 | tests/spec-028/nhan-vien-logistics.test.mjs — "AC-028-03 gói Nhân viên logistics đạt check:pack" |
+| AC-028-04 | tests/spec-028/nhan-vien-logistics.test.mjs — "AC-028-04 chơi hết ngày Nhân viên logistics tới done" |
+| AC-028-05 | tests/spec-028/nhan-vien-logistics.test.mjs — "AC-028-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-028-06 | tests/spec-028/nhan-vien-logistics.test.mjs — "AC-028-06 phần 5 chia đúng 180 phút bằng time_budget" |
+| AC-028-07 | tests/spec-028/nhan-vien-logistics.test.mjs — "AC-028-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-029 — Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử)
 
 | AC | Test |
 |---|---|
-| AC-029-01 | tests\spec-029\chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-01 hồ sơ Chuyên viên phân tích dữ liệu qua validate" |
-| AC-029-02 | tests\spec-029\chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-02 bản đồ Chuyên viên phân tích dữ liệu qua validate:" |
-| AC-029-03 | tests\spec-029\chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-03 gói Chuyên viên phân tích dữ liệu đạt check:pack" |
-| AC-029-04 | tests\spec-029\chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-04 chơi hết ngày Chuyên viên phân tích dữ liệu tới do" |
-| AC-029-05 | tests\spec-029\chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-029-06 | tests\spec-029\chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-06 phần 5 chia đúng 180 phút bằng time_budget" |
-| AC-029-07 | tests\spec-029\chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-029-01 | tests/spec-029/chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-01 hồ sơ Chuyên viên phân tích dữ liệu qua validate" |
+| AC-029-02 | tests/spec-029/chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-02 bản đồ Chuyên viên phân tích dữ liệu qua validate:" |
+| AC-029-03 | tests/spec-029/chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-03 gói Chuyên viên phân tích dữ liệu đạt check:pack" |
+| AC-029-04 | tests/spec-029/chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-04 chơi hết ngày Chuyên viên phân tích dữ liệu tới do" |
+| AC-029-05 | tests/spec-029/chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-029-06 | tests/spec-029/chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-06 phần 5 chia đúng 180 phút bằng time_budget" |
+| AC-029-07 | tests/spec-029/chuyen-vien-phan-tich-du-lieu.test.mjs — "AC-029-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-030 — Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ)
 
 | AC | Test |
 |---|---|
-| AC-030-01 | tests\spec-030\chien-si-chua-chay.test.mjs — "AC-030-01 hồ sơ Chiến sĩ chữa cháy qua validate" |
-| AC-030-02 | tests\spec-030\chien-si-chua-chay.test.mjs — "AC-030-02 bản đồ Chiến sĩ chữa cháy qua validate:world và ch" |
-| AC-030-03 | tests\spec-030\chien-si-chua-chay.test.mjs — "AC-030-03 gói Chiến sĩ chữa cháy đạt check:pack" |
-| AC-030-04 | tests\spec-030\chien-si-chua-chay.test.mjs — "AC-030-04 chơi hết ngày Chiến sĩ chữa cháy tới done" |
-| AC-030-05 | tests\spec-030\chien-si-chua-chay.test.mjs — "AC-030-05 có ≥ 2 nguồn law có effective_date và market có is" |
-| AC-030-06 | tests\spec-030\chien-si-chua-chay.test.mjs — "AC-030-06 phần 5 chia đúng 180 phút bằng time_budget" |
-| AC-030-07 | tests\spec-030\chien-si-chua-chay.test.mjs — "AC-030-07 bản build có trang hồ sơ và trang màn chơi" |
+| AC-030-01 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-01 hồ sơ Chiến sĩ chữa cháy qua validate" |
+| AC-030-02 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-02 bản đồ Chiến sĩ chữa cháy qua validate:world và ch" |
+| AC-030-03 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-03 gói Chiến sĩ chữa cháy đạt check:pack" |
+| AC-030-04 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-04 chơi hết ngày Chiến sĩ chữa cháy tới done" |
+| AC-030-05 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-05 có ≥ 2 nguồn law có effective_date và market có is" |
+| AC-030-06 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-06 phần 5 chia đúng 180 phút bằng time_budget" |
+| AC-030-07 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-07 bản build có trang hồ sơ và trang màn chơi" |
 
 ## SPEC-031 — Thế giới 3D stylized và HUD mới cho game một ngày làm nghề
 
 | AC | Test |
 |---|---|
-| AC-031-01 | tests\spec-031\layout.test.mjs — "AC-031-01 toàn bộ conformance vectors đạt" |
-| AC-031-02 | tests\spec-031\layout.test.mjs — "AC-031-02 worldToTile ở biên lưới" |
-| AC-031-03 | tests\spec-031\layout.test.mjs — "AC-031-03 camera q=2 đảo phím up/right" |
-| AC-031-04 | tests\spec-031\layout.test.mjs — "AC-031-04 pickTile trả null khi tia không chạm đất hoặc chạm" |
-| AC-031-05 | tests\spec-031\layout.test.mjs — "AC-031-05 chooseQuality theo trung vị 120 khung cuối" |
-| AC-031-06 | tests\spec-031\layout.test.mjs — "AC-031-06 chooseRenderer chỉ chọn three khi có file 3D và We" |
-| AC-031-07 | tests\spec-031\layout.test.mjs — "AC-031-07 isTap phân biệt chạm và kéo" |
-| AC-031-08 | tests\spec-031\world3d.test.mjs — "AC-031-08 thế giới 3D mẫu hợp lệ → exit 0" |
-| AC-031-09 | tests\spec-031\world3d.test.mjs — "AC-031-09 các lỗi dữ liệu 3D → exit 1, có tên file" |
-| AC-031-10 | tests\spec-031\world3d.test.mjs — "AC-031-10 thiếu hoạt cảnh Walk hoặc GLB quá 2 MB → exit 1" |
-| AC-031-11 | tests\spec-031\content.test.mjs — "AC-031-11 thế giới 3D giáo viên THPT hợp lệ, phủ đủ map và N" |
-| AC-031-12 | tests\spec-031\world3d.test.mjs — "AC-031-12 check chạy validate:world3d ngay sau check:pack; t" |
-| AC-031-13 | tests\spec-031\build.test.mjs — "AC-031-13 HTML trang một ngày và script ban đầu không chứa T" |
-| AC-031-14 | tests\spec-031\build.test.mjs — "AC-031-14 JS tải lười của đường 3D ≤ 700 KB gzip" |
-| AC-031-15 | tests\spec-031\build.test.mjs — "AC-031-15 không chunk nào chứa cả Three.js và Phaser" |
-| AC-031-16 | tests\spec-031\content.test.mjs — "AC-031-16 theme HUD: 7 biến, font Lora tự host" |
-| AC-031-17 | tests\spec-031\content.test.mjs — "AC-031-17 mọi model và license tồn tại; mỗi bộ asset có Lice" |
-| AC-031-18 | tests\spec-031\content.test.mjs — "AC-031-18 mountGame3D trả về Promise<GameHandle> import từ s" |
-| AC-031-19 | tests\spec-031\content.test.mjs — "AC-031-19 chơi hết ngày giáo viên với camera q = 0..3, phím " |
-| AC-031-20 | tests\spec-031\scenery.test.mjs — "AC-031-20 scenery hợp lệ ở viền; trong lưới, quá viền, model" |
-| AC-031-21 | tests\spec-031\bug-005.test.mjs — "BUG-005 AC-031-21 keyAction theo code, không phụ thuộc bộ gõ"<br>tests\spec-031\bug-005.test.mjs — "BUG-005 AC-031-21 hai cảnh không còn tra phím bằng e.key" |
-| AC-031-22 | tests\spec-031\bug-005b.test.mjs — "BUG-005 AC-031-22 tracker khớp vector ghi thật từ Unikey" |
-| AC-031-23 | tests\spec-031\bug-005b.test.mjs — "BUG-005 AC-031-23 hai cảnh dùng tracker; GamePlayer có gợi ý" |
+| AC-031-01 | tests/spec-031/layout.test.mjs — "AC-031-01 toàn bộ conformance vectors đạt" |
+| AC-031-02 | tests/spec-031/layout.test.mjs — "AC-031-02 worldToTile ở biên lưới" |
+| AC-031-03 | tests/spec-031/layout.test.mjs — "AC-031-03 camera q=2 đảo phím up/right" |
+| AC-031-04 | tests/spec-031/layout.test.mjs — "AC-031-04 pickTile trả null khi tia không chạm đất hoặc chạm" |
+| AC-031-05 | tests/spec-031/layout.test.mjs — "AC-031-05 chooseQuality theo trung vị 120 khung cuối" |
+| AC-031-06 | tests/spec-031/layout.test.mjs — "AC-031-06 chooseRenderer chỉ chọn three khi có file 3D và We" |
+| AC-031-07 | tests/spec-031/layout.test.mjs — "AC-031-07 isTap phân biệt chạm và kéo" |
+| AC-031-08 | tests/spec-031/world3d.test.mjs — "AC-031-08 thế giới 3D mẫu hợp lệ → exit 0" |
+| AC-031-09 | tests/spec-031/world3d.test.mjs — "AC-031-09 các lỗi dữ liệu 3D → exit 1, có tên file" |
+| AC-031-10 | tests/spec-031/world3d.test.mjs — "AC-031-10 thiếu hoạt cảnh Walk hoặc GLB quá 2 MB → exit 1" |
+| AC-031-11 | tests/spec-031/content.test.mjs — "AC-031-11 thế giới 3D giáo viên THPT hợp lệ, phủ đủ map và N" |
+| AC-031-12 | tests/spec-031/world3d.test.mjs — "AC-031-12 check chạy validate:world3d ngay sau check:pack; t" |
+| AC-031-13 | tests/spec-031/build.test.mjs — "AC-031-13 HTML trang một ngày và script ban đầu không chứa T" |
+| AC-031-14 | tests/spec-031/build.test.mjs — "AC-031-14 JS tải lười của đường 3D ≤ 700 KB gzip" |
+| AC-031-15 | tests/spec-031/build.test.mjs — "AC-031-15 không chunk nào chứa cả Three.js và Phaser" |
+| AC-031-16 | tests/spec-031/content.test.mjs — "AC-031-16 theme HUD: 7 biến, font Lora tự host" |
+| AC-031-17 | tests/spec-031/content.test.mjs — "AC-031-17 mọi model và license tồn tại; mỗi bộ asset có Lice" |
+| AC-031-18 | tests/spec-031/content.test.mjs — "AC-031-18 mountGame3D trả về Promise<GameHandle> import từ s" |
+| AC-031-19 | tests/spec-031/content.test.mjs — "AC-031-19 chơi hết ngày giáo viên với camera q = 0..3, phím " |
+| AC-031-20 | tests/spec-031/scenery.test.mjs — "AC-031-20 scenery hợp lệ ở viền; trong lưới, quá viền, model" |
+| AC-031-21 | tests/spec-031/bug-005.test.mjs — "BUG-005 AC-031-21 keyAction theo code, không phụ thuộc bộ gõ"<br>tests/spec-031/bug-005.test.mjs — "BUG-005 AC-031-21 hai cảnh không còn tra phím bằng e.key" |
+| AC-031-22 | tests/spec-031/bug-005b.test.mjs — "BUG-005 AC-031-22 tracker khớp vector ghi thật từ Unikey" |
+| AC-031-23 | tests/spec-031/bug-005b.test.mjs — "BUG-005 AC-031-23 hai cảnh dùng tracker; GamePlayer có gợi ý" |
+
+## SPEC-032 — Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu
+
+| AC | Test |
+|---|---|
+| AC-032-01 | tests/spec-032/bo-khoa.test.mjs — "AC-032-01 mã nguồn không còn tham chiếu cơ chế khóa" |
+| AC-032-02 | tests/spec-032/bo-khoa.test.mjs — "AC-032-02 thư mục specs/locks không còn" |
+| AC-032-03 | tests/spec-032/bo-khoa.test.mjs — "AC-032-03 trace --check xanh trên repo hiện tại" |
+| AC-032-04 | tests/spec-032/bo-khoa.test.mjs — "AC-032-04 approve trên spec implemented giữ nguyên implement" |
+| AC-032-05 | tests/spec-032/bo-khoa.test.mjs — "AC-032-05 npm run next không còn nhắc khóa test hay chờ ngườ" |
+| AC-032-06 | tests/spec-032/bo-khoa.test.mjs — "AC-032-06 complete chuyển implemented và không tạo lock" |
+| AC-032-07 | tests/spec-032/bo-khoa.test.mjs — "AC-032-07 tài liệu không còn nhắc cơ chế khóa" |
+| AC-032-08 | tests/spec-032/bo-khoa.test.mjs — "AC-032-08 AGENTS.md trỏ đúng hook và dòng phân vai không lặp" |
+| AC-032-09 | tests/spec-032/bo-khoa.test.mjs — "AC-032-09 specs/README.md mô tả đúng 2 lớp và không nhắc mục" |
+| AC-032-10 | tests/spec-032/bo-khoa.test.mjs — "AC-032-10 SPEC-014 lên v4 và bỏ AC-014-11" |
+| AC-032-11 | tests/spec-032/bo-khoa.test.mjs — "AC-032-11 test cũ không còn import hay kiểm tra lock" |
+| AC-032-12 | tests/spec-032/bo-khoa.test.mjs — "AC-032-12 ADR-007 ghi đủ bối cảnh, phương án, lựa chọn, hệ q" |

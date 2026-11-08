@@ -1,15 +1,15 @@
 ---
 id: SPEC-014
 title: Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề
-version: 3
-status: implemented
+version: 4
+status: approved
 features: [F3]
 owns: [src/game/story.ts, src/game/GamePlayer.tsx, src/game/scene.ts, src/game/types.ts]
 owner: anh Son
 created: 2026-11-03
-approved_hash: 3fa19ea237aeca81
-approved_by: Son
-approved_at: 2026-11-04
+approved_hash: eecc76708e52fc1d
+approved_by: agent
+approved_at: 2026-11-08
 ---
 
 # SPEC-014 — Chế độ "xem và nghe kể"
@@ -128,12 +128,10 @@ export function reduce(s: StoryState, a: StoryAction): StoryState;           // 
 | AC-014-08 | Mã nguồn `src/game/GamePlayer.tsx` | Tìm chuỗi `Chính xác`, `Chưa đúng`, `Làm lại`, `❤️`, `💧` | Không có kết quả nào |
 | AC-014-09 | `src/game/GamePlayer.tsx` | Tìm chuỗi | Có `Ngoài đời thật`, `Đã kiểm chứng`, `Một nguồn`, `Cần kiểm chứng thêm`, `Hết một ngày làm`, `Về hồ sơ nghề`, `Kenney.nl (CC0)` |
 | AC-014-10 | Bản build, trang `/nghe/<id>/mot-ngay/` của mọi nghề có file trong `content/worlds/` (≥ 6) | Đọc HTML | Với từng nghề: có nút "Bắt đầu ngày làm việc"; không `<script src>` nào chứa mã Phaser (giữ AC-006-11) |
-| AC-014-11 | Khóa test của SPEC-002, 005, 006, 008 | So hash từng file với `specs/locks/` | Không file nào bị sửa hoặc xóa (SPEC-007 lên v2 cùng đợt, AC-007-09 đổi theo) |
 
 ## 5. Ghi chú kiểm thử
 - `node:test`. `story.ts` là test thuần, không mock. AC-014-06 dùng lại `tests/lib/play-day.mjs` nếu hợp, nếu không thì viết helper mới trong `tests/spec-014/` (không sửa file của spec khác).
 - AC-014-07..09 là test tĩnh trên mã nguồn. Phần hiển thị cảnh (bong bóng, thẻ, đổi bản đồ) em chơi thử trọn ngày ít nhất 2 nghề trên preview, chụp màn hình và ghi vào commit.
-- AC-014-11 bảo đảm thay đổi không đụng tới test đã khóa (CLAUDE.md D10).
 
 ## 6. Câu hỏi mở
 Em đã chốt theo đề xuất dưới đây. Anh đồng ý thì đánh `[x]`, không đồng ý thì sửa quy tắc tương ứng ở mục 3.
@@ -148,3 +146,4 @@ Em đã chốt theo đề xuất dưới đây. Anh đồng ý thì đánh `[x]`
 | 1 | 2026-11-03 | Bản nháp đầu | Anh Son: học sinh chưa biết nghề nên không làm được quiz; cần xem nghề chứ không phải bị kiểm tra (ADR-005) |
 | 2 | 2026-11-03 | AC-014-11 bỏ SPEC-007 khỏi danh sách khóa phải giữ nguyên; R-12 thêm bước SPEC-007 v2 | Khi implement, test khóa AC-007-09 (bắt mini-game có trong bản build) mâu thuẫn với R-2; v1 bỏ sót (D6) |
 | 3 | 2026-11-04 | AC-014-10: kiểm mọi nghề có bản đồ (≥ 6) thay vì đúng 6 nghề; mục 2 bỏ con số 6 | Thêm gói nghề mới (SPEC-015) làm test khóa AC-014-10 đỏ dù hành vi vẫn đúng; AC v2 đếm cứng số nghề (D6) |
+| 4 | 2026-11-08 | Bỏ AC-014-11 (kiểm hash test đã khóa); còn 10 AC | SPEC-032 bỏ hẳn cơ chế khóa test — AC này định nghĩa đúng cơ chế đó (ADR-007) |

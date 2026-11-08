@@ -18,9 +18,9 @@ const walk = (dir) =>
       })
     : [];
 
-/** Bản chép repo, bỏ .git/node_modules và các thư mục test nặng hoặc gây đệ quy. */
-const SKIP = [".git", "node_modules", join("tests", "tooling"), join("tests", "spec-001"), join("tests", "spec-032")];
-function sandbox() {
+/** Bản chép repo, bỏ .git/node_modules/out/.next và toàn bộ tests (gây đệ quy, cần dependency). */
+const SKIP = [".git", "node_modules", "out", ".next", "tests"];
+function sandbox({ tests: dirs = [] } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "spec032-"));
   cpSync(root, dir, {
     recursive: true,
@@ -29,9 +29,13 @@ function sandbox() {
       return !SKIP.some((s) => r === s || r.startsWith(s + sep));
     },
   });
+  for (const d of dirs) cpSync(join(root, "tests", d), join(dir, "tests", d), { recursive: true });
   return dir;
 }
-const run = (dir, args) => spawnSync(process.execPath, [join(dir, "scripts/spec.mjs"), ...args], { cwd: dir, encoding: "utf8" });
+// Node đặt NODE_TEST_CONTEXT cho tiến trình test; `node --test` lồng nhau thấy biến này sẽ bỏ qua việc chạy test.
+const env = { ...process.env };
+delete env.NODE_TEST_CONTEXT;
+const run = (dir, args) => spawnSync(process.execPath, [join(dir, "scripts/spec.mjs"), ...args], { cwd: dir, encoding: "utf8", env });
 
 test("AC-032-01 mã nguồn không còn tham chiếu cơ chế khóa", () => {
   const banned = ["lock.mjs", "verifyLock", "writeLock", "readLock", "removeLock"];
@@ -74,7 +78,7 @@ test("AC-032-05 npm run next không còn nhắc khóa test hay chờ người", 
 });
 
 test("AC-032-06 complete chuyển implemented và không tạo lock", () => {
-  const dir = sandbox();
+  const dir = sandbox({ tests: ["spec-002", "fixtures", "lib"] });
   const file = join(dir, "specs/SPEC-002-day-simulation-engine.md");
   writeFileSync(file, readFileSync(file, "utf8").replace(/^status: \w+$/m, "status: approved"));
   const r = run(dir, ["complete", "SPEC-002"]);
@@ -112,7 +116,7 @@ test("AC-032-09 specs/README.md mô tả đúng 2 lớp và không nhắc mục 
 test("AC-032-10 SPEC-014 lên v4 và bỏ AC-014-11", () => {
   const t = read("specs/SPEC-014-story-mode.md");
   assert.match(t, /^version: 4$/m);
-  assert.equal(t.includes("AC-014-11"), false);
+  assert.equal(t.includes("| AC-014-11 |"), false, "không được còn dòng AC-014-11 trong bảng AC");
   const acs = [...t.matchAll(/^\| (AC-014-\d{2}) /gm)].map((m) => m[1]);
   assert.equal(acs.length, 10, acs.join(","));
 });

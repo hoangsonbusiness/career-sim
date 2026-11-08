@@ -45,11 +45,10 @@ draft ──approve──▶ approved ──(mọi AC có test + check xanh)─�
 
 ## Chống "sửa test cho xanh"
 
-Duyệt spec chỉ khóa **văn bản**; test mới là thứ biến spec thành ràng buộc. Vì vậy có thêm 3 lớp:
+Duyệt spec chỉ ràng buộc **văn bản**; test mới là thứ biến spec thành ràng buộc. Repo không còn bản ghi hash của file test (ADR-007), nên có 2 lớp:
 
-1. **Khóa test** — `npm run complete` ghi SHA-256 của mọi file trong `tests/spec-NNN/` vào `specs/locks/`. Sửa/xóa file đã khóa → `npm run check` FAIL dù test vẫn xanh. Thêm file mới (test bug) → hợp lệ. Muốn đổi test đã khóa → ghi lý do vào spec rồi `npm run approve SPEC-NNN -- --by "agent"` (người review sau).
-2. **Phạm vi sở hữu** — mỗi spec khai báo `owns`. `npm run scope` đọc commit message (mã SPEC/BUG) và git diff: sửa test đã khóa của spec khác → LỖI; sửa file `owns` của spec khác hoặc file hạ tầng → CẢNH BÁO.
-3. **Chốt ngoài tầm tay agent** — `.gitlab-ci.yml` chạy `check` + `scope` trên server. `CODEOWNERS` là tuỳ chọn: bật thì chặn agent merge, đổi lại là chậm ship — chỉ bật khi cần kiểm soát chặt.
+1. **Phạm vi sở hữu** — mỗi spec khai báo `owns`. `npm run scope` đọc commit message (mã SPEC/BUG) và git diff: sửa file `owns` của spec khác hoặc file hạ tầng → CẢNH BÁO. Chạy `--strict` thì cảnh báo thành lỗi.
+2. **Chốt ngoài tầm tay agent** — `.gitlab-ci.yml` chạy `check` + `scope` trên server. `CODEOWNERS` đang bật trong repo này (mọi thay đổi ở `specs/`, `tests/`, `scripts/`, `AGENTS.md`, `CLAUDE.md` cần người approve). Muốn agent tự merge thì phải tắt Code Owner approval trên GitLab — đó là cấu hình ngoài repo.
 
 Khi review merge request, nhìn **diff của `tests/`, `specs/`, `scripts/` trước tiên**.
 
@@ -57,7 +56,7 @@ Khi review merge request, nhìn **diff của `tests/`, `specs/`, `scripts/` trư
 
 `specs/ROADMAP.md` liệt kê mọi hạng mục kèm ưu tiên và phụ thuộc. `npm run next` gợi ý hạng mục **ưu tiên cao nhất đã đủ phụ thuộc mà chưa có spec**.
 
-`npm run next` in ra việc đang chờ: **🤖 Chờ AGENT** (tự duyệt spec draft, duyệt lại khi hash lệch, implement AC chưa có test, `complete`). Mục **🚩 Cần ANH SON** chỉ xuất hiện khi có việc con người buộc phải quyết.
+`npm run next` in ra việc đang chờ: **🤖 Chờ AGENT** (tự duyệt spec draft, duyệt lại khi hash lệch, implement AC chưa có test, `complete`). Không còn mục chờ người: việc của anh Son là review diff sau khi agent xong.
 
 ## Vòng làm việc cho một tính năng
 

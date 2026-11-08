@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 // CLI quản lý vòng đời spec.
 //   lint                          — lint mọi spec theo specs/STANDARD.md
-//   approve SPEC-NNN [--by Tên]   — agent tự duyệt (chế độ tự chủ) hoặc người ghi đè. Duyệt phần quy phạm; nếu spec đã implemented thì khóa lại test hiện tại
-//   complete SPEC-NNN             — AGENT dùng khi xong: kiểm tra đủ test + test xanh → implemented + khóa test
+//   approve SPEC-NNN [--by Tên]   — agent tự duyệt (chế độ tự chủ) hoặc người ghi đè. Duyệt phần quy phạm (mục 2–4)
+//   complete SPEC-NNN             — AGENT dùng khi xong: kiểm tra đủ test + test xanh → implemented
 //   next                          — việc đang chờ ai + gợi ý hạng mục tiếp theo từ ROADMAP
 import { spawnSync } from "node:child_process";
 import { listSpecs, lintSpec, normativeHash, setFrontmatter, openQuestions, root } from "./lib/spec.mjs";
 import { testedAcs } from "./lib/tests.mjs";
-import { readLock, writeLock, removeLock, verifyLock } from "./lib/lock.mjs";
 import { readRoadmap, evaluateRoadmap } from "./lib/roadmap.mjs";
 
 const [cmd, arg] = process.argv.slice(2);
@@ -34,15 +33,13 @@ if (cmd === "approve") {
   const hash = normativeHash(s);
   const unchanged = !s.fm.approved_hash || s.fm.approved_hash === hash;
   if (s.fm.status === "implemented" && unchanged) {
-    // Quy phạm không đổi: người duyệt chấp nhận bộ test HIỆN TẠI → khóa lại theo test hiện tại.
+    // Quy phạm không đổi: giữ nguyên implemented, chỉ làm mới người duyệt và ngày duyệt.
     setFrontmatter(s, { approved_hash: hash, approved_by: by, approved_at: today });
-    writeLock(arg, by);
-    console.log(`✓ ${arg} giữ implemented; đã khóa lại test hiện tại (bởi ${by})`);
+    console.log(`✓ ${arg} giữ implemented (bởi ${by}); quy phạm không đổi`);
   } else {
-    // Spec mới hoặc quy phạm đã đổi → về approved, mở khóa test để agent làm TDD.
+    // Spec mới hoặc quy phạm đã đổi → về approved để agent làm TDD.
     setFrontmatter(s, { status: "approved", approved_hash: hash, approved_by: by, approved_at: today });
-    removeLock(arg);
-    console.log(`✓ ${arg} → approved (hash ${hash}, bởi ${by}); test được mở khóa để implement`);
+    console.log(`✓ ${arg} → approved (hash ${hash}, bởi ${by})`);
   }
   process.exit(0);
 }
@@ -51,7 +48,6 @@ if (cmd === "complete") {
   const s = find(arg);
   if (s.fm.status !== "approved") die(`${arg} đang ở '${s.fm.status}', chỉ spec 'approved' mới complete được`);
   if (s.fm.approved_hash !== normativeHash(s)) die(`${arg} đã đổi sau khi duyệt — cần duyệt lại (npm run approve)`);
-  if (readLock(arg)) die(`${arg} đã có khóa test; mở khóa qua npm run approve ${arg} -- --by "agent" kèm lý do trong spec`);
   const tested = testedAcs();
   const missing = s.acs.filter((a) => !tested.has(a));
   if (missing.length) die(`Còn AC chưa có test: ${missing.join(", ")}`);
@@ -60,8 +56,7 @@ if (cmd === "complete") {
   if (t.error) die("Không chạy được npm test: " + t.error.message);
   if (t.status !== 0) die("npm test chưa xanh:\n" + (t.stdout + t.stderr).split("\n").filter((l) => /not ok|fail/.test(l)).join("\n"));
   setFrontmatter(s, { status: "implemented" });
-  const lock = writeLock(arg, `complete ${today}`);
-  console.log(`✓ ${arg} → implemented; đã khóa ${Object.keys(lock.files).length} file test`);
+  console.log(`✓ ${arg} → implemented`);
   process.exit(0);
 }
 
@@ -74,14 +69,11 @@ if (cmd === "next") {
     if (status === "deprecated") continue;
     const tag = `${id} v${version} — ${title}`;
     const missing = s.acs.filter((a) => !tested.has(a));
-    const lockCheck = verifyLock(id);
     if (status === "draft") {
       const qs = openQuestions(s);
       agent.push(`${tag}\n      TỰ DUYỆT: trả lời ${qs.length} câu hỏi mở (ghi "Giả định của agent") → npm run approve ${id} -- --by "agent"`);
     } else if (approved_hash !== normativeHash(s)) {
       agent.push(`${tag}\n      TỰ DUYỆT LẠI: quy phạm đổi sau lần duyệt ${approved_at} → npm run approve ${id} -- --by "agent"`);
-    } else if (status === "implemented" && lockCheck?.violations.length) {
-      agent.push(`${tag}\n      QUYẾT: test đã khóa bị thay đổi (${lockCheck.violations.join("; ")}). Test đúng → git checkout file đó; test sai thật → ghi lý do vào spec rồi npm run approve ${id} -- --by "agent"`);
     } else if (missing.length) {
       agent.push(`${tag}\n      IMPLEMENT (TDD): ${missing.length} AC chưa có test: ${missing.join(", ")}`);
     } else if (status === "approved") {

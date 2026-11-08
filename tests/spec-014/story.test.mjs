@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 import { createStory, reduce } from "../../src/game/story.ts";
 import { findPath, standSpots, step } from "../../src/game/grid.ts";
 import { canInteract } from "../../src/game/quest.ts";
-import { verifyLock } from "../../scripts/lib/lock.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -133,8 +132,3 @@ test("AC-014-10 trang một ngày của mọi nghề có bản đồ có nút b�
   }
 });
 
-test("AC-014-11 không file test đã khóa nào bị sửa", () => {
-  for (const id of ["SPEC-002", "SPEC-005", "SPEC-006", "SPEC-008"]) {
-    assert.deepEqual(verifyLock(id).violations, [], id);
-  }
-});

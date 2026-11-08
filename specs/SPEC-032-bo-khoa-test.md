@@ -7,7 +7,7 @@ features: [F1, F2, F3]   # PRD mục 11: cổng quy trình, áp cho mọi tính 
 owns: [scripts/lib/lock.mjs, scripts/spec.mjs, scripts/trace.mjs, scripts/scope.mjs, specs/locks/**, specs/SPEC-014-story-mode.md, tests/spec-014/story.test.mjs, tests/tooling/bug-001.test.mjs, AGENTS.md, CLAUDE.md, README.md, specs/README.md]
 owner: anh Son
 created: 2026-11-08
-approved_hash: 7d12eb91c33d7779
+approved_hash: 6ccd7e3fe69cd6e6
 approved_by: agent
 approved_at: 2026-11-08
 ---
@@ -96,7 +96,7 @@ Không có: spec này không chứa logic tính toán, chỉ bỏ một lớp fi
 | AC-032-03 | 32 spec hiện có | Chạy `node scripts/trace.mjs --check` | Exit 0, stderr rỗng |
 | AC-032-04 | Bản chép repo trong thư mục tạm, SPEC-006 `status: implemented`, `approved_hash` khớp | Chạy `node scripts/spec.mjs approve SPEC-006 -- --by agent` | Exit 0; frontmatter vẫn `status: implemented`; `specs/locks` không được tạo |
 | AC-032-05 | Bản chép repo trong thư mục tạm | Chạy `node scripts/spec.mjs next` | Exit 0; stdout không chứa `test đã khóa` và không chứa `Cần ANH SON` |
-| AC-032-06 | Bản chép repo, một spec `approved` có đủ test và `npm test` xanh | Chạy `node scripts/spec.mjs complete SPEC-002` | Exit 0; `status: implemented`; `specs/locks` không được tạo |
+| AC-032-06 | Bản chép repo trong thư mục tạm, chỉ giữ `tests/spec-002`, `tests/fixtures`, `tests/lib`; SPEC-002 `approved`; biến `NODE_TEST_CONTEXT` bị xóa khỏi môi trường tiến trình con | Chạy `node scripts/spec.mjs complete SPEC-002` | Exit 0; `status: implemented`; `specs/locks` không được tạo |
 | AC-032-07 | 4 file `AGENTS.md`, `CLAUDE.md`, `README.md`, `specs/README.md` | Tìm chuỗi `specs/locks`, `lock.json`, `khóa test` | 0 kết quả ở cả 4 file |
 | AC-032-08 | `AGENTS.md` | Tìm chuỗi | Có `.codex/hooks.json` và `.claude/settings.json`; không có `.Codex/`; `Agent (Claude Code, Codex): research, nội dung, engine.` xuất hiện đúng 1 lần |
 | AC-032-09 | `specs/README.md` | Đếm mục trong phần chống "sửa test cho xanh" | Đúng 2 mục; không chứa `Cần ANH SON` |
@@ -106,7 +106,8 @@ Không có: spec này không chứa logic tính toán, chỉ bỏ một lớp fi
 
 ## 5. Ghi chú kiểm thử
 - `node:test`, một file `tests/spec-032/bo-khoa.test.mjs`.
-- AC-032-04..06 chạy trên **bản chép** repo sang `mkdtempSync`, cùng cách `tests/tooling/bug-001.test.mjs` đang làm, để không đổi trạng thái spec thật. Bản chép bỏ `.git` và `node_modules`.
+- AC-032-04..06 chạy trên **bản chép** repo sang `mkdtempSync`, cùng cách `tests/tooling/bug-001.test.mjs` đang làm, để không đổi trạng thái spec thật. Bản chép bỏ `.git`, `node_modules`, `out`, `.next`.
+- AC-032-06 phải chạy `npm test` thật bên trong bản chép (đó là tiền điều kiện của `complete`), nên bản chép chỉ giữ `tests/spec-002`, `tests/fixtures`, `tests/lib` để suite lồng nhau chạy nhanh và không cần `node_modules`. Test PHẢI xóa `NODE_TEST_CONTEXT` khỏi môi trường tiến trình con: Node đặt biến này cho tiến trình test và tiến trình `node --test` lồng nhau sẽ bỏ qua việc chạy test, làm phép kiểm thành vô nghĩa.
 - AC-032-01..03, 07..12 là test tĩnh: đọc file và so chuỗi, không cần build.
 - Test đỏ trước khi implement: `scripts/lib/lock.mjs` còn tồn tại nên AC-032-01, 02, 03 đỏ; `AGENTS.md` còn `.Codex/` nên AC-032-08 đỏ; `specs/README.md` còn 3 mục nên AC-032-09 đỏ.
 

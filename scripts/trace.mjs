@@ -9,7 +9,6 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { listSpecs, normativeHash, specDir } from "./lib/spec.mjs";
 import { testedAcs } from "./lib/tests.mjs";
-import { verifyLock } from "./lib/lock.mjs";
 
 const checkOnly = process.argv.includes("--check");
 const specs = listSpecs();
@@ -25,13 +24,8 @@ for (const s of specs) {
   let approval = "—";
   if (gated) {
     if (!approved_hash) { approval = "❌ chưa có hash"; problems.push(`${id}: status=${status} nhưng chưa được duyệt bằng \`npm run approve ${id}\``); }
-    else if (approved_hash !== hash) { approval = "❌ đã đổi sau duyệt"; problems.push(`${id}: phần quy phạm (mục 2–4) đã thay đổi sau lần duyệt ${approved_at} — cần anh Son duyệt lại`); }
+    else if (approved_hash !== hash) { approval = "❌ đã đổi sau duyệt"; problems.push(`${id}: phần quy phạm (mục 2–4) đã thay đổi sau lần duyệt ${approved_at} — duyệt lại bằng \`npm run approve ${id} -- --by "agent"\``); }
     else approval = `✓ ${approved_by} ${approved_at}`;
-  }
-  if (status === "implemented") {
-    const v = verifyLock(id);
-    if (!v) problems.push(`${id}: implemented nhưng chưa khóa test — chạy \`npm run complete\` (hoặc người duyệt chạy approve)`);
-    else v.violations.forEach((x) => problems.push(`${id}: test đã khóa — ${x}. Hoàn tác bằng git, hoặc người duyệt chấp nhận bằng \`npm run approve ${id}\``));
   }
   const covered = s.acs.filter((a) => acToTests.has(a)).length;
   md += `| [${id}](${s.file}) ${title} | ${version} | ${status} | ${approval} | ${features} | ${covered}/${s.acs.length} |\n`;

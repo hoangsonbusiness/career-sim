@@ -4,14 +4,12 @@
 //   base-ref mặc định: origin/main (CI GitLab truyền $CI_MERGE_REQUEST_DIFF_BASE_SHA)
 //   --strict: cảnh báo cũng làm exit 1
 // Quy tắc:
-//   - File test đã khóa của spec KHÁC bị sửa/xóa → LỖI (luôn luôn)
 //   - File thuộc `owns` của spec KHÁC bị sửa → CẢNH BÁO
 //   - File hạ tầng quy trình (scripts/, specs/STANDARD.md, CLAUDE.md, .gitlab-ci.yml) bị sửa → CẢNH BÁO
 import { execSync } from "node:child_process";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { listSpecs, ownsFile, root } from "./lib/spec.mjs";
-import { readLock } from "./lib/lock.mjs";
 
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
@@ -38,15 +36,13 @@ for (const bug of new Set(messages.match(/BUG-\d{3}/g) ?? [])) {
 
 const specs = listSpecs();
 const errors = [], warnings = [];
-const INFRA = [/^scripts\//, /^specs\/STANDARD\.md$/, /^specs\/locks\//, /^CLAUDE\.md$/, /^AGENTS\.md$/, /^\.gitlab-ci\.yml$/, /^CODEOWNERS$/, /^\.claude\//];
+const INFRA = [/^scripts\//, /^specs\/STANDARD\.md$/, /^CLAUDE\.md$/, /^AGENTS\.md$/, /^\.gitlab-ci\.yml$/, /^CODEOWNERS$/, /^\.claude\//, /^\.codex\//, /^specs\/adr\//];
 
 for (const rel of changed) {
   for (const s of specs) {
     const id = s.fm.id;
     if (targets.has(id)) continue;
-    const lock = readLock(id);
-    if (lock && rel in lock.files) errors.push(`${rel}: test ĐÃ KHÓA của ${id} bị thay đổi trong khi commit làm cho ${[...targets].join(", ") || "(không ghi spec)"}`);
-    else if (ownsFile(s, rel)) warnings.push(`${rel}: thuộc ${id}, nhưng commit làm cho ${[...targets].join(", ") || "(không ghi spec)"}`);
+    if (ownsFile(s, rel)) warnings.push(`${rel}: thuộc ${id}, nhưng commit làm cho ${[...targets].join(", ") || "(không ghi spec)"}`);
   }
   if (INFRA.some((r) => r.test(rel))) warnings.push(`${rel}: file hạ tầng quy trình — cần người review kỹ`);
 }
