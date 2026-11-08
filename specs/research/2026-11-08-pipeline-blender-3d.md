@@ -295,3 +295,37 @@ npm run fps -- --path /nghe/bac-si-da-khoa/mot-ngay/ --seconds 6   # so với đ
 | Mobile GPU thật | ≥ 30 FPS ở mức `low` (ngưỡng ADR-009) | **chưa đo** — phải đo trước B4 |
 
 Ghi chú: lần chạy đầu ở tier `high` vẫn rơi về SwiftShader vì headless Chrome mặc định không lấy GPU. Phát hiện này làm SPEC-035 phải lên v2: tên file kết quả và trường `gl_renderer` bắt buộc ghi backend thật, để không ai đọc nhầm số SwiftShader thành số GPU.
+
+---
+
+## 12. Môi trường Blender đã cài trên máy (2026-11-08)
+
+Chọn cách **tarball chính thức vào `~/opt`** (không snap, không PPA) — lý do đã ghi trong ADR-009: ghim đúng phiên bản, không tự cập nhật, không sandbox, không đụng hệ thống.
+
+| Mục | Giá trị |
+|---|---|
+| Đường dẫn | `~/opt/blender-4.5.15-linux-x64/blender` |
+| Phiên bản (tự in) | `Blender 4.5.15 LTS (hash 5afeabba6097 built 2026-10-22)` |
+| Dung lượng giải nén | 1,2 GB (tarball 361 MB, để nguyên trong `~/opt` nếu cần cài lại) |
+| Nguồn tải | `https://mirrors.dotsrc.org/blender/release/Blender4.5/blender-4.5.15-linux-x64.tar.xz` (mirror chính thức; `download.blender.org` trả **403** từ máy này) |
+| SHA-256 tarball | `0d2b8bb2efe97e6c8eb57de6b7322f8800e1984e3125b60decca5f6771e4773e` — **đã verify khớp** file `.sha256` chính thức |
+| Add-on xuất | `glTF 2.0 format` **v4.5.51** (đọc từ `4.5/scripts/addons_core/io_scene_gltf2/__init__.py` của bản đã cài — khớp nguồn S3) |
+| Chạy headless | ✅ `blender -b --factory-startup --python <script>` |
+
+### Smoke test xuất GLB (đã chạy)
+
+```bash
+~/opt/blender-4.5.15-linux-x64/blender -b --factory-startup --python /tmp/export_test.py
+# SMOKE {"size": 1944, "meshes": 1, "prims": 1, "extensions": []}
+```
+
+Kết quả: xuất GLB bằng `bpy.ops.export_scene.gltf(export_format="GLB", export_apply=True)` chạy được không cần màn hình; file 1 944 B, 1 mesh, 1 primitive, đọc lại chunk JSON hợp lệ. Tức **B2 khả thi về mặt công cụ** — chưa chứng minh được gì về chất lượng model hay hiệu năng.
+
+### Chưa cài: gltfpack
+
+`gltfpack` (bước nén/gộp mesh của pipeline) **chưa có** trên máy. Hai đường, chưa chọn:
+
+1. `npm i -D gltfpack` (bản npm hiện là **1.3.0**) — nhẹ, ghim theo `package-lock`, nhưng theo README của meshoptimizer thì **bản npm không hỗ trợ nén texture** (`-tc`/`-tw`), mà texture KTX2 là một phần ngân sách của ADR-009.
+2. Tải binary phát hành của meshoptimizer vào `~/opt/gltfpack` — hỗ trợ đầy đủ kể cả nén texture, nhưng phải tự ghim phiên bản và ghi sha256 như Blender ở trên.
+
+Quyết định này thuộc `SPEC-036` (B2), cùng với ngân sách model và điều kiện dừng.
