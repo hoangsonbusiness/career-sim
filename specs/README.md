@@ -48,15 +48,15 @@ draft ──approve──▶ approved ──(mọi AC có test + check xanh)─�
 Duyệt spec chỉ ràng buộc **văn bản**; test mới là thứ biến spec thành ràng buộc. Repo không còn bản ghi hash của file test (ADR-007), nên có 2 lớp:
 
 1. **Phạm vi sở hữu** — mỗi spec khai báo `owns`. `npm run scope` đọc commit message (mã SPEC/BUG) và git diff: sửa file `owns` của spec khác hoặc file hạ tầng → CẢNH BÁO. Chạy `--strict` thì cảnh báo thành lỗi.
-2. **Chốt ngoài tầm tay agent** — `.gitlab-ci.yml` chạy `check` + `scope` trên server. `CODEOWNERS` đang bật trong repo này (mọi thay đổi ở `specs/`, `tests/`, `scripts/`, `AGENTS.md`, `CLAUDE.md` cần người approve). Muốn agent tự merge thì phải tắt Code Owner approval trên GitLab — đó là cấu hình ngoài repo.
+2. **Chốt trên server** — `.gitlab-ci.yml` chạy `check` + `scope` trên server. Repo **không dùng `CODEOWNERS`** và không bật Code Owner approval (ADR-008): agent tự merge, không chờ người approve. Lớp chặn còn lại là CI + luật `owns` + kỷ luật commit, không phải review.
 
-Khi review merge request, nhìn **diff của `tests/`, `specs/`, `scripts/` trước tiên**.
+Khi hậu kiểm (không bắt buộc), nhìn **diff của `tests/`, `specs/`, `scripts/` trước tiên**.
 
 ## Roadmap & gợi ý
 
 `specs/ROADMAP.md` liệt kê mọi hạng mục kèm ưu tiên và phụ thuộc. `npm run next` gợi ý hạng mục **ưu tiên cao nhất đã đủ phụ thuộc mà chưa có spec**.
 
-`npm run next` in ra việc đang chờ: **🤖 Chờ AGENT** (tự duyệt spec draft, duyệt lại khi hash lệch, implement AC chưa có test, `complete`). Không còn mục chờ người: việc của anh Son là review diff sau khi agent xong.
+`npm run next` in ra việc đang chờ: **🤖 Chờ AGENT** (tự duyệt spec draft, duyệt lại khi hash lệch, implement AC chưa có test, `complete`). Không còn mục chờ người: agent tự merge, review của anh Son là hậu kiểm (ADR-008).
 
 ## Vòng làm việc cho một tính năng
 

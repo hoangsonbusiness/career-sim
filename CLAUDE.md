@@ -93,6 +93,7 @@ Mục tiêu là ship nhanh. Agent **tự quyết và tự duyệt**, không ch�
 - Tự chạy `npm run approve SPEC-NNN -- --by "agent"` sau khi `npm run spec:lint` sạch. Câu hỏi mở: tự trả lời, ghi rõ dưới nhãn **"Giả định của agent"** trong mục 6 của spec.
 - Tự `npm run complete`, tự `approve` lại khi quy phạm đổi; khi phải sửa một test cũ vì test đó sai thật thì ghi lý do trong "Lịch sử thay đổi" của spec và BUG/ADR liên quan.
 - Tự chọn hạng mục kế tiếp từ `npm run next` / `specs/ROADMAP.md`, tự tạo spec mới khi cần.
+- **Tự merge**: push nhánh rồi merge vào `main` khi `npm run check` xanh — không mở MR chờ người approve, không dùng `CODEOWNERS`, không bật Code Owner approval (ADR-008).
 - Vẫn giữ nguyên các cổng cứng: `npm run check` xanh trước commit, không sửa tay `status`/`approved_*`, không commit khi `validate` lỗi, R1–R8 bắt buộc.
 
 ### Chỉ hỏi anh Son khi
@@ -124,7 +125,7 @@ Chi tiết ở `specs/README.md`. Tóm tắt luật cứng:
 - **D7. Quyết định kiến trúc** (chọn thư viện, đổi cấu trúc dữ liệu, đánh đổi hiệu năng) ghi thành `specs/adr/ADR-NNN-*.md`: bối cảnh, các phương án, lựa chọn, hệ quả.
 - **D8. Cổng kiểm tra**: `npm run check` (= validate + spec:lint + test + trace --check) phải xanh trước mỗi commit. `npm run trace` sinh lại `specs/TRACEABILITY.md`; commit file này cùng code. Check sẽ FAIL nếu phần quy phạm (mục 2–4) của một spec đã duyệt bị sửa — đó là tín hiệu phải cập nhật spec (ghi lịch sử) rồi **tự duyệt lại**; không được tắt/vượt cổng.
 - **D9. Hoàn tất spec bằng `npm run complete SPEC-NNN`** (không sửa tay `status`). Lệnh kiểm tra: status `approved`, `approved_hash` khớp, mọi AC đã có test, `npm test` xanh; sau đó chuyển spec sang `implemented`. Lệnh này KHÔNG ghi file nào ngoài frontmatter của spec.
-- **D10. Test của spec đã `implemented` không bị đóng băng** (ADR-007). Sửa hoặc xóa một test cũ chỉ được phép khi test đó sai thật: ghi lý do vào "Lịch sử thay đổi" của spec + BUG/ADR, giữ commit message có `Refs: AC-NNN-MM`. Repo không còn bản ghi hash test, nên **người review đọc diff `tests/` trước tiên** — đó là lớp chặn duy nhất.
+- **D10. Test của spec đã `implemented` không bị đóng băng** (ADR-007). Sửa hoặc xóa một test cũ chỉ được phép khi test đó sai thật: ghi lý do vào "Lịch sử thay đổi" của spec + BUG/ADR, giữ commit message có `Refs: AC-NNN-MM`. Repo không còn bản ghi hash test và cũng không còn cổng review của người (ADR-008), nên **cổng chặn là CI** (`npm run check` + `npm run scope`) cộng kỷ luật commit; khi hậu kiểm thì đọc diff `tests/` trước tiên.
 - **D11. Test cho bug nằm trong FILE MỚI** `tests/spec-NNN/bug-NNN.test.*`, không sửa test cũ để né bug.
 - **D12. Giữ đúng phạm vi.** Commit cho SPEC/BUG nào thì chỉ chạm file trong `owns` của spec đó. Nếu buộc phải sửa file của spec khác, ghi cả hai mã vào commit message và giải thích trong body. `npm run scope` (CI cũng chạy) sẽ cảnh báo mọi lần sửa lan.
 - **D13. Tên test phải là chuỗi cố định** chứa mã AC. Không dựng tên test bằng biến hay template literal, vì công cụ truy vết không đọc được.
