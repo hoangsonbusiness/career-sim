@@ -1,15 +1,15 @@
 ---
 id: SPEC-008
 title: Chuẩn đóng gói một nghề trải nghiệm sâu (nội dung + bản đồ game)
-version: 1
-status: implemented
+version: 2
+status: approved
 features: [F2, F3]
 owns: [scripts/check-pack.mjs]
 owner: anh Son
 created: 2026-11-03
-approved_hash: 0b9f677616713f43
-approved_by: Son
-approved_at: 2026-11-03
+approved_hash: 4068fbf0386a7383
+approved_by: agent
+approved_at: 2026-11-08
 ---
 
 # SPEC-008 — Chuẩn đóng gói một nghề trải nghiệm sâu
@@ -25,7 +25,7 @@ PRD mục 4.1 có 6 nghề trải nghiệm sâu. Giáo viên THPT đã chơi đ�
 Định nghĩa: một nghề là **gói sâu** khi có file `content/worlds/<id>.json`. Mọi quy tắc dưới đây áp dụng cho mọi gói sâu, kể cả giáo viên THPT.
 
 ## 2. Phạm vi
-- Trong phạm vi: script `npm run check:pack` kiểm các quy tắc R-1..R-7 cho mọi gói sâu, chạy trong `npm run check`; test chơi hết ngày trong thế giới cho mọi gói sâu; quy trình research và vai trò người duyệt cho nội dung nghề mới.
+- Trong phạm vi: script `npm run check:pack` kiểm các quy tắc R-1..R-7 cho mọi gói sâu, chạy trong `npm run check`; test chơi hết ngày trong thế giới cho mọi gói sâu; quy trình research và điều kiện kiểm chéo để agent tự đánh dấu `reviewed` cho nội dung nghề mới.
 - Ngoài phạm vi: nội dung cụ thể của từng nghề (SPEC-009..013); sửa engine, game, validator SPEC-001; asset mới (ghi ở spec từng nghề); hồ sơ bách khoa (PRD 4.2).
 
 ## 3. Thiết kế
@@ -48,20 +48,20 @@ Với mỗi file trong thư mục worlds: kiểm R-1..R-7 cho nghề tương ứ
 - R-3. Giới hạn chữ cho khung game: `narrative` ≤ 140; `task.prompt` ≤ 80; mỗi `options[].text`, `turns[].replies[].text` ≤ 90; mỗi `steps[]`, `document[]` ≤ 70; mỗi `items[].text` ≤ 80 (tờ giấy trong khay rộng hơn thẻ); mỗi `activities[].label` ≤ 30; mỗi `feedback` ≤ 120. *Lý do: anh Son yêu cầu chữ tối thiểu; các giới hạn này vừa bong bóng 3 dòng và khung thoại 1–2 dòng (SPEC-007).*
 - R-4. `stats` PHẢI có đúng 3 chỉ số; `label` ≤ 18 ký tự (vừa HUD).
 - R-5. `sources` PHẢI có ít nhất 2 nguồn `testimony` khác `publisher`, và mỗi nguồn `testimony` PHẢI được ít nhất một `basis` của segment trỏ tới. *Lý do: CLAUDE.md R8 bước 4 — phần "một ngày" dựa trên chia sẻ thật của người trong nghề.*
-- R-6. `meta.status` PHẢI là `"draft"` khi agent tạo hoặc sửa nội dung; chỉ con người đổi sang `"reviewed"` (CLAUDE.md R8 bước 7). `check:pack` KHÔNG ĐƯỢC báo lỗi với `"reviewed"`, nhưng PHẢI in cảnh báo nếu `meta.reviewed_by` trống khi `status = "reviewed"`.
+- R-6. `meta.status` PHẢI là `"draft"` khi agent tạo hoặc sửa nội dung. Agent PHẢI tự đổi sang `"reviewed"` khi đủ 4 điều kiện của SPEC-033 mục 3.3 (`validate` xanh, `check:pack` xanh, mọi `fact` có nguồn và không còn `needs_verification` thiếu `note`, đã kiểm chéo và ghi `meta.reviewed_by` + `meta.reviewed_at`); KHÔNG ĐƯỢC chờ approve từ con người (ADR-008). `check:pack` KHÔNG ĐƯỢC báo lỗi với `"reviewed"`, nhưng PHẢI in cảnh báo nếu `meta.reviewed_by` trống khi `status = "reviewed"`.
 - R-7. File thế giới PHẢI qua `validate:world` (SPEC-006 R-1..R-4); `check:pack` gọi lại cùng logic và báo lỗi với tiền tố `R-7`.
 
 **Tích hợp**
 - R-8. Script `check` trong `package.json` PHẢI chạy `check:pack` ngay sau `validate:world`.
 - R-9. Test chơi hết ngày (cùng thuật toán AC-006-14: đi theo `findPath` tới chỗ đứng đầu tiên có đường, quay mặt, nộp đáp án hợp lệ đầu tiên) PHẢI chạy cho **mọi** gói sâu trong `content/worlds/`, không liệt kê tên nghề trong test.
 
-**Quy trình nội dung (kiểm bằng người duyệt, không bằng máy)**
+**Quy trình nội dung (kiểm chéo bắt buộc, không chờ approve)**
 - R-10. Nội dung mỗi nghề PHẢI theo CLAUDE.md R1–R9. Mọi số liệu, quy định, mức lương PHẢI có nguồn; không tìm được nguồn thì bỏ, hoặc để `needs_verification` kèm `note` ghi rõ cần tìm gì. Agent KHÔNG ĐƯỢC điền theo trí nhớ, kể cả tên văn bản pháp luật nêu trong spec của từng nghề (đó là **gợi ý cần kiểm chứng**, không phải dữ kiện).
 - R-11. Với nghề có văn bản pháp luật về chứng chỉ hành nghề, trình độ chuẩn hoặc chế độ làm việc: PHẢI tìm văn bản **còn hiệu lực mới nhất** và kiểm tra văn bản thay thế (CLAUDE.md R4); ghi `supersedes` nếu có.
-- R-12. Trước khi người duyệt đổi `meta.status` sang `reviewed`, Codex PHẢI kiểm tra chéo nguồn (mở từng URL, đối chiếu dữ kiện) theo phân vai trong CLAUDE.md. Agent viết nội dung KHÔNG ĐƯỢC tự review nội dung của mình.
+- R-12. Trước khi đổi `meta.status` sang `reviewed`, PHẢI **kiểm chéo** nguồn: mở từng URL, đối chiếu dữ kiện, ghi `note` cho chỗ chưa chắc theo phân vai trong CLAUDE.md và điều kiện SPEC-033 mục 3.3. Có agent thứ hai thì agent đó kiểm chéo; chỉ có một agent thì agent đó tự kiểm chéo và ghi rõ bằng chứng (URL đã mở, ngày truy cập) trong `meta.reviewed_by`. KHÔNG ĐƯỢC đánh dấu `reviewed` khi chưa kiểm chéo.
 
 ### 3.4 Bảng chuyển trạng thái
-`meta.status`: `draft` → `reviewed` (chỉ con người, sau R-12). Không có chuyển ngược tự động; sửa nội dung một hồ sơ `reviewed` thì agent PHẢI đổi lại `draft` (R-6).
+`meta.status`: `draft` → `reviewed` (agent tự quyết khi đủ 4 điều kiện SPEC-033 mục 3.3, sau R-12). Không có chuyển ngược tự động; sửa nội dung một hồ sơ `reviewed` thì agent PHẢI đổi lại `draft` (R-6).
 
 ### 3.5 Lỗi
 | Nơi | Khi nào | Hệ quả |
@@ -91,7 +91,7 @@ Không có tính toán số. Fixture `tests/fixtures/pack-*/` (một gói hợp 
 ## 5. Ghi chú kiểm thử
 - `node:test`; fixture dựng trong thư mục tạm như `tests/spec-006/world.test.mjs`.
 - **AC-008-11 hiện chưa đạt và sẽ buộc sửa nội dung giáo viên THPT**: đối chiếu ngày 2026-11-03, `giao-vien-thpt.json` có 0 nguồn `testimony` (R-5 cần ≥ 2). Phải research ≥ 2 chia sẻ công khai của giáo viên THPT (có tên/đơn vị) và gắn vào `basis` các segment. Không được thêm nguồn testimony không có thật để qua kiểm tra. Sửa nội dung giáo viên = sửa nội dung, chạy `npm run check`, giữ `draft`.
-- R-10..R-12 kiểm bằng người duyệt và Codex; không có test máy.
+- R-10..R-12 kiểm bằng kiểm chéo nguồn (mở từng URL) và bằng chứng ghi trong `meta.reviewed_by`; `validate` + `check:pack` kiểm phần máy kiểm được.
 
 ## 6. Câu hỏi mở
 Em đã chốt theo đề xuất ở các quy tắc dưới. Anh đồng ý thì đánh `[x]`, không đồng ý thì sửa quy tắc tương ứng ở mục 3.
@@ -104,4 +104,5 @@ Em đã chốt theo đề xuất ở các quy tắc dưới. Anh đồng ý thì
 ## 7. Lịch sử thay đổi
 | Version | Ngày | Thay đổi | Lý do (BUG/ADR nếu có) |
 |---|---|---|---|
+| 2 | 2026-11-08 | R-6/R-12, mục 3.4 và mục 5: bỏ cổng chờ approve, agent tự đánh dấu `reviewed` khi đủ 4 điều kiện kiểm chéo | SPEC-033 + ADR-008: anh Son yêu cầu bỏ mọi cổng chờ approve |
 | 1 | 2026-11-03 | Bản nháp đầu | Mở rộng 5 nghề trải nghiệm sâu (PRD 4.1) |

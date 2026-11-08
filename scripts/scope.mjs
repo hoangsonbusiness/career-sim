@@ -36,7 +36,7 @@ for (const bug of new Set(messages.match(/BUG-\d{3}/g) ?? [])) {
 
 const specs = listSpecs();
 const errors = [], warnings = [];
-const INFRA = [/^scripts\//, /^specs\/STANDARD\.md$/, /^CLAUDE\.md$/, /^AGENTS\.md$/, /^\.gitlab-ci\.yml$/, /^CODEOWNERS$/, /^\.claude\//, /^\.codex\//, /^specs\/adr\//];
+const INFRA = [/^scripts\//, /^specs\/STANDARD\.md$/, /^CLAUDE\.md$/, /^AGENTS\.md$/, /^\.gitlab-ci\.yml$/, /^\.claude\//, /^\.codex\//, /^specs\/adr\//];
 
 for (const rel of changed) {
   for (const s of specs) {
@@ -44,7 +44,7 @@ for (const rel of changed) {
     if (targets.has(id)) continue;
     if (ownsFile(s, rel)) warnings.push(`${rel}: thuộc ${id}, nhưng commit làm cho ${[...targets].join(", ") || "(không ghi spec)"}`);
   }
-  if (INFRA.some((r) => r.test(rel))) warnings.push(`${rel}: file hạ tầng quy trình — cần người review kỹ`);
+  if (INFRA.some((r) => r.test(rel))) warnings.push(`${rel}: file hạ tầng quy trình — cần hậu kiểm kỹ (đọc diff)`);
 }
 
 console.log(`Phạm vi: ${changed.length} file đổi so với ${base}; spec mục tiêu: ${[...targets].join(", ") || "—"}`);

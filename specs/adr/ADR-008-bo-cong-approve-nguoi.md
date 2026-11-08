@@ -32,3 +32,10 @@ Phương án 3:
 - **Rủi ro còn lại**: một commit sửa/xóa test cũ để né bug có thể vào `main` mà không bị chặn tự động. Bù lại: (a) `npm run check` vẫn bắt spec/AC/test khớp nhau và trace phải sạch; (b) `npm run scope` cảnh báo khi chạm `owns` của spec khác; (c) commit message buộc có `Refs: AC-NNN-MM`; (d) lịch sử Git vẫn truy được ai đổi test nào.
 - **Điều kiện để giữ quyết định này**: nếu sau này thấy test bị sửa ẩu trong lịch sử, mở lại phương án 2 (thu hẹp `CODEOWNERS` về `.gitlab-ci.yml`) trước khi nghĩ tới việc khôi phục review toàn bộ.
 - **Việc ngoài repo**: nếu GitLab/GitHub của repo còn bật *Settings → Merge requests → Approvals required* (hoặc branch protection đòi review), phải tắt ở đó thì agent mới merge được; xóa `CODEOWNERS` không tự tắt các setting đó.
+
+## Ghi lúc implement (2026-11-08, SPEC-033)
+Bản đầu (commit 3c8c3cf) mới sửa tài liệu, chưa đủ: còn 5 cổng chờ người nằm ngoài `CODEOWNERS` — `specs/_template.md` khai `owner: <người duyệt>`, `specs/STANDARD.md` đánh 7 quy tắc bằng nhãn `Review`, `scripts/scope.mjs` cảnh báo "cần người review kỹ", R8 bước 7 của `AGENTS.md`/`CLAUDE.md` cấm agent đổi `meta.status` sang `reviewed`, và `PRD.md` mục 8 bước 3 là "Review người". SPEC-033 thi hành ADR này cho toàn repo:
+- Bỏ `Review` → `Agent tự kiểm` trong `STANDARD.md`; template dùng `owner: agent`; `scope.mjs` bỏ `CODEOWNERS` khỏi `INFRA` và đổi câu cảnh báo sang "cần hậu kiểm kỹ".
+- Cổng nội dung đổi từ "chờ người duyệt" sang **4 điều kiện kiểm chéo** (SPEC-033 mục 3.3): `validate` xanh, `check:pack` xanh, mọi `fact` có nguồn, đã kiểm chéo + ghi `meta.reviewed_by`. Yêu cầu trung thực dữ kiện R1–R7 giữ nguyên.
+- Thêm luật **D14** ("không có cổng chờ người duyệt") vào `AGENTS.md`/`CLAUDE.md` để lần sau không dựng lại.
+- Hook `.claude/settings.json` và `.codex/hooks.json` chỉ chạy `npm run next`; test của SPEC-033 chặn việc thêm `approve`/`CODEOWNERS` vào hook.

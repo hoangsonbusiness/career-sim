@@ -33,7 +33,7 @@ if (cmd === "approve") {
   const hash = normativeHash(s);
   const unchanged = !s.fm.approved_hash || s.fm.approved_hash === hash;
   if (s.fm.status === "implemented" && unchanged) {
-    // Quy phạm không đổi: giữ nguyên implemented, chỉ làm mới người duyệt và ngày duyệt.
+    // Quy phạm không đổi: giữ nguyên implemented, chỉ làm mới approved_by và approved_at.
     setFrontmatter(s, { approved_hash: hash, approved_by: by, approved_at: today });
     console.log(`✓ ${arg} giữ implemented (bởi ${by}); quy phạm không đổi`);
   } else {

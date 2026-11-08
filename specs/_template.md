@@ -5,7 +5,8 @@ version: 1
 status: draft   # draft | approved | implemented | deprecated — chỉ đổi sang approved bằng `npm run approve`
 features: [F?]  # trỏ về PRD.md mục 5
 owns: [src/<module>/**]  # file thuộc spec này (scripts/scope.mjs dùng để cảnh báo sửa lan)
-owner: <người duyệt>
+owner: agent
+# owner: người chịu trách nhiệm spec — agent tự duyệt, không chờ người (ADR-008)
 created: YYYY-MM-DD
 ---
 

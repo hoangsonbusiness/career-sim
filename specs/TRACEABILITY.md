@@ -11,13 +11,13 @@
 | [SPEC-005](SPEC-005-day-player.md) Màn chơi "một ngày làm nghề" trên trình duyệt | 2 | implemented | ✓ Son 2026-11-03 | [F3] | 16/16 |
 | [SPEC-006](SPEC-006-world-game.md) Game thế giới 2D — đi lại và làm việc trong một ngày làm nghề | 1 | implemented | ✓ Son 2026-11-03 | [F3] | 14/14 |
 | [SPEC-007](SPEC-007-minigame-scenes.md) Hoạt cảnh mini-game trong thế giới 2D | 2 | implemented | ✓ Son 2026-11-03 | [F3] | 10/10 |
-| [SPEC-008](SPEC-008-deep-profession-pack.md) Chuẩn đóng gói một nghề trải nghiệm sâu (nội dung + bản đồ game) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3] | 11/11 |
+| [SPEC-008](SPEC-008-deep-profession-pack.md) Chuẩn đóng gói một nghề trải nghiệm sâu (nội dung + bản đồ game) | 2 | approved | ✓ agent 2026-11-08 | [F2, F3] | 11/11 |
 | [SPEC-009](SPEC-009-dieu-duong.md) Gói nghề Điều dưỡng (nội dung + bản đồ bệnh viện) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-010](SPEC-010-lap-trinh-vien.md) Gói nghề Lập trình viên (nội dung + bản đồ văn phòng phần mềm) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-011](SPEC-011-ke-toan.md) Gói nghề Kế toán (nội dung + bản đồ văn phòng doanh nghiệp) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-012](SPEC-012-ky-su-xay-dung.md) Gói nghề Kỹ sư xây dựng (nội dung + bản đồ công trường) | 2 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-013](SPEC-013-nhan-vien-marketing.md) Gói nghề Nhân viên Marketing (nội dung + bản đồ agency) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-014](SPEC-014-story-mode.md) Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề | 4 | approved | ✓ agent 2026-11-08 | [F3] | 10/10 |
+| [SPEC-014](SPEC-014-story-mode.md) Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề | 4 | implemented | ✓ agent 2026-11-08 | [F3] | 10/10 |
 | [SPEC-015](SPEC-015-duoc-si.md) Gói nghề Dược sĩ nhà thuốc (nội dung + bản đồ nhà thuốc) | 3 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-016](SPEC-016-luat-su.md) Gói nghề Luật sư (nội dung + bản đồ văn phòng luật) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-017](SPEC-017-thiet-ke-do-hoa.md) Gói nghề Nhà thiết kế đồ họa (nội dung + bản đồ studio) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
@@ -35,7 +35,8 @@
 | [SPEC-029](SPEC-029-chuyen-vien-phan-tich-du-lieu.md) Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 5 | implemented | ✓ Son 2026-11-05 | [F3] | 23/23 |
-| [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | approved | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
+| [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
+| [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | approved | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
@@ -503,3 +504,22 @@
 | AC-032-10 | tests/spec-032/bo-khoa.test.mjs — "AC-032-10 SPEC-014 lên v4 và bỏ AC-014-11" |
 | AC-032-11 | tests/spec-032/bo-khoa.test.mjs — "AC-032-11 test cũ không còn import hay kiểm tra lock" |
 | AC-032-12 | tests/spec-032/bo-khoa.test.mjs — "AC-032-12 ADR-007 ghi đủ bối cảnh, phương án, lựa chọn, hệ q" |
+
+## SPEC-033 — Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge
+
+| AC | Test |
+|---|---|
+| AC-033-01 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-01 không còn file CODEOWNERS ở bất kỳ vị trí nào" |
+| AC-033-02 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-02 Code Owner approval chỉ còn xuất hiện trong câu cấ" |
+| AC-033-03 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-03 công cụ không còn câu bắt chờ người" |
+| AC-033-04 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-04 template spec không còn khai người duyệt" |
+| AC-033-05 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-05 STANDARD.md không còn nhãn Review chờ người" |
+| AC-033-06 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-06 AGENTS.md và CLAUDE.md: bỏ cổng người cho meta.sta" |
+| AC-033-07 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-07 PRD mục 8 bỏ bước Review người, giữ kiểm chéo" |
+| AC-033-08 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-08 SPEC-008 v2: R-6, R-12 và bảng trạng thái không cò" |
+| AC-033-09 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-09 SPEC-015/016/018 bỏ " |
+| AC-033-10 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-10 hook chỉ nhắc việc, không dựng lại cổng duyệt" |
+| AC-033-11 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-11 npm run next không còn mục chờ người" |
+| AC-033-12 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-12 không còn dấu vết chức năng của cơ chế khóa test" |
+| AC-033-13 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-13 ADR-008 được giữ và ghi việc thi hành bằng SPEC-03" |
+| AC-033-14 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-14 ADR-006 không còn trạng thái chờ anh Son" |

@@ -83,7 +83,7 @@ Chỉ số hiển thị khai báo theo nghề (`stats`), ví dụ với giáo vi
 
 1. **Research** (Claude Code): theo quy tắc trong `CLAUDE.md`, xuất JSON có `sources[]`.
 2. **Kiểm tra máy** (Codex + `validate.mjs`): schema hợp lệ; mỗi `fact` có nguồn; mỗi nguồn pháp luật có ngày hiệu lực; không có nguồn mồ côi.
-3. **Review người**: người trong nghề hoặc anh Son đọc lại. Duyệt xong đổi `meta.status` → `reviewed`.
+3. **Kiểm chéo**: agent mở từng URL nguồn, đối chiếu dữ kiện (khi có agent thứ hai thì agent đó kiểm chéo). Đạt cả 4 điều kiện của SPEC-033 mục 3.3 (`validate` xanh, `check:pack` xanh, mọi `fact` có nguồn, đã kiểm chéo và ghi `meta.reviewed_by`) thì đổi `meta.status` → `reviewed`. Không có bước chờ người duyệt (ADR-008).
 4. Hồ sơ `draft` vẫn hiển thị được trên bản demo nhưng có nhãn **"Bản nháp — đang kiểm chứng"**.
 
 ## 9. Tiêu chí hoàn thành (Definition of Done) cho demo

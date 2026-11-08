@@ -79,7 +79,7 @@ Diễn đạt lại bằng lời của mình. Trích dẫn nguyên văn (nếu t
 4. Tìm ≥ 2 chia sẻ người trong nghề cho phần "một ngày".
 5. Viết JSON theo **`content/professions/giao-vien-thpt.json`** (mẫu chuẩn).
 6. `npm run validate` → sửa đến khi sạch.
-7. Đặt `meta.status: "draft"`. Chỉ con người mới được đổi sang `reviewed`.
+7. Đặt `meta.status: "draft"`. Agent tự đổi sang `"reviewed"` khi và chỉ khi đủ 4 điều kiện (SPEC-033 mục 3.3): `npm run validate` xanh, `npm run check:pack` xanh, mọi `fact` có nguồn và không còn `needs_verification` thiếu `note`, và đã **kiểm chéo** bằng cách mở từng URL rồi ghi `meta.reviewed_by = "agent (kiểm chéo URL)"` + `meta.reviewed_at`. Không đạt đủ thì giữ `"draft"` — không có cổng chờ người duyệt (ADR-008).
 
 ### R9. Ngôn ngữ
 Nội dung tiếng Việt, có dấu, giọng thân thiện với học sinh. Dùng "bạn". Tránh thuật ngữ hành chính khi không cần; nếu buộc phải dùng (ví dụ "chức danh nghề nghiệp") thì giải thích ngắn.
@@ -96,7 +96,9 @@ Mục tiêu là ship nhanh. Agent **tự quyết và tự duyệt**, không ch�
 - **Tự merge**: push nhánh rồi merge vào `main` khi `npm run check` xanh — không mở MR chờ người approve, không dùng `CODEOWNERS`, không bật Code Owner approval (ADR-008).
 - Vẫn giữ nguyên các cổng cứng: `npm run check` xanh trước commit, không sửa tay `status`/`approved_*`, không commit khi `validate` lỗi, R1–R8 bắt buộc.
 
-### Chỉ hỏi anh Son khi
+### Chỉ hỏi anh Son khi (ngoại lệ, không phải cổng duyệt hàng ngày)
+
+Mặc định là tự quyết. Chỉ dừng lại hỏi trong 4 trường hợp dưới; đó là ngoại lệ vì hành động khó undo hoặc phá luật cứng, **không** phải bước xin duyệt cho công việc bình thường.
 
 1. **Ý tưởng mơ hồ**: nhiều hướng đi khác nhau rõ rệt (đổi PRD, thêm luồng người dùng mới, đổi mô hình dữ liệu lớn).
 2. **Không có nguồn đạt R1–R4** cho dữ kiện pháp lý/số liệu quan trọng mà vẫn muốn đăng.
@@ -129,6 +131,7 @@ Chi tiết ở `specs/README.md`. Tóm tắt luật cứng:
 - **D11. Test cho bug nằm trong FILE MỚI** `tests/spec-NNN/bug-NNN.test.*`, không sửa test cũ để né bug.
 - **D12. Giữ đúng phạm vi.** Commit cho SPEC/BUG nào thì chỉ chạm file trong `owns` của spec đó. Nếu buộc phải sửa file của spec khác, ghi cả hai mã vào commit message và giải thích trong body. `npm run scope` (CI cũng chạy) sẽ cảnh báo mọi lần sửa lan.
 - **D13. Tên test phải là chuỗi cố định** chứa mã AC. Không dựng tên test bằng biến hay template literal, vì công cụ truy vết không đọc được.
+- **D14. Không có cổng chờ người duyệt.** Không file `CODEOWNERS`, không bật Code Owner approval, không mục "chờ anh Son" trong `npm run next`, không câu "cần người review" trong `scripts/`, không bắt chờ người cho `meta.status: "reviewed"` (ADR-007, ADR-008, SPEC-033). Việc của anh Son là **hậu kiểm tuỳ chọn**, không phải điều kiện để ship.
 
 ## Quy tắc code
 - TypeScript strict. Type cho nội dung **sinh từ JSON Schema** (`json-schema-to-typescript`), không viết tay.

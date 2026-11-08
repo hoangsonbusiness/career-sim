@@ -115,7 +115,7 @@ Không có: spec này không chứa logic tính toán, chỉ bỏ một lớp fi
 Giả định của agent (chế độ tự chủ):
 - [x] **Bỏ hẳn, không giữ "khóa mềm"**: anh Son yêu cầu "bỏ luôn cơ chế specs/lock", nên không giữ một bản ghi hash chỉ để tham khảo. Bù lại: `owns` + `scope` + review diff `tests/` vẫn còn, ghi ở ADR-007.
 - [x] **Không thay bằng cơ chế khác** (mutation testing, snapshot test): thêm thuế vận hành mà chưa có nhu cầu; mở lại khi có bằng chứng test bị sửa ẩu.
-- [x] **`CODEOWNERS` không sửa trong spec này**: quyền merge là cấu hình GitLab, ngoài repo; tài liệu ghi rõ đang bật Code Owner approval thì agent phải chờ người.
+- [x] **`CODEOWNERS` không sửa trong spec này**: quyền merge là cấu hình GitLab, ngoài repo. Việc bỏ `CODEOWNERS`, Code Owner approval và mọi cổng chờ approve còn lại đã được làm ở ADR-008 + SPEC-033.
 
 ## 7. Lịch sử thay đổi
 | Version | Ngày | Thay đổi | Lý do (BUG/ADR nếu có) |

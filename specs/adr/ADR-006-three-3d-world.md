@@ -1,7 +1,7 @@
 # ADR-006 — Thế giới 3D stylized bằng Three.js (WebGPURenderer), giữ Phaser làm dự phòng
 
 - Ngày: 2026-11-05
-- Trạng thái: đề xuất (chờ anh Son duyệt cùng SPEC-031)
+- Trạng thái: đã chốt (thi hành trong SPEC-031, đã `implemented`)
 - Liên quan: SPEC-031 (mới), SPEC-006, SPEC-007, SPEC-014. Bổ sung cho ADR-004, không thay thế.
 
 ## Bối cảnh

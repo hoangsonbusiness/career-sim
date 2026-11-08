@@ -79,7 +79,7 @@ Không áp dụng.
 | AC-015-07 | Bản build | Đọc trang hồ sơ và trang màn chơi | Cả hai tồn tại; `<h1>` trang hồ sơ = `name` |
 
 ## 5. Ghi chú kiểm thử
-Như SPEC-009 mục 5; test đặt trong `tests/spec-015/`. R-3 (không có liều dùng) do người duyệt và Codex kiểm chéo, không tự động.
+Như SPEC-009 mục 5; test đặt trong `tests/spec-015/`. R-3 (không có liều dùng) do agent kiểm chéo nguồn (mở từng URL, ghi `note`), không tự động.
 
 ## 6. Câu hỏi mở
 Em đã chốt theo đề xuất ở các quy tắc dưới. Anh đồng ý thì đánh `[x]`, không đồng ý thì sửa quy tắc tương ứng ở mục 3.
