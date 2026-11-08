@@ -85,3 +85,12 @@ File `content/professions/*.json` có "spec" là `schema/profession.schema.json`
 - Đặt test cạnh phạm vi spec: `tests/spec-NNN/*.test.*`.
 - Không mock engine khi test AC hành vi; chỉ mock Phaser renderer (engine tách logic khỏi render, xem SPEC-002).
 - `npm test` phải xanh trước mỗi commit; CI chặn merge nếu có AC trong spec `approved` mà chưa có test.
+
+## Tài liệu quyết định & nghiên cứu
+
+| Thư mục | Nội dung | Khi nào dùng |
+|---|---|---|
+| `specs/adr/` | Quyết định kiến trúc (ADR-NNN): bối cảnh, phương án, lựa chọn, hệ quả | Trước khi đổi thư viện, cấu trúc dữ liệu, pipeline asset (D7) |
+| `specs/research/` | Báo cáo khảo sát kèm số đo tái lập được và nguồn đã kiểm | ADR dẫn lại báo cáo thay vì lặp số liệu |
+
+ADR ở trạng thái **đề xuất** thì chưa được code: chờ chốt phương án rồi mới tạo `SPEC-NNN` thi hành (D1).

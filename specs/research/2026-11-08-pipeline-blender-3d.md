@@ -1,0 +1,252 @@
+# Báo cáo research — Pipeline Blender → glTF/GLB → three.js thay sprite 2D
+
+- Ngày: 2026-11-08
+- Người làm: agent (chế độ tự chủ)
+- Trạng thái: **research, chưa chốt hướng**. Không có dòng code nào được sửa trong đợt này.
+- ADR kèm theo: `specs/adr/ADR-009-pipeline-blender-thay-sprite-2d.md`
+- Mọi con số "đo" ghi rõ lệnh đo; mọi con số "ước lượng" ghi rõ giả định. Nguồn ngoài ở mục 10.
+
+---
+
+## 1. Tóm tắt cho anh Son
+
+1. Repo **đã có** đường 3D chạy được: three.js 0.187.0 + `WebGPURenderer` (tự lùi WebGL2), GLB của Kenney, `GLTFLoader` + `MeshoptDecoder`. Blender hiện **chưa** tham gia pipeline: toàn bộ model lấy từ bộ CC0 có sẵn.
+2. Đường 3D mới phủ **1/22 nghề** (`content/worlds3d/giao-vien-thpt.json`); 21 nghề còn lại vẫn là Phaser 2D.
+3. **Nút thắt hiệu năng không nằm ở dung lượng**: model đang dùng chỉ **255 KB** (ngân sách SPEC-031 là 12 MB/nghề). Nút thắt là **draw call: 361/lượt vẽ** vì mỗi món đồ là một object riêng. Gom bằng `InstancedMesh` theo model → **47 draw call** (giảm 7,7 lần), không cần đổi asset.
+4. JS đường 3D: **264 KB gzip** (ngân sách 700 KB). Phaser: 354 KB gzip. Không có vấn đề tải trang.
+5. Blender **4.5.15 LTS** có sẵn add-on `glTF 2.0 format` (bản 4.5.51) xuất GLB trực tiếp; kiểm chứng trong mã nguồn Blender (mục 3).
+6. Chi phí: sprite 2D hiện tại gần như **0 giờ/nghề** về phần vẽ (4 tilesheet 33 KB dùng chung + bản đồ sinh bằng code/JSON). 3D mà **model riêng bằng Blender** tốn ước lượng **30–90 giờ/nghề**; 3D mà **tái dùng asset CC0 + chỉ dựng file thế giới** tốn **2–4 giờ/nghề** (đúng cách SPEC-031 đang làm).
+7. Đề xuất: **không** đổi toàn bộ ngay. Làm pilot 1 nghề, 8–12 model Blender, có cổng đo (FPS, draw call, dung lượng) và **điều kiện dừng** rõ ràng. Chi tiết ở mục 8 và ADR-009.
+
+---
+
+## 2. Hiện trạng trong repo (số đo)
+
+### 2.1 Engine và thư viện (`package.json`)
+
+| Gói | Version | Ghi chú |
+|---|---|---|
+| `three` | 0.187.0 | bằng tag mới nhất `r187` của three.js (nguồn S15) |
+| `phaser` | 4.2.1 | đường 2D, tải lười (ADR-004) |
+| `next` | 16.4.4 | static export |
+| `typescript` | 7.0.2 | strict |
+
+### 2.2 Dung lượng tải thực tế (đo trên bản build có sẵn trong `out/`)
+
+| Đo | Lệnh | Kết quả | Ngân sách |
+|---|---|---|---|
+| Chunk three | `gzip -9 -c $(grep -l __THREE__ out/_next/static/chunks/*.js)` | **264 486 B** gzip (985 170 B raw) | ≤ 716 800 B (SPEC-031 R-18) |
+| Chunk Phaser | `gzip -9 -c $(grep -l Phaser out/_next/static/chunks/*.js)` | **354 147 B** gzip (1 376 240 B raw) | ≤ 600 KB (ADR-004) |
+
+→ Đường 3D chỉ dùng **37 %** ngân sách JS. Dư địa để thêm KTX2 loader (~15–25 KB gzip ước lượng, chưa đo) là an toàn.
+
+### 2.3 Asset
+
+| Nhóm | Số file | Dung lượng | Ghi chú |
+|---|---|---|---|
+| GLB 3D (`public/game3d/`) | 36 | **2 859 828 B** (2,73 MiB) | nặng nhất `female-a.glb` 273 448 B |
+| Sprite 2D (`public/game/`) | 4 PNG | **~34 KB** (indoor 22 169 B + chars 11 137 B + 2 file ≤ 500 B) | dùng chung cho cả 22 nghề |
+| `content/worlds/` (2D) | 22 JSON | 352 KB | lưới 26×14 … 30×16, 4 layer |
+| `content/worlds3d/` (3D) | **1 JSON** | 32 KB | 29 model khai báo, 21 model được dùng |
+
+Tileset 2D dùng chung: `base`, `indoor`, `chars`, `site`. **Thêm một nghề 2D = thêm 1 file JSON, không thêm ảnh.**
+
+### 2.4 Draw call — nút thắt thật
+
+`src/game3d/scene3d.ts` (661 dòng) chỉ gom `InstancedMesh` cho **sàn, tường, nền đất**; mỗi prop và mỗi món cảnh trí vẫn là object riêng:
+
+```ts
+for (const p of m3.props)   this.mapGroup.add(this.instance(p.model, p, p.rot).root);   // dòng 277
+for (const p of m3.scenery ?? []) this.mapGroup.add(this.instance(p.model, p, p.rot).root); // dòng 279
+```
+
+Đo bằng cách đếm primitive của từng GLB được dùng trong `content/worlds3d/giao-vien-thpt.json`:
+
+| Bản đồ | Prop | Cảnh trí | Draw call ước tính |
+|---|---|---|---|
+| `truong` (trường) | 68 | 96 | **332** |
+| `nha` (nhà) | 10 | 0 | **29** |
+| **Tổng** | 78 | 96 | **361** |
+
+Nếu gom theo model bằng `InstancedMesh` (three.js có sẵn lớp này — S14): **47 draw call** cho 21 model được dùng. Tức cùng asset, cùng hình ảnh, giảm **7,7 lần** số lượt vẽ.
+
+### 2.5 Hiện trạng nén asset
+
+Đọc chunk JSON của GLB:
+
+| File | glTF | mesh | material | ảnh nhúng | animation | extension | Nén |
+|---|---|---|---|---|---|---|---|
+| `kenney-furniture/desk.glb` | 2 | 2 | 2 | 0 | 0 | `KHR_materials_unlit` | không |
+| `kenney-mini/male-a.glb` | 2 | 2 | 1 | 1 | 32 | `KHR_texture_transform` | không |
+
+Code **đã** import `MeshoptDecoder` và gắn vào loader (`scene3d.ts` dòng 7 và 178), tức hạ tầng đọc `EXT_meshopt_compression` có sẵn, nhưng **asset chưa được nén** — vì chúng là file gốc Kenney. Đây là chỗ pipeline Blender + `gltfpack` sẽ tạo ra khác biệt thật.
+
+---
+
+## 3. Blender: cái gì kiểm chứng được
+
+| Sự kiện | Nguồn | Trích |
+|---|---|---|
+| Bản mới nhất là **5.2.3**, nhánh 4.5 đang ở **4.5.15** | S1 (API tags của kho Blender) | `v5.2.3`, `v4.5.15` |
+| **4.5 là nhánh LTS** | S2 (Wikipedia, nguồn thứ cấp) | `branch2 = 4.5 LTS` |
+| Blender **có sẵn** add-on xuất glTF 2.0, bản 4.5.51, xuất được `.glb` | S3 (mã nguồn `io_scene_gltf2/__init__.py` tại tag `v4.5.15`) | `'name': 'glTF 2.0 format'`, `"version": (4, 5, 51)`, `'description': 'Import-Export as glTF 2.0'`, `'.glb' if export_format == 'GLB'` |
+| Blender là phần mềm tự do, giấy phép **GPL v2** | S4 (file `doc/license/GPL-license.txt` của kho Blender) | `GNU GENERAL PUBLIC LICENSE Version 2, June 1991` |
+
+**Chưa kiểm chứng được** (ghi để anh biết, không đoán bừa):
+- `docs.blender.org` và `blender.org` trả **HTTP 403** với mọi yêu cầu từ máy này (chặn bot), nên em **không** trích được trang manual chính thức về tuỳ chọn xuất glTF, cũng **không** trích được FAQ về việc "model do Blender tạo ra có bị GPL không". Kết luận "asset xuất ra không bị GPL lây" là **lập luận kỹ thuật**, không phải trích dẫn: GLB là dữ liệu đầu ra, không liên kết tĩnh với mã GPL. Trước khi ký hợp đồng/đăng báo cáo ra ngoài, nên mở lại 2 trang đó bằng trình duyệt thật.
+
+---
+
+## 4. Pipeline đề xuất: Blender → GLB → three.js
+
+### 4.1 Công cụ và version (ghim)
+
+| Vai trò | Công cụ | Version đề xuất | Vì sao |
+|---|---|---|---|
+| Dựng model | **Blender** | **4.5.15 LTS** | nhánh LTS (S2), add-on glTF 4.5.51 có sẵn (S3); 5.2.3 dùng khi cần tính năng mới, nhưng đổi version giữa dự án làm lệch kết quả xuất |
+| Xuất | add-on `glTF 2.0 format` (bundled) | đi kèm Blender | không cài thêm, xuất `.glb` |
+| Nén + tối ưu | **gltfpack** (thuộc meshoptimizer) | bản mới nhất trên Releases/npm | gộp mesh để **giảm draw call**, lượng tử hoá, `-cc` nén meshopt, `-tc` nén texture KTX2 (S7) |
+| Kiểm định file | **glTF-Validator** (CLI/npm) | mới nhất | kiểm theo spec glTF 2.0, xuất báo cáo JSON kèm thống kê (S10) |
+| Sửa hàng loạt (tuỳ chọn) | **glTF-Transform CLI** | mới nhất | thao tác mức thấp, tất định, không phá dữ liệu (S11) |
+| Đọc trong app | `GLTFLoader` + `MeshoptDecoder` + `KTX2Loader` | three 0.187.0 | repo đã dùng 2 cái đầu; `KTX2Loader` có sẵn trong three (S13, S17) |
+
+### 4.2 Quy trình 7 bước cho một model
+
+1. **Dựng trong Blender**: low-poly, tâm ở gốc toạ độ, `+Y` hướng lên, áp dụng transform (`Ctrl+A`), 1 UV map, vật liệu phẳng (không normal map).
+2. **Đơn vị**: 1 ô lưới game = **1 m** (khớp `tileToWorld` trong `src/game3d/layout.ts`); model bàn làm việc cao ~0,75 m.
+3. **Đặt tên**: `<bộ>_<tên>.glb`, node gốc trùng tên file; hoạt cảnh đặt tên cố định `Idle`, `Walk` (repo đã chuẩn hoá 2 tên này khi chép Kenney).
+4. **Xuất**: GLB, không kèm camera/đèn, không kèm animation thừa, `export_apply=True`.
+5. **Tối ưu bằng gltfpack**: `gltfpack -i in.glb -o out.glb -cc -tc -kn` (`-kn` giữ tên node để code tham chiếu; `-tc` xuất KTX2, cần `KTX2Loader`).
+6. **Kiểm định**: `gltf-validator out.glb` → 0 lỗi; cộng thêm 3 kiểm tra của repo (số primitive, kích thước texture, số byte).
+7. **Vào repo**: chỉ commit `.glb` + `License.txt`/`CREDITS`; **không** commit `.blend` (file nhị phân lớn) trừ khi chốt dùng Git LFS. File `.blend` giữ ở kho asset ngoài repo, kèm tên + version Blender trong `CREDITS`.
+
+### 4.3 Vì sao phải có bước 5 (gltfpack) chứ không xuất thẳng từ Blender
+
+- gltfpack **gộp mesh để giảm draw call**, lượng tử hoá hình học, gộp animation (S7) — Blender không làm việc này.
+- `-cc` cho nén meshopt, giải mã ~1 GB/s trên desktop, **byte-wise tương thích gzip** nên vẫn nén tiếp được ở server (S5).
+- Codec đỉnh: **2–4×** so với dữ liệu đã lượng tử hoá; index ~**1–1,2 byte/tam giác** (tốt nhất 1 byte = nhỏ hơn 6× so với index 16-bit thô) (S6).
+- `-tc` xuất KTX2/Basis Universal: **nhỏ hơn trong bộ nhớ GPU** và lấy mẫu nhanh hơn, đúng thứ MDN cảnh báo là "băng thông bộ nhớ texture quý trên mobile" (S8, S16). Lưu ý MDN: **không có định dạng nén nào được mọi hệ hỗ trợ**, nên cần kiểm trên thiết bị thật.
+
+---
+
+## 5. Ràng buộc hiệu năng (ngân sách đề xuất)
+
+Bảng này là **quyết định kỹ thuật của dự án**, không phải trích dẫn. Cột "cơ sở" ghi cái đã đo hoặc nguồn đỡ lưng.
+
+| Hạng mục | Ngân sách đề xuất | Cơ sở |
+|---|---|---|
+| Draw call / khung hình (đường 3D) | **≤ 100** | hiện **361**; gom instancing còn **47** → 100 là mức dư cho nhân vật + marker + HUD 3D |
+| Model tĩnh (đồ đạc) | ≤ 5 000 tam giác, ≤ **60 KB** GLB sau gltfpack | đo: `desk.glb` 15 KB / 2 mesh; furniture hiện ≤ 15 KB |
+| Nhân vật | ≤ 15 000 tam giác, ≤ **8 clip** animation, ≤ **250 KB** | đo: `male-a.glb` 247 KB cho **32 clip** — quá nhiều cho nhu cầu `Idle`/`Walk` |
+| Texture | ≤ **512×512**, 1 atlas mỗi bộ, KTX2 (`-tc`), không normal map | S8, S16; bộ Kenney hiện dùng 1 `colormap.png` chung |
+| Tổng GLB tải lần đầu mỗi nghề | ≤ **1,5 MB** | đo: nghề giáo viên đang dùng 255 KB model; SPEC-031 cho phép tới 12 MB nên 1,5 MB là tự siết |
+| Tổng GLB mỗi file | ≤ 2 MB (SPEC-031 R-4) | đang là luật cứng, giữ nguyên |
+| JS tải lười đường 3D | ≤ 700 KB gzip (SPEC-031 R-18) | đo 264 KB |
+| FPS trên thiết bị yếu | **≥ 30 FPS** ở mức chất lượng `low` | `chooseQuality` trong `src/game3d/layout.ts` đã có 3 mức |
+| Thiết bị không WebGL2 | lùi Phaser 2D (R-16) | `chooseRenderer` đã có |
+| Thiết bị có WebGL2 nhưng không WebGPU | three tự lùi **WebGLBackend** | S12 (`forceWebGL`, fallback backend trong mã nguồn) |
+
+**Cách đo, không phỏng đoán:** `renderer.info.render.calls` cho draw call, `renderer.info.memory` cho texture/geometry, và DevTools Performance cho FPS. Đề xuất thêm `npm run check:3d` (SPEC sau) để chặn hồi quy ngân sách bằng test, giống cách `validate:world3d` đang chặn dung lượng.
+
+---
+
+## 6. Chi phí và thời gian: Blender 3D so với sprite 2D hiện tại
+
+### 6.1 Cái đang có (đo)
+
+| | Sprite 2D (hiện tại) | 3D CC0 (hiện tại, 1 nghề) | 3D model riêng bằng Blender |
+|---|---|---|---|
+| Ảnh/model dùng chung | 4 tilesheet, ~34 KB | 36 GLB, 2,73 MB | chưa có |
+| Nghề đang phủ | 22/22 | 1/22 | 0/22 |
+| Chi phí thêm 1 nghề (phần hình) | **0** (dùng lại tilesheet) | **2–4 giờ** (dựng `worlds3d` JSON + gán model) | ước lượng **30–90 giờ** (xem 6.2) |
+| Hình ảnh | ô 16×16, nhìn từ trên xuống | low-poly 3D, camera góc thứ ba | low-poly theo phong cách riêng |
+| Rủi ro bản quyền | CC0 | CC0 (Kenney, có `License.txt`) | do mình tạo, sạch |
+
+### 6.2 Ước lượng giờ công (có công thức, không phải số đo)
+
+Giả định ghi rõ: model low-poly phẳng, không rig, không normal map; người làm đã quen Blender; chưa tính thời gian học.
+
+```
+giờ/nghề = (số model riêng × giờ/model) + (số nhân vật × giờ/nhân vật) + giờ dựng bản đồ
+         = (20 × 1–3 h) + (0–2 × 8–16 h) + 2–4 h
+         = 22–64 h  (không nhân vật mới)
+         = 38–96 h  (có 2 nhân vật mới, có rig + 2 clip)
+```
+
+Nếu tái dùng bộ CC0 (Kenney) và chỉ dùng Blender để **chỉnh sửa/bổ sung 8–12 model thiếu** (đúng đề xuất pilot):
+
+```
+giờ/nghề = (10 × 1–3 h) + 2–4 h = 12–34 h  → làm 1 lần, dùng lại cho mọi nghề văn phòng
+```
+
+### 6.3 Kết luận chi phí
+
+- **2D rẻ hơn**, gần như miễn phí khi thêm nghề, nhưng đó chính là lý do hình ảnh bị đánh giá là "quá đơn giản và xấu" (ADR-006).
+- **3D dùng asset CC0** là mức chi phí hợp lý để giữ tốc độ ship: chỉ đắt ở **lần đầu** dựng bộ đồ đạc.
+- **3D model riêng toàn bộ 22 nghề** là khoản đầu tư lớn (≈ 480–2 100 giờ nếu làm đủ 22 nghề × 22–96 h) — chỉ nên làm sau khi pilot chứng minh được chất lượng và hiệu năng.
+
+---
+
+## 7. Rủi ro và cách giảm
+
+| Rủi ro | Mức | Cách giảm |
+|---|---|---|
+| Draw call phình khi thêm đồ đạc | **Cao** (đo được: 361) | bắt buộc gom `InstancedMesh` theo model; `gltfpack -cc` gộp mesh; đặt trần 100 trong test |
+| Nghẽn CPU/GPU trên Android tầm trung, máy nóng, tụt pin | **Cao** | đo trên thiết bị thật trước khi mở rộng; `chooseQuality` hạ `pixelRatio`, tắt bóng ở mức `low`; LOD bằng `gltfpack -si` |
+| Không có người dựng 3D | **Cao** | giữ asset CC0 làm mặc định; Blender chỉ để bổ sung; nếu thuê ngoài thì chốt ngân sách theo model |
+| Bản quyền asset | Trung bình | chỉ CC0/CC-BY + `License.txt`, đúng R-19 của SPEC-031; model tự dựng ghi `CREDITS` |
+| `.blend` phình repo | Trung bình | không commit `.blend`; nếu buộc phải thì Git LFS + quy ước version |
+| Lệch kết quả do đổi version Blender | Trung bình | ghim 4.5.15 LTS; ghi version vào `CREDITS`; xuất lại phải chạy `gltf-validator` + test ngân sách |
+| Thẩm mỹ low-poly không đạt kỳ vọng | Trung bình | pilot trước, cho anh Son xem 8–12 model rồi mới làm tiếp |
+| KTX2 không được hỗ trợ trên máy cũ | Thấp–TB | MDN: không có định dạng nén phổ quát (S16) → giữ nhánh WebP (`-tw`) hoặc PNG làm dự phòng; three có `KTX2Loader` tự dò định dạng |
+| Nén meshopt làm hỏng animation/tên node | Thấp | `-kn` giữ tên; `gltf-validator` + test `validate:world3d` chặn |
+| Hạ tầng test chưa đo được FPS | **Cao** | hạng mục E2E Playwright trong ROADMAP là điều kiện tiên quyết của B2 |
+
+---
+
+## 8. Lộ trình thay thế từng bước (đề xuất, mỗi bước cần một SPEC)
+
+| Bước | Nội dung | Cổng đo được | Điều kiện dừng |
+|---|---|---|---|
+| **B0** (0,5 ngày) | Đo baseline trên 1 Android tầm trung + 1 iPhone: FPS, draw call, thời gian tải | ghi số vào `specs/research/` | nếu máy yếu đã < 30 FPS với 361 draw call → **B1 phải làm instancing trước** |
+| **B1** (SPEC mới) | Gom `InstancedMesh` cho prop + cảnh trí; **chưa** đụng Blender | 361 → ≤ 100 draw call, FPS không giảm | — |
+| **B2** (SPEC mới) | Pilot Blender 4.5.15: dựng **8–12 model** thay/bổ sung Kenney cho nghề giáo viên; gltfpack `-cc -tc`; so sánh trước/sau | mỗi model ≤ 60 KB, ≤ 5 000 tam giác; ≥ 30 FPS mức `low`; tổng GLB ≤ 1,5 MB | nếu > 3 h/model hoặc FPS < 30 → **quay lại asset CC0 + instancing**, dừng pipeline Blender |
+| **B3** | 3 nghề văn phòng dùng chung bộ nội thất → kiểm tính tái dùng | 0 model mới cho nghề thứ 2, thứ 3 | — |
+| **B4** | Mở cho 22 nghề, mỗi nghề một bộ đồ nghề riêng | ngân sách mục 5 giữ nguyên | — |
+
+Chỉ **B1** là có lợi ngay cả khi sau này không dùng Blender: nó sửa nút thắt thật (361 draw call). Đề xuất làm B1 trước, độc lập với quyết định Blender.
+
+---
+
+## 9. Điều em chưa làm được (nói thẳng)
+
+- Chưa đo FPS trên thiết bị thật: máy này không có Android/iOS. Mọi ngưỡng FPS trong báo cáo là **ngân sách**, không phải số đo.
+- Chưa thử `gltfpack`/`gltf-validator`/`gltf-transform` chạy thật trên máy này (chưa cài). Chưa có số nén thực tế trên asset của repo — chỉ có con số lý thuyết từ README của chúng (S6, S7).
+- Chưa kiểm chứng được giấy phép Blender ↔ asset bằng nguồn chính thức do 403 (mục 3).
+- Chưa trích được manual glTF exporter của Blender (403). Các tuỳ chọn xuất ở 4.2 là **kinh nghiệm**, cần đối chiếu manual khi triển khai.
+
+---
+
+## 10. Nguồn (truy cập 2026-11-08)
+
+| Mã | URL | Kiểm được gì ở đó |
+|---|---|---|
+| S1 | `https://api.github.com/repos/blender/blender/tags` | danh sách tag: `v5.2.3` mới nhất, `v4.5.15` nhánh 4.5 |
+| S2 | `https://en.wikipedia.org/wiki/Blender_(software)` (wikitext) | `branch2 = 4.5 LTS` — nhãn LTS (nguồn thứ cấp) |
+| S3 | `https://raw.githubusercontent.com/blender/blender/v4.5.15/scripts/addons_core/io_scene_gltf2/__init__.py` | add-on `glTF 2.0 format` v4.5.51, xuất `.glb` |
+| S4 | `https://raw.githubusercontent.com/blender/blender/main/doc/license/GPL-license.txt` | Blender dùng GPL v2 |
+| S5 | `https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md` | nén meshopt: giải mã ~1 GB/s, tương thích gzip, buffer dự phòng |
+| S6 | `https://raw.githubusercontent.com/zeux/meshoptimizer/master/README.md` | vertex codec 2–4×, index 1–1,2 B/tam giác (tốt nhất 6× nhỏ hơn 16-bit) |
+| S7 | `https://raw.githubusercontent.com/zeux/meshoptimizer/master/gltf/README.md` | gltfpack: gộp mesh giảm draw call, `-c/-cc`, `-tc` KTX2, `-tw` WebP, three r122+ cần `setMeshoptDecoder` |
+| S8 | `https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md` | KTX2 + Basis Universal, transcode lúc chạy, giảm bộ nhớ GPU |
+| S9 | `https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_mesh_quantization/README.md` | thuộc tính 8/16-bit, bắt buộc khai trong `extensionsRequired` |
+| S10 | `https://raw.githubusercontent.com/KhronosGroup/glTF-Validator/main/README.md` | kiểm theo spec glTF 2.0, báo cáo JSON kèm thống kê |
+| S11 | `https://raw.githubusercontent.com/donmccurdy/glTF-Transform/main/README.md` | SDK/CLI glTF 2.0, thao tác mức thấp không mất dữ liệu |
+| S12 | `https://raw.githubusercontent.com/mrdoob/three.js/dev/src/renderers/webgpu/WebGPURenderer.js` | `forceWebGL`, tự lùi `WebGLBackend` |
+| S13 | `https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/loaders/GLTFLoader.js` | `setMeshoptDecoder`, hỗ trợ `KHR_mesh_quantization`, xử lý `extensionsRequired` |
+| S14 | `https://raw.githubusercontent.com/mrdoob/three.js/dev/src/objects/InstancedMesh.js` | three.js có lớp `InstancedMesh` để gom draw call |
+| S15 | `https://api.github.com/repos/mrdoob/three.js/tags` | tag mới nhất `r187` (khớp `three@0.187.0` trong repo) |
+| S16 | `https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/webgl_api/webgl_best_practices/index.md` | texture nén nhỏ hơn trong bộ nhớ GPU, "texture memory bandwidth, which is precious on mobile"; không có định dạng nén phổ quát |
+| S17 | `https://api.github.com/repos/mrdoob/three.js/contents/examples/jsm/loaders/KTX2Loader.js?ref=dev` | three.js có sẵn `KTX2Loader` (37 513 B) |
+
+Số liệu "đo trong repo" tái lập được bằng: `gzip -9 -c` trên chunk trong `out/`, `find public/game3d -name '*.glb' -printf '%s\n' | awk`, và đoạn Python đọc chunk JSON của GLB để đếm `primitives`/`images`/`animations`.
