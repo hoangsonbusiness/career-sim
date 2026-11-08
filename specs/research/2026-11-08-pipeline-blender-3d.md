@@ -143,7 +143,7 @@ Bảng này là **quyết định kỹ thuật của dự án**, không phải t
 | Tổng GLB tải lần đầu mỗi nghề | ≤ **1,5 MB** | đo: nghề giáo viên đang dùng 255 KB model; SPEC-031 cho phép tới 12 MB nên 1,5 MB là tự siết |
 | Tổng GLB mỗi file | ≤ 2 MB (SPEC-031 R-4) | đang là luật cứng, giữ nguyên |
 | JS tải lười đường 3D | ≤ 700 KB gzip (SPEC-031 R-18) | đo 264 KB |
-| FPS trên thiết bị yếu | **≥ 30 FPS** ở mức chất lượng `low` | `chooseQuality` trong `src/game3d/layout.ts` đã có 3 mức |
+| FPS trên thiết bị yếu | **≥ 30 FPS** ở mức `low` | đo được trên GPU desktop 57,0 FPS; sàn SwiftShader 5,6 / 3,7 FPS (mục 11). Số mobile: chưa có |
 | Thiết bị không WebGL2 | lùi Phaser 2D (R-16) | `chooseRenderer` đã có |
 | Thiết bị có WebGL2 nhưng không WebGPU | three tự lùi **WebGLBackend** | S12 (`forceWebGL`, fallback backend trong mã nguồn) |
 
@@ -221,7 +221,7 @@ giờ/nghề = (10 × 1–3 h) + 2–4 h = 12–34 h  → làm 1 lần, dùng l�
 
 ## 9. Điều em chưa làm được (nói thẳng)
 
-- Chưa đo FPS trên thiết bị thật: máy này không có Android/iOS. Mọi ngưỡng FPS trong báo cáo là **ngân sách**, không phải số đo.
+- Chưa đo FPS trên **mobile** thật: máy này không có Android/iOS. Đã đo trên GPU desktop và hai mức SwiftShader (mục 11): 57,0 / 5,6 / 3,7 FPS. Ngưỡng "≥ 30 FPS mobile" vẫn là ngân sách.
 - Chưa thử `gltfpack`/`gltf-validator`/`gltf-transform` chạy thật trên máy này (chưa cài). Chưa có số nén thực tế trên asset của repo — chỉ có con số lý thuyết từ README của chúng (S6, S7).
 - Chưa kiểm chứng được giấy phép Blender ↔ asset bằng nguồn chính thức do 403 (mục 3).
 - Chưa trích được manual glTF exporter của Blender (403). Các tuỳ chọn xuất ở 4.2 là **kinh nghiệm**, cần đối chiếu manual khi triển khai.
@@ -251,3 +251,47 @@ giờ/nghề = (10 × 1–3 h) + 2–4 h = 12–34 h  → làm 1 lần, dùng l�
 | S17 | `https://api.github.com/repos/mrdoob/three.js/contents/examples/jsm/loaders/KTX2Loader.js?ref=dev` | three.js có sẵn `KTX2Loader` (37 513 B) |
 
 Số liệu "đo trong repo" tái lập được bằng: `gzip -9 -c` trên chunk trong `out/`, `find public/game3d -name '*.glb' -printf '%s\n' | awk`, và đoạn Python đọc chunk JSON của GLB để đếm `primitives`/`images`/`animations`.
+
+---
+
+## 11. B0 — kết quả đo FPS thật (2026-11-08, SPEC-035)
+
+Harness: `npm run fps` (`scripts/measure-fps.mjs`, SPEC-035). Dựng bản build tĩnh, phục vụ `out/`, lái **Chrome headless** qua DevTools Protocol, bấm "Bắt đầu ngày làm việc", lấy mẫu `requestAnimationFrame` 6 giây, **bỏ khung đầu**. Không thêm dependency nào (`WebSocket` có sẵn của Node).
+
+Máy đo: AMD Radeon Vega 11 (iGPU), Mesa 25.2.8 / `radv`, Linux 6.14, Chrome ở 900×600, DPR 1.
+
+| Lần đo | Backend thật (trường `gl_renderer`) | Đường chơi | fps_avg | fps_p5 | fps_min | khung dài | click→canvas |
+|---|---|---|---|---|---|---|---|
+| `high-vulkan` | AMD RADV RAVEN (GPU thật) | 3D — giáo viên THPT | **57,0** | 59,9 | 3,8 | 2 | 172 ms |
+| `high-vulkan-2d-phong-kham` | AMD RADV RAVEN (GPU thật) | 2D Phaser — bác sĩ | **59,0** | 59,9 | 15,0 | 2 | 380 ms |
+| `high-swiftshader` | SwiftShader (CPU), không throttle | 3D — giáo viên THPT | **5,6** | 2,5 | 1,0 | 3 | 192 ms |
+| `low-swiftshader` | SwiftShader (CPU) + CPU throttle 6× | 3D — giáo viên THPT | **3,7** | 1,4 | 0,6 | 2 | 979 ms |
+
+Dữ liệu thô: `specs/research/b0-fps/*.json` (mỗi file có `commit`, `date`, `gl_renderer`, `viewport`, `stats`).
+
+### Đọc số này thế nào
+
+1. **Trên GPU thật, đường 3D không phải nút thắt.** 57 FPS với `fps_p5` = 59,9 nghĩa là gần như mọi khung đạt vsync ~60; con số trung bình bị kéo xuống bởi 1–2 khung dài (biên dịch shader, đổi mức chất lượng). Đường 2D Phaser được 59 FPS → **chênh lệch 2D vs 3D chỉ ~2 FPS** trên cùng máy.
+2. **SwiftShader không phải "máy điện thoại".** 5,6 FPS và 3,7 FPS là **sàn phần mềm** (CPU phải vẽ cả bóng + bloom ở 900×600). Nó nói rằng: nếu thiết bị không tăng tốc GPU, cảnh hiện tại không chơi được — nhưng **không** cho biết FPS trên mobile GPU, vì mobile GPU yếu hơn iGPU desktop nhưng mạnh hơn SwiftShader rất nhiều.
+3. **Vì vậy cổng "≥ 30 FPS trên mobile" của ADR-009 vẫn chưa có số.** B0 đo được cận trên và sàn hồi quy; số mobile cần một máy Android thật trước B4.
+4. **Việc giảm draw call 332 → 33 (SPEC-034) không phải để cứu GPU desktop** (máy này không bị nghẽn), mà để: (a) chừa đầu cho model Blender đẹp hơn ở B2 mà vẫn giữ trần 100; (b) giảm rủi ro trên GPU mobile yếu.
+
+### Cách tái lập
+
+```bash
+npm run fps -- --tier high --seconds 6                      # GPU thật (tự dò backend)
+npm run fps -- --tier high --angle swiftshader --seconds 6  # CPU render, không throttle
+npm run fps -- --tier low --seconds 6                       # SwiftShader + CPU throttle 6×
+npm run fps -- --path /nghe/bac-si-da-khoa/mot-ngay/ --seconds 6   # so với đường 2D
+```
+
+### Đề xuất dùng số này làm cổng
+
+| Cổng | Ngưỡng đề xuất | Vì sao |
+|---|---|---|
+| GPU (Vega 11) | ≥ 55 FPS, `fps_p5` ≥ 55 | baseline 57,0; tụt dưới mức này là hồi quy thật |
+| Sàn SwiftShader | fps_avg ≥ 4,5 và không giảm quá 20 % so với 5,6 | baseline 5,6; bắt hồi quy khi thêm model/bóng/bloom |
+| CPU throttle 6× | fps_avg ≥ 3,0 | baseline 3,7; đo cảm giác "máy yếu" |
+| Mobile GPU thật | ≥ 30 FPS ở mức `low` (ngưỡng ADR-009) | **chưa đo** — phải đo trước B4 |
+
+Ghi chú: lần chạy đầu ở tier `high` vẫn rơi về SwiftShader vì headless Chrome mặc định không lấy GPU. Phát hiện này làm SPEC-035 phải lên v2: tên file kết quả và trường `gl_renderer` bắt buộc ghi backend thật, để không ai đọc nhầm số SwiftShader thành số GPU.

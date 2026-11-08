@@ -1,0 +1,28 @@
+{
+  "tier": "high",
+  "seconds": 6,
+  "viewport": [
+    900,
+    600
+  ],
+  "path": "/nghe/giao-vien-thpt/mot-ngay/",
+  "commit": "df8d69e",
+  "date": "2026-11-08T15:36:01.130Z",
+  "ms_click_to_canvas": 172.3,
+  "webgl2": true,
+  "canvas_px": [
+    720,
+    420
+  ],
+  "gl_renderer": "ANGLE (AMD, Vulkan 1.4.318 (AMD Radeon Vega 11 Graphics (RADV RAVEN) (0x000015DD)), radv)",
+  "angle": "vulkan",
+  "chrome": "/usr/bin/google-chrome",
+  "stats": {
+    "count": 343,
+    "duration_s": 6.0165,
+    "fps_avg": 57.009889470622454,
+    "fps_p5": 59.88023952095548,
+    "fps_min": 3.75093773443361,
+    "long_frames": 2
+  }
+}

@@ -62,7 +62,7 @@ test("AC-035-05 npm run fps tồn tại và KHÔNG nằm trong npm run check", (
 
 test("AC-035-06 harness có đủ mã lỗi, mốc thời gian và đường dẫn ghi kết quả", () => {
   const src = read("scripts/measure-fps.mjs");
-  for (const must of ["E_NO_CHROME", "E_NO_START", "E_NO_CANVAS", "E_BUILD", "ms_click_to_canvas", "specs/research/b0-fps"]) {
+  for (const must of ["E_NO_CHROME", "E_NO_START", "E_NO_CANVAS", "E_BUILD", "ms_click_to_canvas", "specs/research/b0-fps", "${angle}.json", "gl_renderer"]) {
     assert.ok(src.includes(must), `thiếu ${must}`);
   }
 });

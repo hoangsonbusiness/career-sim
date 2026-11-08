@@ -38,6 +38,7 @@
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
 | [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
+| [SPEC-035](SPEC-035-harness-do-fps.md) Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
@@ -535,3 +536,15 @@
 | AC-034-04 | tests/spec-034/instancing.test.mjs — "AC-034-04 estimateDrawCalls = 33 (trường) và 26 (nhà), cả ha" |
 | AC-034-05 | tests/spec-034/instancing.test.mjs — "AC-034-05 scene3d dùng InstancedMesh cho prop, có cầu bao và" |
 | AC-034-06 | tests/spec-034/instancing.test.mjs — "AC-034-06 model có animation không bị instance, nhân vật vẫn" |
+
+## SPEC-035 — Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009
+
+| AC | Test |
+|---|---|
+| AC-035-01 | tests/spec-035/fps-stats.test.mjs — "AC-035-01 percentile khớp toàn bộ conformance vectors" |
+| AC-035-02 | tests/spec-035/fps-stats.test.mjs — "AC-035-02 summarize khớp toàn bộ conformance vectors" |
+| AC-035-03 | tests/spec-035/fps-stats.test.mjs — "AC-035-03 mảng rỗng hoặc toàn delta âm trả toàn số 0, không " |
+| AC-035-04 | tests/spec-035/fps-stats.test.mjs — "AC-035-04 harness lái Chrome bằng CDP, không dùng dependency" |
+| AC-035-05 | tests/spec-035/fps-stats.test.mjs — "AC-035-05 npm run fps tồn tại và KHÔNG nằm trong npm run che" |
+| AC-035-06 | tests/spec-035/fps-stats.test.mjs — "AC-035-06 harness có đủ mã lỗi, mốc thời gian và đường dẫn g" |
+| AC-035-07 | tests/spec-035/fps-stats.test.mjs — "AC-035-07 --help exit 0 và in đường dẫn trang mặc định" |

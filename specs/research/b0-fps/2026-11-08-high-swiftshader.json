@@ -1,0 +1,28 @@
+{
+  "tier": "high",
+  "seconds": 6,
+  "viewport": [
+    900,
+    600
+  ],
+  "path": "/nghe/giao-vien-thpt/mot-ngay/",
+  "commit": "df8d69e",
+  "date": "2026-11-08T15:32:33.452Z",
+  "ms_click_to_canvas": 191.5,
+  "webgl2": true,
+  "canvas_px": [
+    720,
+    420
+  ],
+  "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "angle": "swiftshader",
+  "chrome": "/usr/bin/google-chrome",
+  "stats": {
+    "count": 34,
+    "duration_s": 6.0998,
+    "fps_avg": 5.573953244368668,
+    "fps_p5": 2.4735774125286247,
+    "fps_min": 0.9677731539727088,
+    "long_frames": 3
+  }
+}

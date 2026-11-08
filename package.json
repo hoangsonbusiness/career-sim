@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit",
     "validate:world": "node scripts/validate-world.mjs",
     "check:pack": "node scripts/check-pack.mjs",
-    "validate:world3d": "node scripts/validate-world3d.mjs"
+    "validate:world3d": "node scripts/validate-world3d.mjs",
+    "fps": "node scripts/measure-fps.mjs"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",

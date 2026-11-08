@@ -1,13 +1,13 @@
 ---
 id: SPEC-035
 title: Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009
-version: 1
-status: approved
+version: 2
+status: implemented
 features: [F3]
 owns: [scripts/measure-fps.mjs, scripts/lib/fps-stats.mjs, tests/spec-035/**, specs/research/**]
 owner: agent
 created: 2026-11-08
-approved_hash: f388c54137334a13
+approved_hash: 78c9db143f2924a4
 approved_by: agent
 approved_at: 2026-11-08
 ---
@@ -75,7 +75,7 @@ Thứ tự tính (ST-09): lọc trước, rồi tính tổng, rồi mới chia; 
 - **R-4**: Ở chế độ `low`, script PHẢI dùng cờ `--use-angle=swiftshader` và `--enable-unsafe-swiftshader`, và PHẢI gọi `Emulation.setCPUThrottlingRate` với giá trị `6`. *Lý do: hai cờ này là điều kiện để WebGL chạy được khi không có GPU; thiếu cờ thứ hai Chrome từ chối tạo context.*
 - **R-5**: Phép đo PHẢI bấm nút có nhãn chứa `Bắt đầu ngày làm việc`, chờ tới khi trong DOM có `canvas`, rồi mới bắt đầu lấy mẫu `requestAnimationFrame` trong `--seconds` giây; mẫu đầu tiên (khung khởi động) PHẢI bị bỏ. *Lý do: FPS của khung đầu phản ánh compile shader, không phải cảnh đang chạy.*
 - **R-6**: Kết quả PHẢI gồm: `tier`, `seconds`, `viewport`, `path`, `commit` (git short hash), `date` (ISO), `ms_click_to_canvas`, và object `stats` từ `summarize`. Script PHẢI in một dòng `fps_avg=… fps_p5=… fps_min=… long_frames=…` để dễ chép vào báo cáo.
-- **R-7**: Script PHẢI ghi JSON vào `specs/research/b0-fps/<YYYY-MM-DD>-<tier>.json` và KHÔNG ĐƯỢC ghi file khi thất bại. Khi không mở được Chrome, không thấy nút bắt đầu, hoặc hết thời gian chờ canvas: exit 1 kèm một dòng lỗi nói rõ bước nào hỏng. *Lý do: số đo giả còn tệ hơn không có số.*
+- **R-7**: Script PHẢI ghi JSON vào `specs/research/b0-fps/<YYYY-MM-DD>-<tier>-<angle>.json` (`angle` là backend thật dùng cho lần đo), ghi cả trường `gl_renderer` để biết lần đo chạy trên GPU hay SwiftShader và KHÔNG ĐƯỢC ghi file khi thất bại. Khi không mở được Chrome, không thấy nút bắt đầu, hoặc hết thời gian chờ canvas: exit 1 kèm một dòng lỗi nói rõ bước nào hỏng. *Lý do: số đo giả còn tệ hơn không có số.*
 - **R-8**: `summarize` và `percentile` KHÔNG ĐƯỢC đọc giờ hệ thống, không ngẫu nhiên, không I/O (ST-10). Mọi ngưỡng là tham số đầu vào. *Lý do: test phải tất định.*
 - **R-9**: Script KHÔNG ĐƯỢC chạy trong `npm run check` và KHÔNG ĐƯỢC được gọi từ test tự động. *Lý do: CI không có Chrome; thêm vào check sẽ làm đỏ CI.*
 
@@ -101,7 +101,7 @@ Thứ tự tính (ST-09): lọc trước, rồi tính tổng, rồi mới chia; 
 | AC-035-03 | Mảng rỗng và mảng chỉ có delta âm | `summarize` | `count = 0` và cả 5 trường số còn lại `= 0`; không ném |
 | AC-035-04 | Mã nguồn `scripts/measure-fps.mjs` | Đọc mã | Có `--use-angle=swiftshader`, `--enable-unsafe-swiftshader`, `Emulation.setCPUThrottlingRate`, `--remote-debugging-port=0`, `requestAnimationFrame`; không có `import` nào ngoài tiền tố `node:` và 2 file nội bộ |
 | AC-035-05 | `package.json` | Đọc `scripts` | Có `"fps": "node scripts/measure-fps.mjs"`; chuỗi `check` KHÔNG chứa `fps` |
-| AC-035-06 | Mã nguồn `scripts/measure-fps.mjs` | Tìm chuỗi | Có `E_NO_CHROME`, `E_NO_START`, `E_NO_CANVAS`, `E_BUILD`; có `ms_click_to_canvas`; có `specs/research/b0-fps` |
+| AC-035-06 | Mã nguồn `scripts/measure-fps.mjs` | Tìm chuỗi | Có `E_NO_CHROME`, `E_NO_START`, `E_NO_CANVAS`, `E_BUILD`; có `ms_click_to_canvas`; có `specs/research/b0-fps`; tên file kết quả chứa `${angle}` và có trường `gl_renderer` |
 | AC-035-07 | Script chạy với `--tier low --seconds 3 --help` | In trợ giúp | Exit 0, in ra đường dẫn trang mặc định `/nghe/giao-vien-thpt/mot-ngay/` |
 
 ## 5. Ghi chú kiểm thử
@@ -120,3 +120,4 @@ Giả định của agent (chế độ tự chủ):
 | Version | Ngày | Thay đổi | Lý do (BUG/ADR nếu có) |
 |---|---|---|---|
 | 1 | 2026-11-08 | Bản đầu: harness đo FPS hai mức (high/low) trên máy Linux, không thêm dependency | ADR-009 bước B0: ngưỡng FPS hiện là ngân sách, chưa có số đo nào |
+| 2 | 2026-11-08 | R-7: tên file kết quả thêm `<angle>`; bắt buộc ghi `gl_renderer`; thêm cờ `--angle` | Lần chạy đầu ở tier `high` vẫn rơi về SwiftShader (headless Chrome mặc định không lấy GPU), nên chỉ dựa vào `tier` là ghi sai nguồn số liệu (D6) |

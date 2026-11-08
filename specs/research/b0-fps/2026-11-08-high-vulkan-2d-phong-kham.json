@@ -1,0 +1,28 @@
+{
+  "tier": "high",
+  "seconds": 6,
+  "viewport": [
+    900,
+    600
+  ],
+  "path": "/nghe/bac-si-da-khoa/mot-ngay/",
+  "commit": "df8d69e",
+  "date": "2026-11-08T15:35:53.961Z",
+  "ms_click_to_canvas": 380.2,
+  "webgl2": true,
+  "canvas_px": [
+    720,
+    420
+  ],
+  "gl_renderer": "ANGLE (AMD, Vulkan 1.4.318 (AMD Radeon Vega 11 Graphics (RADV RAVEN) (0x000015DD)), radv)",
+  "angle": "vulkan",
+  "chrome": "/usr/bin/google-chrome",
+  "stats": {
+    "count": 355,
+    "duration_s": 6.0164,
+    "fps_avg": 59.00538528023403,
+    "fps_p5": 59.88023952095548,
+    "fps_min": 14.992503748125927,
+    "long_frames": 2
+  }
+}
