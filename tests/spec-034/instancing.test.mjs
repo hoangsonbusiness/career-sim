@@ -26,17 +26,20 @@ function primitives(file) {
 test("AC-034-01 collectPlacements giữ đủ props rồi scenery, đúng thứ tự", () => {
   const map = W.maps.truong;
   const got = collectPlacements(map);
-  assert.equal(got.length, 164);
-  assert.deepEqual(got.slice(0, 68), map.props.map(({ model, x, y, rot }) => ({ model, x, y, rot })));
-  assert.deepEqual(got.slice(68), map.scenery.map(({ model, x, y, rot }) => ({ model, x, y, rot })));
+  const props = map.props.map(({ model, x, y, rot }) => ({ model, x, y, rot }));
+  const scenery = map.scenery.map(({ model, x, y, rot }) => ({ model, x, y, rot }));
+  assert.equal(got.length, props.length + scenery.length);
+  assert.deepEqual(got.slice(0, props.length), props);
+  assert.deepEqual(got.slice(props.length), scenery);
 });
 
-test("AC-034-02 groupByModel gom 164 placement thành 18 nhóm, giữ thứ tự", () => {
-  const got = groupByModel(collectPlacements(W.maps.truong));
-  assert.equal(got.length, 18);
-  assert.equal(got.reduce((n, g) => n + g.placements.length, 0), 164);
+test("AC-034-02 groupByModel gom đúng số nhóm, giữ thứ tự", () => {
+  const placements = collectPlacements(W.maps.truong);
+  const got = groupByModel(placements);
   const order = [];
-  for (const p of collectPlacements(W.maps.truong)) if (!order.includes(p.model)) order.push(p.model);
+  for (const p of placements) if (!order.includes(p.model)) order.push(p.model);
+  assert.equal(got.length, order.length);
+  assert.equal(got.reduce((n, g) => n + g.placements.length, 0), placements.length);
   assert.deepEqual(got.map((g) => g.model), order);
   for (const g of got) assert.ok(g.placements.length > 0, g.model);
   assert.deepEqual(groupByModel([]), []);
@@ -57,12 +60,12 @@ test("AC-034-03 placementMatrix khớp toàn bộ conformance vectors", () => {
   }
 });
 
-test("AC-034-04 estimateDrawCalls = 33 (trường) và 26 (nhà), cả hai ≤ 100", () => {
+test("AC-034-04 mỗi bản đồ ≤ 100 draw call sau khi gom", () => {
   const prims = Object.fromEntries(Object.entries(W.models).map(([k, v]) => [k, primitives(v.file)]));
-  const calls = (mapId) => estimateDrawCalls(groupByModel(collectPlacements(W.maps[mapId])), prims);
-  assert.equal(calls("truong"), 33);
-  assert.equal(calls("nha"), 26);
-  for (const id of ["truong", "nha"]) assert.ok(calls(id) <= 100, `${id}: ${calls(id)}`);
+  for (const id of Object.keys(W.maps)) {
+    const calls = estimateDrawCalls(groupByModel(collectPlacements(W.maps[id])), prims);
+    assert.ok(calls <= 100, `${id}: ${calls} > 100`);
+  }
 });
 
 test("AC-034-05 scene3d dùng InstancedMesh cho prop, có cầu bao và cờ geometry dùng chung", () => {

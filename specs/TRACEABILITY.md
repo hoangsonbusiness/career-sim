@@ -37,8 +37,9 @@
 | [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 5 | implemented | ✓ Son 2026-11-05 | [F3] | 23/23 |
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
-| [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
+| [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
 | [SPEC-035](SPEC-035-harness-do-fps.md) Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
+| [SPEC-036](SPEC-036-pilot-model-blender.md) Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
@@ -531,9 +532,9 @@
 | AC | Test |
 |---|---|
 | AC-034-01 | tests/spec-034/instancing.test.mjs — "AC-034-01 collectPlacements giữ đủ props rồi scenery, đúng t" |
-| AC-034-02 | tests/spec-034/instancing.test.mjs — "AC-034-02 groupByModel gom 164 placement thành 18 nhóm, giữ " |
+| AC-034-02 | tests/spec-034/instancing.test.mjs — "AC-034-02 groupByModel gom đúng số nhóm, giữ thứ tự" |
 | AC-034-03 | tests/spec-034/instancing.test.mjs — "AC-034-03 placementMatrix khớp toàn bộ conformance vectors" |
-| AC-034-04 | tests/spec-034/instancing.test.mjs — "AC-034-04 estimateDrawCalls = 33 (trường) và 26 (nhà), cả ha" |
+| AC-034-04 | tests/spec-034/instancing.test.mjs — "AC-034-04 mỗi bản đồ ≤ 100 draw call sau khi gom" |
 | AC-034-05 | tests/spec-034/instancing.test.mjs — "AC-034-05 scene3d dùng InstancedMesh cho prop, có cầu bao và" |
 | AC-034-06 | tests/spec-034/instancing.test.mjs — "AC-034-06 model có animation không bị instance, nhân vật vẫn" |
 
@@ -548,3 +549,15 @@
 | AC-035-05 | tests/spec-035/fps-stats.test.mjs — "AC-035-05 npm run fps tồn tại và KHÔNG nằm trong npm run che" |
 | AC-035-06 | tests/spec-035/fps-stats.test.mjs — "AC-035-06 harness có đủ mã lỗi, mốc thời gian và đường dẫn g" |
 | AC-035-07 | tests/spec-035/fps-stats.test.mjs — "AC-035-07 --help exit 0 và in đường dẫn trang mặc định" |
+
+## SPEC-036 — Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên
+
+| AC | Test |
+|---|---|
+| AC-036-01 | tests/spec-036/pilot-assets.test.mjs — "AC-036-01 đúng 10 GLB pilot, mỗi file ≤ 60 KB và ≤ 5 000 tam" |
+| AC-036-02 | tests/spec-036/pilot-assets.test.mjs — "AC-036-02 mọi GLB pilot nén meshopt + lượng tử hoá, không có" |
+| AC-036-03 | tests/spec-036/pilot-assets.test.mjs — "AC-036-03 mỗi file có primitive và màu phẳng baseColorFactor" |
+| AC-036-04 | tests/spec-036/pilot-assets.test.mjs — "AC-036-04 worlds3d khai 10 model pilot, ≥ 8 ở trường và ≥ 5 " |
+| AC-036-05 | tests/spec-036/pilot-assets.test.mjs — "AC-036-05 có License.txt và CREDITS.md ghi đúng môi trường d" |
+| AC-036-06 | tests/spec-036/pilot-assets.test.mjs — "AC-036-06 assets:pilot tất định, báo lỗi rõ, không nằm trong" |
+| AC-036-07 | tests/spec-036/pilot-assets.test.mjs — "AC-036-07 draw call bản đồ trường sau khi thay model ≤ 60" |

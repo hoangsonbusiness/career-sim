@@ -6,9 +6,9 @@
     600
   ],
   "path": "/nghe/giao-vien-thpt/mot-ngay/",
-  "commit": "df8d69e",
-  "date": "2026-11-08T15:32:33.452Z",
-  "ms_click_to_canvas": 191.5,
+  "commit": "1b715f4",
+  "date": "2026-11-08T16:23:45.181Z",
+  "ms_click_to_canvas": 154,
   "webgl2": true,
   "canvas_px": [
     720,
@@ -18,11 +18,11 @@
   "angle": "swiftshader",
   "chrome": "/usr/bin/google-chrome",
   "stats": {
-    "count": 34,
-    "duration_s": 6.0998,
-    "fps_avg": 5.573953244368668,
-    "fps_p5": 2.4735774125286247,
-    "fps_min": 0.9677731539727088,
+    "count": 38,
+    "duration_s": 6.066400000000001,
+    "fps_avg": 6.2640116049057095,
+    "fps_p5": 2.803571428571429,
+    "fps_min": 1.0526315789473684,
     "long_frames": 3
   }
 }

@@ -66,7 +66,7 @@ test("AC-036-03 mỗi file có primitive và màu phẳng baseColorFactor", () =
   }
 });
 
-test("AC-036-04 worlds3d khai 10 model pilot, dùng ≥ 8 trong props, validate:world3d xanh", () => {
+test("AC-036-04 worlds3d khai 10 model pilot, ≥ 8 ở trường và ≥ 5 ở nhà, validate:world3d xanh", () => {
   const w = JSON.parse(read("content/worlds3d/giao-vien-thpt.json"));
   let used = 0;
   for (const m of MODELS) {
@@ -77,7 +77,10 @@ test("AC-036-04 worlds3d khai 10 model pilot, dùng ≥ 8 trong props, validate:
   }
   const inProps = new Set(w.maps.truong.props.map((p) => p.model));
   for (const m of MODELS) if (inProps.has(m)) used++;
-  assert.ok(used >= 8, `chỉ ${used} model pilot được dùng trong props`);
+  assert.ok(used >= 8, `chỉ ${used} model pilot được dùng trong props của trường`);
+  const inHome = new Set(w.maps.nha.props.map((p) => p.model));
+  const homeUsed = MODELS.filter((m) => inHome.has(m)).length;
+  assert.ok(homeUsed >= 5, `chỉ ${homeUsed} model pilot được dùng ở nhà`);
   const r = spawnSync("npm run -s validate:world3d", { cwd: root, shell: true, encoding: "utf8" });
   assert.equal(r.status, 0, (r.stdout + r.stderr).slice(-1500));
 });
@@ -96,9 +99,13 @@ test("AC-036-05 có License.txt và CREDITS.md ghi đúng môi trường dựng"
 
 test("AC-036-06 assets:pilot tất định, báo lỗi rõ, không nằm trong check", () => {
   const src = read("scripts/build-pilot-assets.mjs");
-  for (const must of ["--factory-startup", "export_format", "gltfpack", "-cc", "E_NO_BLENDER", "E_NO_GLTFPACK", "E_BUDGET"]) {
+  for (const must of ["--factory-startup", "gltfpack", "-cc", "E_NO_BLENDER", "E_NO_GLTFPACK", "E_BUDGET"]) {
     assert.ok(src.includes(must), `thiếu ${must}`);
   }
+  const py = read("scripts/blender/build-pilot-assets.py");
+  assert.ok(py.includes("export_format"), "script Python thiếu export_format");
+  assert.ok(py.includes("export_apply=True"), "script Python thiếu export_apply=True");
+  assert.equal(/^import random|from random/m.test(py), false, "script Python dùng random (R-5)");
   const imports = [...src.matchAll(/^import .* from "([^"]+)";$/gm)].map((m) => m[1]);
   assert.ok(imports.length > 0);
   for (const spec of imports) assert.ok(spec.startsWith("node:") || spec.startsWith("./"), `import ngoài node: ${spec}`);

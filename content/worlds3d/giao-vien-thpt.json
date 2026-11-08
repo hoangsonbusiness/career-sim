@@ -2,14 +2,14 @@
   "profession_id": "giao-vien-thpt",
   "models": {
     "table": {
-      "file": "/game3d/kenney-furniture/table.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
+      "file": "/game3d/pilot/table.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
     },
     "desk": {
-      "file": "/game3d/kenney-furniture/desk.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
+      "file": "/game3d/pilot/desk.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
     },
     "potted-plant": {
       "file": "/game3d/kenney-furniture/pottedPlant.glb",
@@ -47,9 +47,9 @@
       "license": "/game3d/kenney-furniture/License.txt"
     },
     "rug": {
-      "file": "/game3d/kenney-furniture/rugRectangle.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
+      "file": "/game3d/pilot/rug.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
     },
     "char-female-b": {
       "file": "/game3d/kenney-mini/female-b.glb",
@@ -145,6 +145,41 @@
       "file": "/game3d/kenney-nature/rock_smallA.glb",
       "scale": 1.6,
       "license": "/game3d/kenney-nature/License.txt"
+    },
+    "bin": {
+      "file": "/game3d/pilot/bin.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
+    },
+    "cabinet": {
+      "file": "/game3d/pilot/cabinet.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
+    },
+    "board": {
+      "file": "/game3d/pilot/board.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
+    },
+    "chair": {
+      "file": "/game3d/pilot/chair.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
+    },
+    "plant": {
+      "file": "/game3d/pilot/plant.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
+    },
+    "podium": {
+      "file": "/game3d/pilot/podium.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
+    },
+    "bookcase": {
+      "file": "/game3d/pilot/bookcase.glb",
+      "scale": 1.0,
+      "license": "/game3d/pilot/License.txt"
     }
   },
   "player_model": "char-female-b",
@@ -199,42 +234,42 @@
       },
       "props": [
         {
-          "model": "potted-plant",
+          "model": "plant",
           "x": 1,
           "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "trashcan",
+          "model": "bin",
           "x": 8,
           "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "potted-plant",
+          "model": "plant",
           "x": 17,
           "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "bookcase-wide",
+          "model": "bookcase",
           "x": 19,
           "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "bookcase-open",
+          "model": "cabinet",
           "x": 20,
           "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "potted-plant",
+          "model": "plant",
           "x": 28,
           "y": 1,
           "rot": 0,
@@ -339,28 +374,28 @@
           "blocks": true
         },
         {
-          "model": "trashcan",
+          "model": "bin",
           "x": 19,
           "y": 5,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "side-table",
+          "model": "chair",
           "x": 27,
           "y": 5,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "bookcase-wide",
+          "model": "bookcase",
           "x": 1,
           "y": 10,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "potted-plant",
+          "model": "plant",
           "x": 8,
           "y": 10,
           "rot": 0,
@@ -671,6 +706,27 @@
           "model": "flower-yellow",
           "x": 23,
           "y": 14,
+          "rot": 0,
+          "blocks": false
+        },
+        {
+          "model": "board",
+          "x": 18,
+          "y": 9,
+          "rot": 0,
+          "blocks": true
+        },
+        {
+          "model": "podium",
+          "x": 18,
+          "y": 10,
+          "rot": 0,
+          "blocks": false
+        },
+        {
+          "model": "rug",
+          "x": 13,
+          "y": 10,
           "rot": 0,
           "blocks": false
         }
@@ -1266,21 +1322,21 @@
       },
       "props": [
         {
-          "model": "potted-plant",
+          "model": "plant",
           "x": 1,
           "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "bookcase-wide",
+          "model": "bookcase",
           "x": 5,
           "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "bookcase-open",
+          "model": "cabinet",
           "x": 6,
           "y": 1,
           "rot": 0,
@@ -1315,14 +1371,14 @@
           "blocks": true
         },
         {
-          "model": "side-table",
+          "model": "chair",
           "x": 8,
           "y": 5,
           "rot": 0,
           "blocks": true
         },
         {
-          "model": "trashcan",
+          "model": "bin",
           "x": 10,
           "y": 6,
           "rot": 0,

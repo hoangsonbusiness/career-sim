@@ -346,3 +346,69 @@ Hệ quả kỹ thuật cho B2:
 - `MeshoptDecoder` đã gắn trong `scene3d.ts` ✅; `KHR_mesh_quantization` được `GLTFLoader` đọc trực tiếp ✅.
 - **`KTX2Loader` CHƯA gắn** → nếu thả file có `-tc` vào app ngay, tải model sẽ thất bại. B2 phải thêm `KTX2Loader` (kèm transcoder basis) trước khi dùng texture KTX2, và giữ nhánh `-tw` (WebP) hoặc PNG làm dự phòng vì MDN ghi rõ không có định dạng nén phổ quát.
 - gltfpack **không gộp** primitive ở hai file này (primitive giữ nguyên) → draw call mỗi model không đổi; việc giảm draw call vẫn dựa vào `InstancedMesh` của SPEC-034.
+
+---
+
+## 13. B2 — pilot 10 model Blender cho nghề giáo viên (2026-11-08, SPEC-036)
+
+Pipeline chạy một lệnh: `npm run assets:pilot` → Blender 4.5.15 LTS (`--factory-startup`, script `scripts/blender/build-pilot-assets.py`) → `gltfpack -cc -kn` → kiểm ngân sách.
+
+### Asset
+
+| Model | Tam giác | Byte (sau nén) | Primitive | Ảnh nhúng |
+|---|---|---|---|---|
+| rug | 12 | 1 992 | 1 | 0 |
+| podium | 36 | 2 280 | 1 | 0 |
+| cabinet | 60 | 2 424 | 1 | 0 |
+| board | 72 | 2 568 | 1 | 0 |
+| desk | 72 | 2 604 | 1 | 0 |
+| chair | 72 | 2 620 | 1 | 0 |
+| bin | 120 | 2 916 | 1 | 0 |
+| bookcase | 108 | 2 932 | 1 | 0 |
+| table | 148 | 3 180 | 1 | 0 |
+| plant | 246 | 3 976 | 1 | 0 |
+
+**Tổng: 27 492 byte cho 10 model** (trung bình 2,7 KB/model). Ngân sách SPEC-036 R-1: ≤ 61 440 B và ≤ 5 000 tam giác mỗi file → dùng **4,5 %** hạn mức byte, **4,9 %** hạn mức tam giác (model nặng nhất: plant 246/5 000).
+Mọi file có `extensionsRequired = [KHR_mesh_quantization, EXT_meshopt_compression]`, **không** file nào có `images` → không cần `KTX2Loader` (đúng giả định ở SPEC-036 mục 6).
+
+So sánh với bộ Kenney đang dùng cho cùng nghề: **255 280 B** (21 model) → **27 492 B** (10 model), tức **−89 %** dung lượng model.
+
+### Hiệu năng (đo bằng `npm run fps`, cùng máy, cùng 900×600, 6 giây)
+
+| Chỉ số | Trước B2 | Sau B2 | Cổng ADR-009 | Kết luận |
+|---|---|---|---|---|
+| FPS trên GPU (Vega 11, RADV) | 57,0 | **56,7** | ≥ 55 | đạt (chênh lệch trong nhiễu) |
+| FPS sàn SwiftShader | 5,6 | **6,3** | ≥ 4,5 | đạt (+12 %) |
+| fps_p5 (GPU) | 59,9 | 59,5 | ≥ 55 | đạt |
+| click→canvas | 172 ms | **164 ms** | — | tốt hơn |
+| Draw call bản đồ `truong` | 33 | **30** | ≤ 60 | đạt |
+| Draw call bản đồ `nha` | 26 | **19** | — | tốt hơn |
+
+Sàn SwiftShader **tăng** dù model đổi sang bộ mới: model tự dựng nhẹ hơn hẳn (2,7 KB so với 12 KB trung bình của Kenney), và mỗi model chỉ 1 primitive.
+
+### Kiểm bằng mắt
+
+Ảnh chụp cảnh đầu tiên (06:15, bản đồ `nha`) — `specs/research/b2-pilot-screenshot.png`, chụp bằng Chrome headless qua CDP Script (không commit script):
+
+- Thấy rõ 7/10 model pilot: `desk` (bàn dài có hộc), `bookcase` (kệ 6 tầng), `cabinet` (tủ đứng), `plant` (chậu + 7 lá hình nón), `rug` (thảm đỏ), `chair`, `bin` (thùng rác trụ).
+- `board` và `podium` nằm ở bản đồ `truong` nên chưa xuất hiện trong ảnh này.
+- Giường và khung cửa vẫn là Kenney (đúng phạm vi: giữ Kenney cho thứ đã ổn).
+
+**Đánh giá thẳng:** model nhận ra được và đúng tỉ lệ (1 ô = 1 m), nhưng **thô**: `chair` đọc thành "bàn nhỏ có tấm chắn", `cabinet` gần như hộp trơn, `plant` là chùm nón. Chúng đủ để chứng minh pipeline, **chưa đủ để gọi là đẹp hơn Kenney**. Khác biệt vật liệu cũng thấy được: Kenney dùng `KHR_materials_unlit`, model pilot dùng PBR có chiếu sáng → tông màu tối hơn.
+
+### Kết luận B2
+
+| Câu hỏi của B2 | Trả lời |
+|---|---|
+| Có nằm trong ngân sách 60 KB / 5 000 tam giác? | **Có**, dùng 4,5 % / 4,9 % |
+| Thay model có làm FPS tụt dưới cổng? | **Không**, GPU 56,7 (cổng 55), SwiftShader 6,3 (cổng 4,5) |
+| Pipeline có tái lập bằng một lệnh? | **Có**, `npm run assets:pilot`; kiểm nhanh bằng `--check` |
+
+**Điều kiện dừng của ADR-009 không kích hoạt** (không quá 3 giờ/model, FPS không tụt). Vì vậy về kỹ thuật, pipeline Blender **được giữ**.
+
+Nhưng có một kết luận cần anh Son quyết: **chất lượng thẩm mỹ chưa đạt**. Ba hướng cho B3:
+1. **Đầu tư thêm thời gian dựng model** (bevel, chi tiết, thêm vật liệu) — vẫn trong ngân sách byte vì còn 95 % hạn mức.
+2. **Đổi vật liệu sau khi tải**: chuyển material PBR của model thành `MeshToonMaterial` trong `scene3d.ts` để đồng bộ với sàn/tường và với tông Kenney unlit — sửa ~20 dòng, không đổi asset.
+3. **Giữ Kenney cho đồ nội thất, chỉ dùng Blender cho thứ Kenney thiếu** (bếp, bệnh viện, công trường ở các nghề khác) — đúng tinh thần "pipeline bổ sung" của ADR-009.
+
+Đề xuất của agent: làm (3) + (2) ở B3, và chỉ làm (1) khi có người dựng 3D thật; vì "đẹp hơn Kenney" là mục tiêu thẩm mỹ, không phải mục tiêu kỹ thuật mà pipeline này tự giải quyết được.

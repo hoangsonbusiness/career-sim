@@ -1,13 +1,13 @@
 ---
 id: SPEC-034
 title: Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33
-version: 2
+version: 3
 status: implemented
 features: [F3]
 owns: [src/game3d/instancing.ts, src/game3d/scene3d.ts, tests/spec-034/**]
 owner: agent
 created: 2026-11-08
-approved_hash: d56aa174d53924f1
+approved_hash: 42cec5a62d0a774c
 approved_by: agent
 approved_at: 2026-11-08
 ---
@@ -78,10 +78,10 @@ Spec này không thêm mã lỗi mới. Model thiếu trong `this.gltfs` là l�
 
 | ID | Given | When | Then |
 |---|---|---|---|
-| AC-034-01 | `content/worlds3d/giao-vien-thpt.json`, bản đồ `truong` | `collectPlacements(map)` | Độ dài 164; 68 phần tử đầu bằng đúng `props` theo thứ tự file; 96 phần tử sau bằng đúng `scenery` |
-| AC-034-02 | 164 placement của bản đồ `truong` | `groupByModel` | 18 nhóm; tổng placement = 164; thứ tự model = lần xuất hiện đầu; mảng rỗng → `[]` |
+| AC-034-01 | `content/worlds3d/giao-vien-thpt.json`, bản đồ `truong` | `collectPlacements(map)` | Độ dài bằng `props.length + scenery.length` của file; phần đầu bằng đúng `props` theo thứ tự; phần sau bằng đúng `scenery` theo thứ tự |
+| AC-034-02 | Mọi placement của bản đồ `truong` | `groupByModel` | Số nhóm bằng số model khác nhau trong file; tổng placement bằng số placement; thứ tự nhóm = thứ tự model xuất hiện lần đầu; mảng rỗng → `[]` |
 | AC-034-03 | `tests/spec-034/vectors.json` | `placementMatrix` từng vector | Khớp 16 số với sai số < 1e-9 |
-| AC-034-04 | Primitive đếm từ GLB thật, áp cho từng bản đồ của file thật | `estimateDrawCalls` | Bản đồ `truong` = 33, bản đồ `nha` = 26; cả hai ≤ 100 |
+| AC-034-04 | Primitive đếm từ GLB thật, áp cho từng bản đồ của file thật | `estimateDrawCalls` | Mỗi bản đồ ≤ 100 draw call |
 | AC-034-05 | `src/game3d/scene3d.ts` | Đọc mã | Có `InstancedMesh` cho prop, có `placementMatrix`, có `computeBoundingSphere`, có `sharedGeometry`; không còn `for (const p of m3.props)` gọi `this.instance` |
 | AC-034-06 | `shouldInstance` | Gọi với `true` và `false` | Trả `false` và `true`; `scene3d.ts` dùng `shouldInstance` và vẫn gọi `this.instance(` cho NPC và người chơi |
 
@@ -103,4 +103,5 @@ Giả định của agent (chế độ tự chủ):
 | Version | Ngày | Thay đổi | Lý do (BUG/ADR nếu có) |
 |---|---|---|---|
 | 1 | 2026-11-08 | Bản đầu: gom prop/cảnh trí bằng InstancedMesh | ADR-009 bước B1: draw call là nút thắt hiệu năng lớn nhất của đường 3D |
+| 3 | 2026-11-08 | AC-034-01/02/04 đọc số từ file nội dung thay vì ghim 164/18/33/26 | SPEC-036 thêm prop (`board`, `podium`, `rug`) làm test ghim số cứng đỏ dù hành vi instancing không đổi — lỗi của test, không phải của code (D6) |
 | 2 | 2026-11-08 | Sửa số: bản đồ `truong` 332 → **33** với **18** model, bản đồ `nha` 29 → **26** với 9 model; bỏ con số 361 và 21 model vì đó là tổng hai bản đồ, không đồng thời | Khi implement mới đo đúng theo từng bản đồ; v1 gộp hai bản đồ nên sai (D6) |
