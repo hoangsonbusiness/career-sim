@@ -56,3 +56,16 @@ export function findPath(g: Grid, from: Pos, to: Pos, blocked: Pos[]): Pos[] | n
 export function standSpots(g: Grid, target: Pos, blocked: Pos[]): { pos: Pos; face: Dir }[] {
   return DIRS.map((d) => ({ pos: facingTile(target, d), face: OPPOSITE[d] })).filter((s) => isWalkable(g, s.pos, blocked));
 }
+
+/**
+ * SPEC-037 R-1/R-2: đường đi tới chỗ đứng đầu tiên (thứ tự up, right, down, left) cạnh `target`.
+ * Trả `{ route, face }` để cảnh đi theo `route` rồi quay mặt `face` mà mở việc; `null` nếu không có đường.
+ * Dùng chung cho `onTap` và `walkTo` của cả hai cảnh — một nguồn sự thật, tránh 2D và 3D lệch nhau.
+ */
+export function routeToTarget(g: Grid, from: Pos, target: Pos, blocked: Pos[]): { route: Pos[]; face: Dir } | null {
+  for (const s of standSpots(g, target, blocked)) {
+    const route = findPath(g, from, s.pos, blocked);
+    if (route) return { route, face: s.face };
+  }
+  return null;
+}

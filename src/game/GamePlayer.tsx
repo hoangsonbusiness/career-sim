@@ -193,8 +193,12 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
       )}
 
       {mode === "walk" && ws && (
-        <div className="pointer-events-none absolute left-1/2 top-12 -translate-x-1/2">
-          <div className={`${frame} px-3 py-1.5 text-sm font-bold`}>▶ {ws.quest}</div>
+        <div className="absolute left-1/2 top-12 -translate-x-1/2">
+          <button
+            type="button"
+            onClick={() => game.current?.walkTo(ws.target)}
+            className={`${frame} pointer-events-auto px-3 py-1.5 text-sm font-bold`}
+          >▶ {ws.quest}</button>
         </div>
       )}
 

@@ -6,7 +6,7 @@ import { bloom } from "three/addons/tsl/display/BloomNode.js";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
-import { findPath, standSpots, step, type Dir, type Pos } from "../game/grid";
+import { findPath, routeToTarget, step, type Dir, type Pos } from "../game/grid";
 import { canInteract } from "../game/quest";
 import { MoveInput } from "../game/input";
 import type { GameCallbacks, GameHandle } from "../game/scene";
@@ -532,16 +532,22 @@ class World3DScene {
     ray.setFromCamera(ndc, this.camera);
     const tile = pickTile(ray.ray.origin, ray.ray.direction, this.map.width, this.map.height);
     if (!tile) return;
-    const blocked = this.blocked();
     if (this.target && tile.x === this.target.x && tile.y === this.target.y) {
-      for (const s of standSpots(this.map, this.target, blocked)) {
-        const path = findPath(this.map, this.pos, s.pos, blocked);
-        if (path) { this.route = path; this.autoInteract = { face: s.face }; if (!this.moveFrom) this.afterStep(); return; }
-      }
+      this.walkTo(this.target); // SPEC-037 R-5
       return;
     }
-    const path = findPath(this.map, this.pos, tile, blocked);
+    const path = findPath(this.map, this.pos, tile, this.blocked());
     if (path) { this.route = path; this.autoInteract = null; if (!this.moveFrom) this.afterStep(); }
+  }
+
+  /** SPEC-037 R-3/R-4: đi tới chỗ đứng cạnh target rồi tự mở việc. */
+  walkTo(target: Pos | null) {
+    if (!this.walkEnabled || !this.map || !target) return;
+    const hit = routeToTarget(this.map, this.pos, target, this.blocked());
+    if (!hit) return;
+    this.route = hit.route;
+    this.autoInteract = { face: hit.face };
+    if (!this.moveFrom) this.afterStep();
   }
 
   // ---------- Vòng vẽ ----------
@@ -707,6 +713,7 @@ export async function mountGame3D(host: HTMLElement, world: WorldData, world3d: 
     setWalkEnabled: (on) => s.setWalkEnabled(on),
     emote: (id, e) => s.emote(id, e),
     focusOn: (t) => s.focusOn(t),
+    walkTo: (t) => s.walkTo(t),
     anchorOf: (id) => s.anchorOf(id),
     destroy: () => s.destroy(),
   };

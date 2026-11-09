@@ -2,7 +2,7 @@
 id: SPEC-037
 title: Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D
 version: 1
-status: approved
+status: implemented
 features: [F3]
 owns: [src/game/grid.ts, src/game/scene.ts, src/game/GamePlayer.tsx, src/game3d/scene3d.ts, tests/spec-037/**]
 owner: agent

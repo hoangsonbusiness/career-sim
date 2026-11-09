@@ -40,6 +40,7 @@
 | [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
 | [SPEC-035](SPEC-035-harness-do-fps.md) Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
 | [SPEC-036](SPEC-036-pilot-model-blender.md) Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
+| [SPEC-037](SPEC-037-nut-nhiem-vu-di-tu-dong.md) Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D | 1 | implemented | ✓ agent 2026-11-09 | [F3] | 5/5 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
@@ -561,3 +562,13 @@
 | AC-036-05 | tests/spec-036/pilot-assets.test.mjs — "AC-036-05 có License.txt và CREDITS.md ghi đúng môi trường d" |
 | AC-036-06 | tests/spec-036/pilot-assets.test.mjs — "AC-036-06 assets:pilot tất định, báo lỗi rõ, không nằm trong" |
 | AC-036-07 | tests/spec-036/pilot-assets.test.mjs — "AC-036-07 draw call bản đồ trường sau khi thay model ≤ 60" |
+
+## SPEC-037 — Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D
+
+| AC | Test |
+|---|---|
+| AC-037-01 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-01 routeToTarget chọn chỗ đứng đầu tiên có đường và q" |
+| AC-037-02 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-02 routeToTarget trả null khi target bị vây kín, khôn" |
+| AC-037-03 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-03 dòng nhiệm vụ là nút gọi walkTo, không bị pointer-" |
+| AC-037-04 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-04 cả hai cảnh có walkTo và dùng chung routeToTarget," |
+| AC-037-05 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-05 walkTo kiểm walkEnabled trước khi đổi route" |

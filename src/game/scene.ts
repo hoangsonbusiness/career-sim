@@ -1,7 +1,7 @@
 // SPEC-006 — cảnh Phaser: vẽ bản đồ, nhân vật, NPC; di chuyển theo ô; tương tác. Chỉ được tải bằng import() động (R-16).
 // Mọi luật di chuyển/tương tác lấy từ grid.ts/quest.ts; file này chỉ vẽ và nhận thao tác.
 import * as Phaser from "phaser";
-import { findPath, standSpots, step, type Dir, type Pos } from "./grid";
+import { findPath, routeToTarget, step, type Dir, type Pos } from "./grid";
 import { canInteract } from "./quest";
 import { MoveInput } from "./input";
 import { createKeyTracker, keyAction, type KeyEffect } from "../game3d/layout"; // SPEC-031 R-6b, R-6c (BUG-005)
@@ -23,6 +23,8 @@ export interface GameHandle {
   emote: (npcId: string | null, emoji: string) => void;
   /** SPEC-007 R-1: camera tiến lại gần target khi mở việc; null = trở lại bám người chơi. */
   focusOn: (target: Pos | null) => void;
+  /** SPEC-037: đi tới chỗ đứng cạnh `target` rồi tự mở việc; null / không có đường thì không đổi gì. */
+  walkTo: (target: Pos | null) => void;
   /** SPEC-007 R-2: điểm neo trên màn hình của NPC (id) hoặc người chơi (null). */
   anchorOf: (npcId: string | null) => { x: number; y: number } | null;
   destroy: () => void;
@@ -255,17 +257,22 @@ class WorldScene extends Phaser.Scene {
   onTap(p: Phaser.Input.Pointer) {
     if (!this.walkEnabled || !this.map) return;
     const tile = { x: Math.floor(p.worldX / T), y: Math.floor(p.worldY / T) };
-    const blocked = this.blocked();
     if (this.target && tile.x === this.target.x && tile.y === this.target.y) {
-      // R-14: chạm vào điểm việc → đi tới chỗ đứng đầu tiên có đường, quay mặt, tự tương tác.
-      for (const s of standSpots(this.map, this.target, blocked)) {
-        const path = findPath(this.map, this.pos, s.pos, blocked);
-        if (path) { this.route = path; this.autoInteract = { face: s.face }; if (!this.moving) this.afterStep(); return; }
-      }
+      this.walkTo(this.target); // R-14 + SPEC-037 R-5
       return;
     }
-    const path = findPath(this.map, this.pos, tile, blocked);
+    const path = findPath(this.map, this.pos, tile, this.blocked());
     if (path) { this.route = path; this.autoInteract = null; if (!this.moving) this.afterStep(); }
+  }
+
+  /** SPEC-037 R-3/R-4: đi tới chỗ đứng cạnh target rồi tự mở việc. */
+  walkTo(target: Pos | null) {
+    if (!this.walkEnabled || !this.map || !target) return;
+    const hit = routeToTarget(this.map, this.pos, target, this.blocked());
+    if (!hit) return;
+    this.route = hit.route;
+    this.autoInteract = { face: hit.face };
+    if (!this.moving) this.afterStep();
   }
 
   setTarget(t: Pos | null) {
@@ -313,6 +320,7 @@ export function mountGame(parent: HTMLElement, world: WorldData, cb: GameCallbac
     setWalkEnabled: (on) => { void ready.then((s) => { s.walkEnabled = on; if (!on) { s.route = []; s.autoInteract = null; s.keys.clear(); } }); },
     emote: (id, e) => { void ready.then((s) => s.emote(id, e)); },
     focusOn: (t) => { void ready.then((s) => s.focusOn(t)); },
+    walkTo: (t) => { void ready.then((s) => s.walkTo(t)); },
     anchorOf: (id) => scene?.anchorOf(id) ?? null,
     destroy: () => game.destroy(true),
   };
