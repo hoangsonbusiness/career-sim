@@ -1,15 +1,15 @@
 ---
 id: SPEC-036
 title: Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên
-version: 3
+version: 4
 status: implemented
 features: [F3]
 owns: [scripts/build-pilot-assets.mjs, scripts/blender/build-pilot-assets.py, public/game3d/pilot/**, content/worlds3d/giao-vien-thpt.json, tests/spec-036/**, specs/research/**]
 owner: agent
 created: 2026-11-08
-approved_hash: 42242213103b4295
+approved_hash: 63522c05a80a2453
 approved_by: agent
-approved_at: 2026-11-08
+approved_at: 2026-12-16
 ---
 
 # SPEC-036 — Pilot B2: model Blender cho nghề giáo viên
@@ -55,6 +55,8 @@ Danh sách 10 model PHẢI đúng bộ sau (tên file = tên model): `desk`, `ch
 - **R-9**: `public/game3d/pilot/License.txt` PHẢI tồn tại (điều kiện của SPEC-031 R-19 và test AC-031-17) và `CREDITS.md` PHẢI ghi: `Blender 4.5.15 LTS`, sha256 của tarball Blender, `gltfpack 1.3`, ngày dựng. *Lý do: tái lập được asset, đúng D7/ADR-009.*
 - **R-10**: Tổng draw call ước tính của bản đồ `truong` (dùng `estimateDrawCalls` của SPEC-034, đếm primitive thật) PHẢI ≤ **60** sau khi thay model. *Lý do: 10 model pilot có ít primitive hơn bộ Kenney; vượt 60 là hồi quy so với 33 hiện tại.*
 
+- **R-11**: Mỗi mẫu PHẢI có đúng một primitive với COLOR_0 và ít nhất hai màu đỉnh. Bàn có vở và bút đỏ, bảng có nét phấn, kệ có sách, cạnh gỗ bo vát. Giữ ngân sách lượt vẽ.
+
 ### 3.4 Conformance kiểm bằng máy
 Không có logic tính toán mới ngoài phép đếm tam giác/primitive; các ngưỡng ở 3.3 là hằng số, test đọc GLB và tính trực tiếp.
 
@@ -77,6 +79,7 @@ Không có logic tính toán mới ngoài phép đếm tam giác/primitive; các
 | AC-036-05 | `public/game3d/pilot/` | Đọc `License.txt` và `CREDITS.md` | Cả hai tồn tại; `CREDITS.md` chứa `Blender 4.5.15 LTS`, `gltfpack 1.3`, chuỗi sha256 `0d2b8bb2efe97e6c8eb57de6b7322f8800e1984e3125b60decca5f6771e4773e` |
 | AC-036-06 | `scripts/build-pilot-assets.mjs`, `scripts/blender/build-pilot-assets.py`, `package.json` | Đọc mã | Script Node có `--factory-startup`, `gltfpack`, `-cc`, `E_NO_BLENDER`, `E_NO_GLTFPACK`, `E_BUDGET`; script Python có `export_format` và `export_apply=True`, không có `import random`; `package.json` có `assets:pilot` và chuỗi `check` KHÔNG chứa `assets:pilot`; import của script Node chỉ từ `node:` hoặc nội bộ |
 | AC-036-07 | Bản đồ `truong` sau khi thay model | `estimateDrawCalls` + đếm primitive thật | ≤ 60 |
+| AC-036-08 | 10 GLB | Giải nén thuộc tính | Mỗi file một primitive, ít nhất hai màu đỉnh |
 
 ## 5. Ghi chú kiểm thử
 - `node:test`, `tests/spec-036/pilot-assets.test.mjs`: đọc GLB đã commit (không gọi Blender), đếm primitive/tam giác/images/material, chạy `validate:world3d` và tính draw call bằng `groupByModel` + `estimateDrawCalls` của SPEC-034.
@@ -97,3 +100,4 @@ Giả định của agent (chế độ tự chủ):
 | 1 | 2026-11-08 | Bản đầu: 10 model pilot + pipeline Blender→gltfpack + thay vào nghề giáo viên | ADR-009 bước B2 (anh Son chốt phương án 4) |
 | 2 | 2026-11-08 | AC-036-06 kiểm thêm script Python (`export_format`, `export_apply`, không `random`) | v1 đòi `export_format` trong file Node, nhưng việc xuất GLB nằm ở script Python — AC v1 kiểm sai chỗ (D6) |
 | 3 | 2026-11-08 | R-8/AC-036-04: bản đồ `nha` phải dùng ≥ 5 model pilot | Ảnh chụp đầu tiên của game là cảnh ở nhà (06:15); nếu chỉ thay `truong` thì không kiểm được bằng mắt ở cảnh đầu (D6) |
+| 4 | 2026-12-16 | Thêm màu đỉnh, chi tiết và bo cạnh | ADR-010 |

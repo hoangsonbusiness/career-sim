@@ -7,6 +7,8 @@ export type Rot = 0 | 90 | 180 | 270;
 
 export interface Map3D {
   lighting: Lighting;
+  return_lighting?: "evening";
+  seating?: { model: string; npcs: string[] };
   floor: { default: FloorMaterial; regions: { x: number; y: number; w: number; h: number; material: FloorMaterial }[] };
   wall: { material: WallMaterial; height: number };
   props: { model: string; x: number; y: number; rot: Rot; blocks: boolean }[];

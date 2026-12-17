@@ -1,6 +1,8 @@
 // SPEC-031 — hàm thuần của cảnh 3D: toạ độ, camera, ánh xạ phím, chọn ô bằng tia, chất lượng, renderer.
 // Không phụ thuộc Three.js để test được không cần trình duyệt. Chỉ import kiểu (Node chạy .ts cần đuôi file).
 import type { Dir, Pos } from "../game/grid";
+import type { WorldData } from "../game/types";
+import type { Map3D, World3D } from "./types";
 
 export type Quarter = 0 | 1 | 2 | 3;
 export interface Vec3 { x: number; y: number; z: number }
@@ -113,4 +115,48 @@ export function createKeyTracker(): KeyTracker {
     },
     imeSeen: () => ime,
   };
+}
+
+// SPEC-031 R-12. Thời gian bám tính bằng giây, thời gian xoay bằng mili giây.
+export function followAlpha(dt: number, reduced: boolean) {
+  return reduced ? 1 : -Math.expm1(-Math.max(0, dt) / 0.085);
+}
+
+export function turnAngle(from: number, to: number, ms: number, reduced: boolean) {
+  const delta = Math.atan2(Math.sin(to - from), Math.cos(to - from));
+  return from + delta * (reduced ? 1 : Math.min(1, Math.max(0, ms / 100)));
+}
+
+export function stridePhase(meters: number) {
+  return (Math.max(0, meters) / 2) % 1;
+}
+
+export function modelKeys(world: WorldData, d: World3D, id: string): string[] {
+  const m = d.maps[id];
+  if (!m) return [];
+  return [...new Set([
+    d.player_model,
+    ...world.npcs.filter(n => n.map === id).map(n => d.npc_models[n.id]),
+    ...m.props.map(p => p.model),
+    ...(m.scenery ?? []).map(p => p.model),
+    ...(m.seating?.npcs.length ? [m.seating.model] : []),
+  ])];
+}
+
+export function lightingFor(m: Map3D, returning: boolean) {
+  return returning && m.return_lighting ? m.return_lighting : m.lighting;
+}
+
+// Khoảng cách ngang tới đoạn nối ngực nhân vật với camera và độ cao tại điểm chiếu.
+export function obstructs(px: number, pz: number, cx: number, cz: number, cy: number,
+  x: number, z: number, height: number, radius: number) {
+  const dx = cx - px, dz = cz - pz;
+  const t = ((x - px) * dx + (z - pz) * dz) / (dx * dx + dz * dz);
+  return t > 0 && t < 1 && height > 0.75 + t * (cy - 0.75)
+    && (x - px - t * dx) ** 2 + (z - pz - t * dz) ** 2 < radius ** 2;
+}
+
+// R-10a. Khoảng cách chiếu ngang của hai người trên trục phải camera.
+export function dialogueOffset(dx: number, dz: number, yawRad: number, hasNpc: boolean): number {
+  return hasNpc && Math.abs(dx * Math.cos(yawRad) + dz * Math.sin(yawRad)) < .75 ? 65 : 0;
 }

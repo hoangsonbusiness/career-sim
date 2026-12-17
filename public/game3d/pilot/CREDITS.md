@@ -12,7 +12,7 @@ Asset **do dự án tự dựng**, không dùng asset bên thứ ba → CC0, xem
 | SHA-256 tarball Blender | `0d2b8bb2efe97e6c8eb57de6b7322f8800e1984e3125b60decca5f6771e4773e` |
 | gltfpack | `gltfpack 1.3` (release `v1.3` của `zeux/meshoptimizer`, MIT) |
 | Cờ nén | `gltfpack -cc -kn` (meshopt + lượng tử hoá, giữ tên node) |
-| Ngày dựng | 2026-11-08 |
+| Ngày dựng | 2026-12-16 |
 
 ## Tái lập
 
@@ -22,21 +22,21 @@ npm run assets:pilot -- --check   # chỉ kiểm ngân sách trên file đã com
 ```
 
 Script dựng: `scripts/blender/build-pilot-assets.py` — chạy với `--factory-startup`, không ngẫu nhiên,
-mỗi model đúng một material màu phẳng nên ra đúng 1 primitive, không texture.
+mỗi model đúng một material với màu đỉnh nên ra đúng 1 primitive, không texture.
 
 ## Danh sách model
 
 | Model | Tam giác | Byte (sau nén) |
 |---|---|---|
-| bin | 120 | 2 916 |
-| cabinet | 60 | 2 424 |
-| board | 72 | 2 568 |
-| chair | 72 | 2 620 |
-| desk | 72 | 2 604 |
-| plant | 208 | 3 828 |
-| podium | 36 | 2 280 |
-| rug | 12 | 1 992 |
-| table | 148 | 3 180 |
-| bookcase | 108 | 2 932 |
+| bin | 300 | 5648 |
+| cabinet | 1512 | 9680 |
+| board | 960 | 7952 |
+| chair | 1620 | 10292 |
+| desk | 2040 | 13288 |
+| plant | 1280 | 29168 |
+| podium | 1176 | 9060 |
+| rug | 612 | 9272 |
+| table | 936 | 9800 |
+| bookcase | 3168 | 23680 |
 
-Tổng 27 344 byte cho 10 model. Ngân sách SPEC-036 R-1: ≤ 61 440 byte và ≤ 5 000 tam giác mỗi file.
+Tổng 127 840 byte cho 10 model. Ngân sách SPEC-036 R-1: ≤ 61 440 byte và ≤ 5 000 tam giác mỗi file.

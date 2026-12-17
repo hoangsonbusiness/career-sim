@@ -3,12 +3,12 @@
   "models": {
     "table": {
       "file": "/game3d/pilot/table.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "desk": {
       "file": "/game3d/pilot/desk.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "potted-plant": {
@@ -38,22 +38,22 @@
     },
     "bed": {
       "file": "/game3d/kenney-furniture/bedSingle.glb",
-      "scale": 1.3,
+      "scale": 1.68,
       "license": "/game3d/kenney-furniture/License.txt"
     },
     "bed-drawer": {
       "file": "/game3d/kenney-furniture/cabinetBedDrawer.glb",
-      "scale": 1.3,
+      "scale": 2.12,
       "license": "/game3d/kenney-furniture/License.txt"
     },
     "rug": {
       "file": "/game3d/pilot/rug.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "char-female-b": {
       "file": "/game3d/kenney-mini/female-b.glb",
-      "scale": 1.6,
+      "scale": 2.06,
       "license": "/game3d/kenney-mini/License.txt"
     },
     "char-male-a": {
@@ -83,12 +83,12 @@
     },
     "char-female-e": {
       "file": "/game3d/kenney-mini/female-e.glb",
-      "scale": 1.6,
+      "scale": 2,
       "license": "/game3d/kenney-mini/License.txt"
     },
     "char-male-d": {
       "file": "/game3d/kenney-mini/male-d.glb",
-      "scale": 1.6,
+      "scale": 2,
       "license": "/game3d/kenney-mini/License.txt"
     },
     "tree-round": {
@@ -148,47 +148,47 @@
     },
     "bin": {
       "file": "/game3d/pilot/bin.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "cabinet": {
       "file": "/game3d/pilot/cabinet.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "board": {
       "file": "/game3d/pilot/board.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "chair": {
       "file": "/game3d/pilot/chair.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "plant": {
       "file": "/game3d/pilot/plant.glb",
-      "scale": 1.0,
+      "scale": 1.18,
       "license": "/game3d/pilot/License.txt"
     },
     "podium": {
       "file": "/game3d/pilot/podium.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     },
     "bookcase": {
       "file": "/game3d/pilot/bookcase.glb",
-      "scale": 1.0,
+      "scale": 1,
       "license": "/game3d/pilot/License.txt"
     }
   },
   "player_model": "char-female-b",
   "npc_models": {
-    "hs-11a2": "char-male-a",
+    "hs-11a2": "char-female-c",
     "hs-11a2-b": "char-female-c",
     "hs-11a2-c": "char-male-b",
     "hs-10a5": "char-female-d",
-    "hs-10a5-b": "char-male-c",
+    "hs-10a5-b": "char-male-b",
     "to-truong": "char-female-e",
     "dong-nghiep": "char-male-d"
   },
@@ -230,7 +230,7 @@
       },
       "wall": {
         "material": "plaster",
-        "height": 1.4
+        "height": 2.55
       },
       "props": [
         {
@@ -711,24 +711,45 @@
         },
         {
           "model": "board",
-          "x": 18,
-          "y": 9,
+          "x": 4,
+          "y": 1,
           "rot": 0,
           "blocks": true
         },
         {
           "model": "podium",
-          "x": 18,
-          "y": 10,
+          "x": 3,
+          "y": 1,
           "rot": 0,
-          "blocks": false
+          "blocks": true
         },
         {
-          "model": "rug",
-          "x": 13,
-          "y": 10,
+          "model": "plant",
+          "x": 5,
+          "y": 1,
           "rot": 0,
-          "blocks": false
+          "blocks": true
+        },
+        {
+          "model": "board",
+          "x": 13,
+          "y": 1,
+          "rot": 0,
+          "blocks": true
+        },
+        {
+          "model": "podium",
+          "x": 12,
+          "y": 1,
+          "rot": 0,
+          "blocks": true
+        },
+        {
+          "model": "plant",
+          "x": 14,
+          "y": 1,
+          "rot": 0,
+          "blocks": true
         }
       ],
       "scenery": [
@@ -1147,12 +1168,6 @@
           "rot": 270
         },
         {
-          "model": "tree-thin",
-          "x": 20,
-          "y": 17,
-          "rot": 270
-        },
-        {
           "model": "tree-detailed",
           "x": 25,
           "y": 17,
@@ -1308,7 +1323,17 @@
           "y": 16,
           "rot": 0
         }
-      ]
+      ],
+      "seating": {
+        "model": "chair",
+        "npcs": [
+          "hs-11a2",
+          "hs-11a2-b",
+          "hs-11a2-c",
+          "hs-10a5",
+          "hs-10a5-b"
+        ]
+      }
     },
     "nha": {
       "lighting": "indoor",
@@ -1318,7 +1343,7 @@
       },
       "wall": {
         "material": "plaster",
-        "height": 1.4
+        "height": 2.64
       },
       "props": [
         {
@@ -1346,14 +1371,14 @@
           "model": "bed",
           "x": 9,
           "y": 1,
-          "rot": 0,
+          "rot": 90,
           "blocks": true
         },
         {
-          "model": "desk",
+          "model": "bed-drawer",
           "x": 2,
           "y": 2,
-          "rot": 180,
+          "rot": 0,
           "blocks": true
         },
         {
@@ -1374,7 +1399,7 @@
           "model": "chair",
           "x": 8,
           "y": 5,
-          "rot": 0,
+          "rot": 90,
           "blocks": true
         },
         {
@@ -1386,12 +1411,13 @@
         },
         {
           "model": "rug",
-          "x": 5,
+          "x": 6,
           "y": 4,
           "rot": 0,
           "blocks": false
         }
-      ]
+      ],
+      "return_lighting": "evening"
     }
   }
 }

@@ -11,9 +11,14 @@ import { canInteract } from "../game/quest";
 import { MoveInput } from "../game/input";
 import type { GameCallbacks, GameHandle } from "../game/scene";
 import type { WorldData, WorldMap } from "../game/types";
-import { chooseQuality, createKeyTracker, isTap, keyAction, pickTile, rotateDir, snapQuarter, stepPose, tileToWorld, type KeyEffect, type Quarter, type Vec3 } from "./layout";
+import {
+  chooseQuality, createKeyTracker, isTap, keyAction, pickTile, rotateDir, snapQuarter,
+  stepPose, tileToWorld, dialogueOffset, followAlpha, turnAngle, stridePhase, modelKeys, lightingFor, obstructs,
+  type KeyEffect, type Quarter, type Vec3,
+} from "./layout";
 import { collectPlacements, groupByModel, placementMatrix, shouldInstance } from "./instancing";
-import type { FloorMaterial, Lighting, Map3D, WallMaterial, World3D } from "./types";
+import { architecture, contactMaterial, contactPlane } from "./architecture";
+import type { Lighting, Map3D, World3D } from "./types";
 
 const STEP_MS = 150; // R-5 (= SPEC-006 R-8)
 const FADE_MS = 300; // R-11
@@ -27,13 +32,9 @@ const LIGHTING: Record<Lighting, {
   fog: [string, number, number] | null;
   bg: [string, string] | string;
 }> = {
-  day: { sun: ["#fff1d6", 2.5, [-0.5, 1, 0.6]], hemi: ["#cfe6ff", "#6b8f4e", 0.8], fog: ["#dfe9f0", 18, 45], bg: ["#9ec9ef", "#e8f1f7"] },
+  day: { sun: ["#fff1d6", 2.25, [-0.5, 1, 0.6]], hemi: ["#cfe6ff", "#9e846b", 1.35], fog: ["#dfe9f0", 18, 45], bg: ["#9ec9ef", "#e8f1f7"] },
   evening: { sun: ["#ffb27a", 1.8, [-0.9, 0.4, 0.3]], hemi: ["#f4c7a1", "#4a3b52", 0.6], fog: ["#e9b99a", 15, 40], bg: ["#f0a27a", "#fbe3c8"] },
-  indoor: { sun: ["#fff4e2", 1.2, [0.3, 1, 0.4]], hemi: ["#fff8ee", "#8a7560", 1.0], fog: null, bg: "#2a1f18" },
-};
-const COLORS: Record<FloorMaterial | WallMaterial, string> = {
-  grass: "#7fb24a", brick: "#c9785a", tile: "#e6dccb", wood: "#b98a5e", concrete: "#b7b3ac", sand: "#e3cf9f",
-  plaster: "#efe6d6", hedge: "#5f8f3e",
+  indoor: { sun: ["#fff4e2", 2.1, [-0.8, 1, -0.55]], hemi: ["#fff8ee", "#8a7560", 1.45], fog: null, bg: "#2a1f18" },
 };
 const MARKER_COLOR = "#f2c14e";
 const YAW: Record<Dir, number> = { up: 0, right: 90, down: 180, left: 270 }; // R-5
@@ -78,22 +79,50 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 
 interface Actor {
   root: THREE.Object3D;
   mixer: THREE.AnimationMixer | null;
+  clips: THREE.AnimationClip[];
   actions: Map<string, THREE.AnimationAction>;
   current: string | null;
   height: number;
 }
 
+interface Backdrop {
+  group: THREE.Group;
+  walls: ReturnType<typeof architecture>;
+  obstacles: Obstacle[];
+  npcs: Map<string, Actor>;
+  player: Actor;
+}
+
+interface Obstacle {
+  mesh: THREE.InstancedMesh;
+  index: number;
+  x: number;
+  z: number;
+  height: number;
+  radius: number;
+  original: THREE.Matrix4;
+  scale: number;
+}
+
 class World3DScene {
   renderer: THREE.WebGPURenderer;
   scene = new THREE.Scene();
+  fog = new THREE.Fog(0xffffff);
+  backgrounds = new Map<Lighting, THREE.Color | THREE.Texture>();
   camera = new THREE.PerspectiveCamera(CAM.fov, 1, 0.1, 200);
   pipeline: THREE.RenderPipeline;
+  colorTarget: THREE.RenderTarget;
   sun = new THREE.DirectionalLight();
   hemi = new THREE.HemisphereLight();
   clock = new THREE.Clock();
   mapGroup = new THREE.Group();
-  wallMesh: THREE.InstancedMesh | null = null;
-  wallTiles: { x: number; z: number; cut: boolean | null }[] = [];
+  walls!: Backdrop["walls"];
+  obstacles: Obstacle[] = [];
+  backdrops = new Map<string, Backdrop>();
+  visited = new Set<string>();
+  lamp = new THREE.PointLight("#ffb451", 0, 4);
+  turn = { from: 0, start: 0 };
+  meters = 0;
   marker: THREE.Mesh;
   fade: HTMLDivElement;
 
@@ -122,7 +151,9 @@ class World3DScene {
   yawTween: { from: number; to: number; start: number } | null = null;
   dist = CAM.dist;
   focusTile: Pos | null = null;
-  focusTween: { fromDist: number; toDist: number; fromLook: THREE.Vector3; start: number } | null = null;
+  focusYaw = 0;
+  npcTurn: { actor: Actor; from: number; to: number; start: number } | null = null;
+  focusTween: { fromDist: number; fromYaw: number; toYaw: number; fromLook: THREE.Vector3; start: number } | null = null;
   look = new THREE.Vector3();
 
   quality: Quality = "high";
@@ -140,11 +171,12 @@ class World3DScene {
   ) {
     this.renderer = new THREE.WebGPURenderer({ antialias: true });
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap; // Three r187 dùng PCF với bán kính lọc mềm.
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
+    this.scene.fog = this.fog;
     this.sun.castShadow = true;
-    this.scene.add(this.sun, this.sun.target, this.hemi, this.mapGroup);
+    this.scene.add(this.sun, this.sun.target, this.hemi, this.lamp);
 
     // R-11: khối thoi vàng đánh dấu điểm việc.
     this.marker = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), new THREE.MeshToonMaterial({ color: MARKER_COLOR, emissive: MARKER_COLOR, emissiveIntensity: 0.35 }));
@@ -152,6 +184,7 @@ class World3DScene {
     this.scene.add(this.marker);
 
     const scenePass = pass(this.scene, this.camera);
+    this.colorTarget = scenePass.renderTarget;
     const color = scenePass.getTextureNode("output");
     this.pipeline = new THREE.RenderPipeline(this.renderer, color.add(bloom(color, 0.25, 0.4, 0.85))); // R-13
 
@@ -171,7 +204,10 @@ class World3DScene {
     this.host.append(canvas, this.fade);
     this.applyQuality("high");
     this.resize();
+    // Chuẩn bị cả GPU trước khi nhận thao tác. Canvas ẩn trong lúc vẽ thử.
+    canvas.style.visibility = "hidden";
     await this.loadModels();
+    canvas.style.visibility = "visible";
     this.bindInput();
     this.renderer.setAnimationLoop(() => this.tick());
     if (process.env.NODE_ENV !== "production") (window as unknown as { __world3d?: World3DScene }).__world3d = this;
@@ -180,9 +216,36 @@ class World3DScene {
   async loadModels() {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     try {
-      await Promise.all(Object.entries(this.world3d.models).map(async ([key, m]) => {
-        this.gltfs.set(key, await loader.loadAsync(m.file));
-      }));
+      const ids = new Set(Object.values(this.world.segments).map(s => s.map));
+      for (const m of this.world.maps) ids.add(m.id);
+      for (const id of ids) {
+        const keys = modelKeys(this.world, this.world3d, id);
+        await Promise.all(keys.filter(k => !this.gltfs.has(k)).map(async key => {
+          const gltf = await loader.loadAsync(this.world3d.models[key].file);
+          gltf.scene.traverse(node => {
+            if (node instanceof THREE.Mesh && node.material instanceof THREE.MeshBasicMaterial) {
+              const { color, map, side, vertexColors, alphaTest } = node.material;
+              node.material = new THREE.MeshStandardMaterial({ color, map, side, vertexColors, alphaTest, roughness: .87 });
+            }
+          });
+          this.gltfs.set(key, gltf);
+        }));
+        this.prepare(id);
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        this.build(id, false);
+        this.marker.position.copy(this.look);
+        this.marker.visible = true;
+        // Phân bổ việc biên dịch shader trong khi chờ, dùng đúng đích của pass màu.
+        this.renderer.setRenderTarget(this.colorTarget);
+        try {
+          await this.renderer.compileAsync(this.scene, this.camera);
+        } finally {
+          this.renderer.setRenderTarget(null);
+        }
+        this.pipeline.render();
+        this.marker.visible = false;
+      }
+      this.mapGroup.removeFromParent();
     } catch (e) {
       throw err("Không tải được model GLB", e);
     }
@@ -208,16 +271,27 @@ class World3DScene {
     root.position.set(w.x, 0, w.z);
     const mixer = g.animations.length ? new THREE.AnimationMixer(obj) : null;
     const actions = new Map<string, THREE.AnimationAction>();
-    if (mixer) for (const clip of g.animations) actions.set(clip.name, mixer.clipAction(clip));
-    return { root, mixer, actions, current: null, height: box.max.y - box.min.y };
+    const shadow = new THREE.Mesh(contactPlane(), contactMaterial());
+    shadow.scale.set(1.13, 1.04, 1);
+    shadow.position.y = .054;
+    root.add(shadow);
+    return { root, mixer, clips: g.animations, actions, current: null, height: box.max.y - box.min.y };
   }
 
   play(a: Actor, name: string) {
     if (a.current === name) return;
-    const next = a.actions.get(name);
+    let next = a.actions.get(name);
+    if (!next && a.mixer) {
+      const clip = a.clips.find(c => c.name === name);
+      if (clip) {
+        next = a.mixer.clipAction(clip);
+        a.actions.set(name, next);
+      }
+    }
     if (!next) return;
     const prev = a.current ? a.actions.get(a.current) : null;
     next.reset().play();
+    next.paused = name === "Walk";
     if (prev) prev.crossFadeTo(next, ANIM_FADE_S, false);
     a.current = name;
   }
@@ -226,12 +300,24 @@ class World3DScene {
   paintInstanced(m3: Map3D) {
     const mat4 = new THREE.Matrix4();
     const local = new THREE.Matrix4();
-    for (const g of groupByModel(collectPlacements(m3))) {
+    const placements = collectPlacements(m3);
+    const seating = m3.seating;
+    if (seating) for (const n of this.world.npcs) {
+      if (seating.npcs.includes(n.id)) placements.push({ model: seating.model, x: n.x, y: n.y, rot: 0 });
+    }
+    const shade = new THREE.InstancedMesh(contactPlane(), contactMaterial(), placements.length);
+    let count = 0;
+    for (const g of groupByModel(placements)) {
       const gltf = this.gltfs.get(g.model);
       if (!gltf) throw err(`Thiếu model ${g.model} trong bộ GLB`);
       if (!shouldInstance(gltf.animations.length > 0)) continue; // R-6: nhân vật đi đường clone
       const scale = this.world3d.models[g.model].scale;
       gltf.scene.updateMatrixWorld(true);
+      const size = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3()).multiplyScalar(scale);
+      if (size.y > .22) for (const p of g.placements) {
+        const [w, d] = p.rot % 180 ? [size.z, size.x] : [size.x, size.z];
+        shade.setMatrixAt(count++, mat4.makeScale(w + .62, d + .59, 1).setPosition(p.x + .5, .008, p.y + .5));
+      }
       const toRoot = new THREE.Matrix4().copy(gltf.scene.matrixWorld).invert();
       gltf.scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
@@ -241,6 +327,10 @@ class World3DScene {
         g.placements.forEach((p, i) => {
           mat4.fromArray(placementMatrix(p, scale, this.boxOffset(g.model, p.rot))).multiply(local);
           im.setMatrixAt(i, mat4);
+          if (size.y > 1) this.obstacles.push({
+            mesh: im, index: i, original: mat4.clone(), scale: 1,
+            x: p.x+.5, z: p.y+.5, height: size.y, radius: Math.max(size.x, size.z)*.5+.22,
+          });
         });
         im.instanceMatrix.needsUpdate = true;
         im.castShadow = true;
@@ -250,6 +340,9 @@ class World3DScene {
         this.mapGroup.add(im);
       });
     }
+    shade.count = count;
+    shade.computeBoundingSphere();
+    this.mapGroup.add(shade);
   }
 
   /** R-3: đáy hộp bao chạm đất, tâm hộp bao trùng tâm ô; hộp bao đổi theo góc quay nên cache theo (model, rot). */
@@ -272,67 +365,26 @@ class World3DScene {
     return off;
   }
 
-  build(mapId: string) {
-    // R-5 (SPEC-034): chỉ dispose geometry/material tự tạo; geometry của GLTF gốc dùng chung nên phải giữ.
-    this.mapGroup.traverse((o) => {
-      const m = o as THREE.InstancedMesh;
-      if (m.isInstancedMesh && !m.userData.sharedGeometry) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); }
-    });
-    this.mapGroup.clear();
-    this.npcs.clear();
-
-    const m = this.world.maps.find((x) => x.id === mapId)!;
+  prepare(mapId: string) {
+    const m = this.world.maps.find(x => x.id === mapId)!;
     const m3 = this.world3d.maps[mapId];
-    this.map = m;
-    this.map3d = m3;
-
-    // R-12: sàn và tường là MeshToonMaterial màu cố định; vẽ bằng InstancedMesh theo từng vật liệu.
-    const floorOf = (x: number, y: number): FloorMaterial => {
-      for (let i = m3.floor.regions.length - 1; i >= 0; i--) {
-        const r = m3.floor.regions[i];
-        if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) return r.material;
-      }
-      return m3.floor.default;
-    };
-    const blockedByProp = new Set(m3.props.filter((p) => p.blocks).map((p) => `${p.x},${p.y}`));
-    const floors = new Map<FloorMaterial, Pos[]>();
-    const walls: Pos[] = [];
-    for (let y = 0; y < m.height; y++) for (let x = 0; x < m.width; x++) {
-      const k = floorOf(x, y);
-      if (!floors.has(k)) floors.set(k, []);
-      floors.get(k)!.push({ x, y });
-      if (m.solid[y * m.width + x] === 1 && !blockedByProp.has(`${x},${y}`)) walls.push({ x, y });
-    }
-    const mat4 = new THREE.Matrix4();
-    const floorGeo = new THREE.BoxGeometry(1, 0.1, 1).translate(0, -0.05, 0);
-    for (const [k, tiles] of floors) {
-      const mesh = new THREE.InstancedMesh(floorGeo, new THREE.MeshToonMaterial({ color: COLORS[k] }), tiles.length);
-      tiles.forEach((t, i) => { const w = tileToWorld(t); mesh.setMatrixAt(i, mat4.makeTranslation(w.x, 0, w.z)); });
-      mesh.receiveShadow = true;
-      this.mapGroup.add(mesh);
-    }
-    this.wallMesh = null;
-    this.wallTiles = [];
-    if (walls.length) {
-      const h = m3.wall.height;
-      const wallGeo = new THREE.BoxGeometry(1, h, 1).translate(0, h / 2, 0);
-      const mesh = new THREE.InstancedMesh(wallGeo, new THREE.MeshToonMaterial({ color: COLORS[m3.wall.material] }), walls.length);
-      this.wallTiles = walls.map((t) => ({ ...tileToWorld(t), cut: null }));
-      mesh.castShadow = true; mesh.receiveShadow = true;
-      this.wallMesh = mesh;
-      this.mapGroup.add(mesh);
-    }
-    // R-12 (v3): nền đất ngoài lưới bằng vật liệu sàn mặc định, phủ hết viền 12 ô của R-3b (thừa ra 40 ô mỗi phía).
-    const ground = new THREE.InstancedMesh(new THREE.BoxGeometry(m.width + 80, 0.1, m.height + 80), new THREE.MeshToonMaterial({ color: COLORS[m3.floor.default] }), 1);
-    ground.setMatrixAt(0, mat4.makeTranslation(m.width / 2, -0.06, m.height / 2));
-    ground.receiveShadow = true;
-    this.mapGroup.add(ground);
-    // SPEC-034 R-4: gom prop + cảnh trí (R-3b) theo model; nhân vật vẫn clone ở dưới.
+    this.mapGroup.removeFromParent();
+    this.mapGroup = new THREE.Group();
+    this.obstacles = [];
+    this.npcs = new Map();
+    this.walls = architecture(this.mapGroup, m, m3);
     this.paintInstanced(m3);
 
     for (const n of this.world.npcs.filter((n) => n.map === mapId)) {
       const a = this.instance(this.world3d.npc_models[n.id], n, 0); // NPC nhìn về "down"
-      this.play(a, "Idle");
+      const seated = m3.seating?.npcs.includes(n.id);
+      this.play(a, seated ? "sit" : "Idle");
+      if (seated) {
+        a.root.rotation.y = Math.PI;
+        a.root.children[0].position.y = .52;
+        a.height += .27;
+      }
+      a.mixer?.update(0);
       this.npcs.set(n.id, a);
       this.mapGroup.add(a.root);
     }
@@ -344,17 +396,53 @@ class World3DScene {
     this.play(this.player, "Idle");
     this.mapGroup.add(this.player.root);
 
-    this.applyLighting(m3.lighting);
+    this.player.mixer?.update(0);
+    this.backdrops.set(mapId, {
+      group: this.mapGroup, player: this.player, npcs: this.npcs,
+      walls: this.walls, obstacles: this.obstacles,
+    });
+  }
+
+  build(mapId: string, live = true) {
+    const b = this.backdrops.get(mapId)!;
+    this.mapGroup.removeFromParent();
+    this.mapGroup = b.group;
+    this.scene.add(b.group);
+    this.player = b.player;
+    this.npcs = b.npcs;
+    this.walls = b.walls;
+    this.obstacles = b.obstacles;
+    this.map = this.world.maps.find(x => x.id === mapId)!;
+    this.map3d = this.world3d.maps[mapId];
+    this.pos = { ...this.map.spawn };
+    this.moveFrom = null;
+    this.face = "up";
+    this.meters = 0;
+    this.player.root.rotation.y = faceRot(YAW.up);
+    this.play(this.player, "Idle");
+    this.applyLighting(lightingFor(this.map3d, this.visited.has(mapId)));
+    if (live) this.visited.add(mapId);
     this.fps = [];
     this.focusTile = null;
+    this.focusYaw = 0;
+    this.npcTurn = null;
+    for (const [id, npc] of this.npcs) {
+      npc.root.rotation.y = this.map3d.seating?.npcs.includes(id) ? Math.PI : 0;
+    }
     this.focusTween = null;
     this.dist = CAM.dist;
     const w = tileToWorld(this.pos);
     this.look.set(w.x, 0.8, w.z);
+    this.player.root.position.set(w.x, 0, w.z);
+    this.turn = { from: faceRot(YAW.up), start: 0 };
+    this.updateCamera(performance.now(), 0, true);
   }
 
   applyLighting(l: Lighting) {
     const p = LIGHTING[l];
+    const desk = this.map3d.props.find(p => p.model === "desk");
+    this.lamp.intensity = desk && l === "evening" ? .76 : 0;
+    if (desk) this.lamp.position.set(desk.x + .83, 1.13, desk.y + .6);
     const [sc, si, sd] = p.sun;
     this.sun.color.set(sc);
     this.sun.intensity = si;
@@ -366,14 +454,23 @@ class World3DScene {
     const sh = this.sun.shadow.camera;
     sh.left = -R * 0.75; sh.right = R * 0.75; sh.top = R * 0.75; sh.bottom = -R * 0.75; sh.near = 0.5; sh.far = R * 3;
     sh.updateProjectionMatrix();
-    this.sun.shadow.bias = -0.0005;
+    this.sun.shadow.bias = -0.00035;
+    this.sun.shadow.normalBias = .025;
+    this.sun.shadow.radius = 2;
     this.hemi.color.set(p.hemi[0]);
     this.hemi.groundColor.set(p.hemi[1]);
     this.hemi.intensity = p.hemi[2];
-    this.scene.fog = p.fog ? new THREE.Fog(p.fog[0], p.fog[1], p.fog[2]) : null;
-    const old = this.scene.background;
-    if (old instanceof THREE.Texture) old.dispose();
-    this.scene.background = typeof p.bg === "string" ? new THREE.Color(p.bg) : gradientTexture(p.bg[0], p.bg[1]);
+    // Giữ cùng shader cả khi ở trong nhà. Lúc đó sương bắt đầu ngoài tầm nhìn.
+    const [color, near, far] = p.fog ?? ["#ffffff", this.camera.far + 1, this.camera.far + 2] as const;
+    this.fog.color.set(color);
+    this.fog.near = near;
+    this.fog.far = far;
+    let background = this.backgrounds.get(l);
+    if (!background) {
+      background = typeof p.bg === "string" ? new THREE.Color(p.bg) : gradientTexture(...p.bg);
+      this.backgrounds.set(l, background);
+    }
+    this.scene.background = background;
   }
 
   /** R-13 */
@@ -482,10 +579,10 @@ class World3DScene {
   /** Một bước theo ô (R-5). Bị chặn thì chỉ quay mặt. */
   walk(dir: Dir) {
     if (!this.walkEnabled || this.moveFrom) return;
+    this.turn = { from: this.player.root.rotation.y, start: performance.now() };
     this.face = dir;
     const next = step(this.map, this.pos, dir, this.blocked());
     if (next.x === this.pos.x && next.y === this.pos.y) {
-      this.player.root.rotation.y = faceRot(YAW[dir]);
       return;
     }
     this.moveFrom = this.pos;
@@ -503,7 +600,8 @@ class World3DScene {
     }
     if (this.autoInteract) {
       this.face = this.autoInteract.face;
-      this.player.root.rotation.y = faceRot(YAW[this.face]);
+      this.turn = { from: this.player.root.rotation.y, start: performance.now() };
+      this.play(this.player, "Idle");
       this.autoInteract = null;
       this.tryInteract();
       return;
@@ -566,14 +664,27 @@ class World3DScene {
     if (!this.map) { this.renderer.render(this.scene, this.camera); return; }
 
     // Nhân vật: nội suy giữa hai ô (R-5).
-    if (this.moveFrom) {
-      const t = (now - this.moveStart) / STEP_MS;
+    // Dùng phần thời gian dư ngay trong khung hiện tại, tối đa hai bước sau khi đổi tab.
+    for (let i = 0; i < 2 && this.moveFrom; i++) {
+      const t = Math.max(0, (now - this.moveStart) / STEP_MS);
       const p = stepPose(this.moveFrom, this.pos, t);
       this.player.root.position.set(p.x, 0, p.z);
-      this.player.root.rotation.y = faceRot(p.yawDeg);
-      if (t >= 1) { this.moveFrom = null; this.afterStep(); }
+      const action = this.player.actions.get("Walk");
+      if (action) action.time = stridePhase(this.meters + Math.min(1, t)) * action.getClip().duration;
+      if (t < 1) break;
+      const carry = Math.min(STEP_MS, (t - 1) * STEP_MS);
+      this.meters++;
+      this.moveFrom = null;
+      this.afterStep();
+      if (this.moveFrom) this.moveStart = now - carry;
     }
+    this.player.root.rotation.y = turnAngle(this.turn.from, faceRot(YAW[this.face]), now - this.turn.start, this.reduced);
     this.player.mixer?.update(dt);
+    if (this.npcTurn) {
+      const { actor, from, to, start } = this.npcTurn;
+      actor.root.rotation.y = turnAngle(from, to, now - start, this.reduced);
+      if (!to && (this.reduced || now - start >= 100)) this.npcTurn = null;
+    }
     for (const a of this.npcs.values()) a.mixer?.update(dt);
 
     // Khối thoi (R-11).
@@ -592,12 +703,13 @@ class World3DScene {
       return true;
     });
 
-    this.updateCamera(now);
+    this.updateCamera(now, dt);
     if (this.quality === "high") this.pipeline.render();
     else this.renderer.render(this.scene, this.camera);
   }
 
-  updateCamera(now: number) {
+  updateCamera(now: number, dt: number, instant = false) {
+    const alpha = followAlpha(dt, this.reduced || instant);
     if (this.yawTween) {
       const k = Math.min(1, (now - this.yawTween.start) / CAM.snapMs);
       this.yaw = this.yawTween.from + (this.yawTween.to - this.yawTween.from) * easeInOut(k);
@@ -612,36 +724,30 @@ class World3DScene {
       const k = Math.min(1, (now - this.focusTween.start) / CAM.focusMs);
       const e = easeInOut(k);
       this.dist = this.focusTween.fromDist + (wantDist - this.focusTween.fromDist) * e;
+      this.focusYaw = THREE.MathUtils.lerp(this.focusTween.fromYaw, this.focusTween.toYaw, e);
       this.look.lerpVectors(this.focusTween.fromLook, wantLook, e);
       if (k >= 1) this.focusTween = null;
     } else {
       this.dist = wantDist;
-      this.look.copy(wantLook);
+      this.look.lerp(wantLook, alpha);
     }
-    const yawR = THREE.MathUtils.degToRad(this.yaw);
+    const yawR = THREE.MathUtils.degToRad(this.yaw + this.focusYaw);
     const pitchR = THREE.MathUtils.degToRad(CAM.pitchDeg);
     const horiz = Math.cos(pitchR) * this.dist;
     this.camera.position.set(this.look.x - Math.sin(yawR) * horiz, this.look.y + Math.sin(pitchR) * this.dist, this.look.z + Math.cos(yawR) * horiz);
     this.camera.lookAt(this.look);
-    this.cutWalls(yawR);
-  }
-
-  /** Tường nằm giữa camera và điểm nhìn được hạ thấp còn 0,15 m để không che nhân vật. */
-  cutWalls(yawR: number) {
-    const mesh = this.wallMesh;
-    if (!mesh) return;
-    const fx = Math.sin(yawR), fz = -Math.cos(yawR); // hướng camera nhìn trên mặt đất
-    const low = 0.15 / this.map3d.wall.height;
-    const m = new THREE.Matrix4();
-    let dirty = false;
-    this.wallTiles.forEach((t, i) => {
-      const cut = (t.x - this.look.x) * fx + (t.z - this.look.z) * fz < -0.6;
-      if (cut === t.cut) return;
-      t.cut = cut;
-      mesh.setMatrixAt(i, m.makeScale(1, cut ? low : 1, 1).setPosition(t.x, 0, t.z));
-      dirty = true;
-    });
-    if (dirty) mesh.instanceMatrix.needsUpdate = true;
+    this.walls(this.look.x, this.look.z, yawR, alpha);
+    const cam = this.camera.position;
+    for (const o of this.obstacles) {
+      const goal = obstructs(pp.x, pp.z, cam.x, cam.z, cam.y, o.x, o.z, o.height, o.radius) ? .09 : 1;
+      if (goal === o.scale) continue;
+      o.scale = Math.abs(goal - o.scale) < .005 ? goal : o.scale + alpha * (goal - o.scale);
+      const matrix = o.original.clone();
+      // Hạ chiều cao theo trục Y thế giới, kể cả offset của từng primitive.
+      for (const i of [1, 5, 9, 13]) matrix.elements[i] *= o.scale;
+      o.mesh.setMatrixAt(o.index, matrix);
+      o.mesh.instanceMatrix.needsUpdate = true;
+    }
   }
 
   // ---------- API cho GameHandle ----------
@@ -653,13 +759,26 @@ class World3DScene {
 
   setWalkEnabled(on: boolean) {
     this.walkEnabled = on;
-    if (!on) { this.route = []; this.autoInteract = null; this.keys.clear(); }
+    if (!on) { this.route = []; this.autoInteract = null; this.keys.clear(); this.play(this.player, "Idle"); }
   }
 
   /** R-10 */
   focusOn(t: Pos | null) {
     this.focusTile = t;
-    this.focusTween = this.reduced ? null : { fromDist: this.dist, toDist: t ? CAM.focusDist : CAM.dist, fromLook: this.look.clone(), start: performance.now() };
+    const start = performance.now();
+    const npc = t && this.world.npcs.find(n => n.map === this.map.id && n.x === t.x && n.y === t.y);
+    const dx = t ? t.x - this.pos.x : 0, dz = t ? t.y - this.pos.y : 0;
+    const toYaw = dialogueOffset(dx, dz, THREE.MathUtils.degToRad(this.yaw), !!npc);
+    // Thay đổi hướng nhìn tạm thời, giữ nguyên góc điều khiển và hướng của học sinh ngồi.
+    const speaker = npc && !this.map3d.seating?.npcs.includes(npc.id) ? this.npcs.get(npc.id) : null;
+    const actor = speaker ?? this.npcTurn?.actor;
+    if (actor) {
+      this.npcTurn = { actor, start, from: actor.root.rotation.y, to: speaker ? Math.atan2(-dx, -dz) : 0 };
+    }
+    this.focusTween = this.reduced ? null : {
+      fromDist: this.dist, fromLook: this.look.clone(), fromYaw: this.focusYaw, toYaw, start,
+    };
+    if (this.reduced) this.focusYaw = toYaw;
   }
 
   /** R-10: điểm cao hơn đỉnh hộp bao 0,2 m, theo px của host; sau camera hoặc ngoài khung → null. */
@@ -681,8 +800,8 @@ class World3DScene {
   }
 
   async showMap(mapId: string) {
-    if (this.map?.id === mapId) return;
-    if (!this.map || this.reduced) { this.build(mapId); return; }
+    if (this.visited.size && this.map?.id === mapId) return;
+    if (!this.visited.size || this.reduced) { this.build(mapId); return; }
     this.fade.style.opacity = "1";
     await new Promise((r) => setTimeout(r, FADE_MS));
     this.build(mapId);
@@ -692,6 +811,24 @@ class World3DScene {
   destroy() {
     this.renderer.setAnimationLoop(null);
     this.disposers.forEach((d) => d());
+    const resources = new Set<{ dispose(): void }>();
+    for (const { group } of this.backdrops.values()) group.traverse(node => {
+      if (!(node instanceof THREE.Mesh)) return;
+      if (node instanceof THREE.InstancedMesh) resources.add(node);
+      if (node instanceof THREE.SkinnedMesh) resources.add(node.skeleton);
+      resources.add(node.geometry);
+      for (const mat of Array.isArray(node.material) ? node.material : [node.material]) {
+        resources.add(mat);
+        if (mat.map) resources.add(mat.map);
+      }
+    });
+    for (const r of resources) r.dispose();
+    for (const bg of this.backgrounds.values()) if (bg instanceof THREE.Texture) bg.dispose();
+    for (const { sprite } of this.emotes) { sprite.material.map?.dispose(); sprite.material.dispose(); }
+    this.marker.geometry.dispose();
+    (this.marker.material as THREE.Material).dispose();
+    this.sun.shadow.dispose();
+    this.pipeline.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
     this.fade.remove();

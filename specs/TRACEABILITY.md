@@ -34,12 +34,12 @@
 | [SPEC-028](SPEC-028-nhan-vien-logistics.md) Gói nghề Nhân viên logistics (nội dung + bản đồ văn phòng và kho vận) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-029](SPEC-029-chuyen-vien-phan-tich-du-lieu.md) Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 5 | implemented | ✓ Son 2026-11-05 | [F3] | 23/23 |
+| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 7 | implemented | ✓ agent 2026-12-17 | [F3] | 30/30 |
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
 | [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
 | [SPEC-035](SPEC-035-harness-do-fps.md) Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
-| [SPEC-036](SPEC-036-pilot-model-blender.md) Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
+| [SPEC-036](SPEC-036-pilot-model-blender.md) Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên | 4 | implemented | ✓ agent 2026-12-16 | [F3] | 8/8 |
 | [SPEC-037](SPEC-037-nut-nhiem-vu-di-tu-dong.md) Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D | 1 | implemented | ✓ agent 2026-11-09 | [F3] | 5/5 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
@@ -491,6 +491,13 @@
 | AC-031-21 | tests/spec-031/bug-005.test.mjs — "BUG-005 AC-031-21 keyAction theo code, không phụ thuộc bộ gõ"<br>tests/spec-031/bug-005.test.mjs — "BUG-005 AC-031-21 hai cảnh không còn tra phím bằng e.key" |
 | AC-031-22 | tests/spec-031/bug-005b.test.mjs — "BUG-005 AC-031-22 tracker khớp vector ghi thật từ Unikey" |
 | AC-031-23 | tests/spec-031/bug-005b.test.mjs — "BUG-005 AC-031-23 hai cảnh dùng tracker; GamePlayer có gợi ý" |
+| AC-031-24 | tests/spec-031/bug-008.test.mjs — "BUG-008 AC-031-24 dừng Walk trước khi mở hội thoại và khi kh" |
+| AC-031-25 | tests/spec-031/bug-008.test.mjs — "BUG-008 AC-031-25 bàn, bục, ghế và lối vào trường theo lưới " |
+| AC-031-26 | tests/spec-031/diorama.test.mjs — "AC-031-26 xoay theo cung ngắn, bám và bước theo vectors-moti" |
+| AC-031-27 | tests/spec-031/diorama.test.mjs — "AC-031-27 nạp theo nhu cầu, chỉ xuất 3 clip" |
+| AC-031-28 | tests/spec-031/diorama.test.mjs — "AC-031-28 ánh sáng, tường mỏng, vật chắn giữa người chơi và " |
+| AC-031-29 | tests/spec-031/diorama.test.mjs — "AC-031-29 từ chối ghế hoặc NPC không thuộc bản đồ" |
+| AC-031-30 | tests/spec-031/dialogue.test.mjs — "AC-031-30 góc hội thoại chỉ thay đổi khi NPC và người chơi c" |
 
 ## SPEC-032 — Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu
 
@@ -562,6 +569,7 @@
 | AC-036-05 | tests/spec-036/pilot-assets.test.mjs — "AC-036-05 có License.txt và CREDITS.md ghi đúng môi trường d" |
 | AC-036-06 | tests/spec-036/pilot-assets.test.mjs — "AC-036-06 assets:pilot tất định, báo lỗi rõ, không nằm trong" |
 | AC-036-07 | tests/spec-036/pilot-assets.test.mjs — "AC-036-07 draw call bản đồ trường sau khi thay model ≤ 60" |
+| AC-036-08 | tests/spec-036/colors.test.mjs — "AC-036-08 mỗi mẫu một primitive có nhiều màu đỉnh thật" |
 
 ## SPEC-037 — Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D
 

@@ -64,6 +64,12 @@ function check(file) {
   // R-3: lưới 2D là nguồn chân lý về va chạm; đồ trang trí không che chỗ làm việc.
   for (const m2 of w2.maps) {
     const m = w.maps[m2.id];
+    if (m.seating) {
+      if (!Object.hasOwn(w.models, m.seating.model)) errs.push(`R-12a ${m2.id}: thiếu model ghế`);
+      for (const id of m.seating.npcs) {
+        if (!w2.npcs.some(n => n.id === id && n.map === m2.id)) errs.push(`R-12a ${m2.id}: NPC ${id} sai map`);
+      }
+    }
     const inside = (x, y, ww = 1, hh = 1) => x >= 0 && y >= 0 && x + ww <= m2.width && y + hh <= m2.height;
     m.floor.regions.forEach((r, i) => { if (!inside(r.x, r.y, r.w, r.h)) errs.push(`R-3 map ${m2.id} region[${i}] ngoài lưới`); });
     const blocked = w2.npcs.filter((n) => n.map === m2.id).map((n) => ({ x: n.x, y: n.y }));
@@ -104,6 +110,11 @@ function check(file) {
   for (const p of used) total += statSync(p).size;
   if (total > MAX_TOTAL) errs.push(`R-4 tổng GLB ${total} byte > ${MAX_TOTAL}`);
   const need = [[w.player_model, ["Idle", "Walk"]], ...Object.values(w.npc_models).map((k) => [k, ["Idle"]])];
+  for (const m of Object.values(w.maps)) {
+    for (const id of m.seating?.npcs ?? []) {
+      if (Object.hasOwn(w.npc_models, id)) need.push([w.npc_models[id], ["sit"]]);
+    }
+  }
   for (const [key, clips] of need) {
     const p = pub(w.models[key].file);
     if (!existsSync(p)) continue;

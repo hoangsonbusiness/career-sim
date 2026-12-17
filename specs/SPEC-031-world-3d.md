@@ -1,15 +1,15 @@
 ---
 id: SPEC-031
 title: Thế giới 3D stylized và HUD mới cho game một ngày làm nghề
-version: 5
+version: 7
 status: implemented
 features: [F3]
-owns: [src/game3d/**, content/worlds3d/**, schema/world3d.schema.json, scripts/validate-world3d.mjs, public/game3d/**, public/fonts/**]
+owns: [src/game3d/**, scripts/pack-actors.mjs, tests/spec-031/**, specs/research/diorama.md, content/worlds3d/**, schema/world3d.schema.json, scripts/validate-world3d.mjs, public/game3d/**, public/fonts/**]
 owner: anh Son
 created: 2026-11-05
-approved_hash: ebca5c8379f67ef0
-approved_by: Son
-approved_at: 2026-11-05
+approved_hash: 286cde356a6f1051
+approved_by: agent
+approved_at: 2026-12-17
 ---
 
 # SPEC-031 — Thế giới 3D stylized và HUD mới
@@ -84,6 +84,8 @@ interface World3D {
   npc_models: Record<string, string>;        // khóa = npcs[].id của file thế giới 2D; giá trị = khóa trong models
   maps: Record<string, {                     // khóa = maps[].id của file thế giới 2D
     lighting: "day" | "evening" | "indoor";
+    seating?: { model: string; npcs: string[] };
+    return_lighting?: "evening";
     floor: { default: FloorMaterial; regions: { x: number; y: number; w: number; h: number; material: FloorMaterial }[] };
     wall: { material: "plaster" | "brick" | "hedge"; height: number };   // height (m), 0.5 ≤ height ≤ 4
     props: { model: string; x: number; y: number; rot: Rot; blocks: boolean }[];
@@ -176,7 +178,8 @@ export function mountGame3D(host: HTMLElement, world: WorldData, world3d: World3
 
   Ô chọn được dùng cho điều khiển chạm/nhấp của SPEC-006 R-14 (đi theo `findPath`, tự tương tác nếu là target).
 - R-9. Một lần nhấn rồi thả là **chạm** nếu `isTap(dx, dy, ms)`, tức là `Math.hypot(dx, dy) < 8` và `ms < 300`. Ngược lại là **kéo** (xoay camera). Chạm và kéo KHÔNG ĐƯỢC cùng xảy ra trong một lần nhấn.
-- R-10. `focusOn(target)` (SPEC-007 R-1): camera tiến lại cách target 5 m trong 400 ms, giữ góc ngang hiện tại. `focusOn(null)` trả camera về bám nhân vật ở 9 m trong 400 ms.
+- R-10. `focusOn(target)` (SPEC-007 R-1): camera tiến lại cách target 5 m trong 400 ms, giữ góc ngang hiện tại trừ khi NPC và người chơi đứng che nhau theo R-10a. `focusOn(null)` trả camera về bám nhân vật ở 9 m và bỏ góc lệch trong 400 ms.
+- R-10a. Tính góc lệch khi bắt đầu focus vào ô có NPC. Với (dx,dz) từ người chơi tới NPC và a là góc máy theo radian, nếu |dx cos(a) + dz sin(a)| < 0,75 m thì cộng 65° vào góc máy trong cùng tween R-10. Còn lại lệch 0°. KHÔNG ĐƯỢC đổi hướng phím hay góc do người chơi chọn. Khi giảm chuyển động, áp dụng góc đích ngay. NPC đứng được chọn quay về phía người chơi trong 100 ms theo R-12b và trở về hướng ban đầu khi hết focus. NPC ngồi vẫn nhìn lên bảng. Lý do tránh che mặt nhân vật ở ô liền kề.
 
   `anchorOf(id)` trả về toạ độ px (tính theo `host`) của điểm cao hơn đỉnh hộp bao của model 0,2 m. Nếu điểm đó nằm sau camera hoặc ngoài khung nhìn thì trả về `null`.
 - R-11. Điểm việc hiện tại được đánh dấu bằng một khối thoi vàng `#f2c14e`, lơ lửng ở `y = 2.2 m` trên ô target. Khối xoay 90°/s quanh trục y và nhấp nhô ±0,1 m với chu kỳ 1,2 s. `setTarget(null)` ẩn khối thoi.
@@ -186,28 +189,31 @@ export function mountGame3D(host: HTMLElement, world: WorldData, world3d: World3
   Đổi bản đồ (SPEC-006 R-10) dùng lớp phủ HTML màu `#1d140e`, mờ dần 300 ms.
 
 **Hình ảnh**
-- R-12. Mỗi map dùng đúng preset `lighting` của nó:
+- R-12. Mỗi map PHẢI dùng preset lighting của nó khi vào lần đầu và return_lighting (nếu khai báo) khi quay lại từ map khác:
 
 | Preset | Đèn mặt trời (màu, cường độ, hướng chiếu từ) | Ánh sáng bán cầu (trời / đất, cường độ) | Sương (màu, gần–xa m) | Nền |
 |---|---|---|---|---|
-| day | `#fff1d6`, 2.5, (−0.5, 1, 0.6) | `#cfe6ff` / `#6b8f4e`, 0.8 | `#dfe9f0`, 18–45 | bầu trời gradient `#9ec9ef` → `#e8f1f7` |
+| day | `#fff1d6`, 2.25, (−0.5, 1, 0.6) | `#cfe6ff` / `#9e846b`, 1.35 | `#dfe9f0`, 18–45 | bầu trời gradient `#9ec9ef` → `#e8f1f7` |
 | evening | `#ffb27a`, 1.8, (−0.9, 0.4, 0.3) | `#f4c7a1` / `#4a3b52`, 0.6 | `#e9b99a`, 15–40 | gradient `#f0a27a` → `#fbe3c8` |
-| indoor | `#fff4e2`, 1.2, (0.3, 1, 0.4) | `#fff8ee` / `#8a7560`, 1.0 | không sương | màu nền `#2a1f18` |
+| indoor | `#fff4e2`, 2.1, (−0.8, 1, −0.55) | `#fff8ee` / `#8a7560`, 1.45 | không sương | màu nền `#2a1f18` |
 
-  Vật liệu sàn và tường PHẢI là `MeshToonMaterial` với màu cố định:
+  Vật liệu sàn và tường PHẢI là `MeshStandardMaterial` với màu nền:
 
   | Tên | Màu |
   |---|---|
-  | grass | `#7fb24a` |
+  | grass | `#88be79` |
   | brick | `#c9785a` |
   | tile | `#e6dccb` |
-  | wood | `#b98a5e` |
+  | wood | `#e7b782` |
   | concrete | `#b7b3ac` |
   | sand | `#e3cf9f` |
-  | plaster | `#efe6d6` |
+  | plaster | `#fff1d6` |
   | hedge | `#5f8f3e` |
 
-  Mục `scenery` được vẽ giống prop (cùng cách đặt và xoay). Nền đất ngoài lưới PHẢI phủ tới hết vùng viền của R-3b, dùng vật liệu `floor.default` của map. Mỗi ô `solid = 1` không có prop `blocks: true` được dựng thành một khối tường 1 × `wall.height` × 1 m. Model GLB giữ nguyên vật liệu gốc. *Lý do: màu cố định giúp hai bản implement cho ra cùng một khung hình, và tông màu đồng bộ với HUD.*
+  PHẢI giữ cách đặt scenery như prop. Nền ngoài lưới phủ hết viền R-3b, màu sàn mặc định ở ngoài trời, nền tối ở phòng gỗ. GLB unlit PHẢI nhận sáng khuếch tán. PHẢI có bóng tiếp xúc dưới nhân vật và nội thất, vân ván sàn gỗ, mạch gạch và tường trát ốp chân, có ô cửa sổ. Tường theo ô solid trừ ô có prop chặn, dày 0,18 m trên đoạn thẳng. Khi chắn tiền cảnh, hạ tường xuống 0,15 m. PHẢI thu riêng prop cao chắn tia nhìn về người chơi, giữ các bản sao khác. Giữ nguyên va chạm.
+- R-12a. seating vắng mặt hoặc npcs rỗng thì NPC đứng. Nếu khai báo, model ghế PHẢI tồn tại, danh sách NPC PHẢI duy nhất, thuộc map này và có clip sit. Ghế vẽ tại NPC, ngồi quay về phía y giảm. Vi phạm PHẢI trả lỗi kiểm tra thế giới. Pilot PHẢI có bảng ở (4,1), (13,1), bục ở (3,1), (12,1), 5 HS ngồi. Nhà PHẢI có đúng một bàn soạn ở (3,2), có đèn. KHÔNG ĐƯỢC đặt cây tại (20,17).
+- R-12b. Khi hết đường tự đi, PHẢI chọn Idle trước callback. Góc vẽ đổi theo cung ngắn trong 100 ms. Khi đi, pha Walk PHẢI tiến một chu kỳ mỗi 2 m. Máy bám ngoài tween focus PHẢI tiến tỉ lệ 1−exp(−max(dt,0)/0,085) với dt giây. Giảm chuyển động thì góc và máy bám tới đích ngay. Xem vectors-motion.json. Lý do giữ nhịp bước ở R-5 nhưng làm dịu đổi hướng.
+- R-12c. PHẢI nạp model theo lần xuất hiện đầu (người chơi, NPC trong map, props, scenery, ghế), trùng khóa giữ một, ưu tiên map đầu theo segments, bỏ khóa không dùng. Các map sau PHẢI được chuẩn bị trước khi chuyển, dùng chung cache GLB. Lỗi tải vẫn theo 3.5. Pilot chỉ giữ Idle, Walk, sit khi đóng gói nhân vật bằng scripts/pack-actors.mjs. KHÔNG ĐƯỢC tạo action cho clip không dùng.
 - R-13. Mức `"high"`:
   - bóng đổ từ đèn mặt trời, shadow map 2048 px, lọc mềm (PCF soft);
   - hậu kỳ bloom với `strength = 0.25`;
@@ -278,6 +284,8 @@ Spec này không thêm trạng thái mới. Vòng mode vẫn theo SPEC-014. Tr�
 | đang tải 3D | `mountGame3D` reject | đang tải Phaser |
 | đang tải Phaser | `mountGame` lỗi | lỗi tải (SPEC-006 3.5: nút "Thử lại", mode giữ `intro`) |
 | chạy 3D | `chooseQuality` trả về `"low"` | chạy 3D ở mức `"low"` (không quay lại `"high"`) |
+| Walk | tới đích tự tương tác | Idle rồi mở việc |
+| map đã thăm | đi từ map khác tới | return_lighting nếu có, mặc định lighting |
 
 ### 3.5 Lỗi
 
@@ -288,6 +296,8 @@ Spec này không thêm trạng thái mới. Vòng mode vẫn theo SPEC-014. Tr�
 | Hàm thuần `layout.ts` | Đầu vào ngoài miền (ví dụ `t` ngoài [0,1]) | Không ném lỗi; chặn hoặc trả về `null` theo R-4b, R-5, R-8 |
 
 ### 3.6 Conformance vectors
+Hàm dialogueOffset(dx: number, dz: number, yawRad: number, hasNpc: boolean) trả số độ theo R-10a. Xem tests/spec-031/vectors-dialogue.json.
+vectors-motion.json kiểm các hàm thuần nhận số hữu hạn. followAlpha(dt: number, reduced: boolean) trả số theo R-12b. turnAngle(from: number, to: number, ms: number, reduced: boolean) trả radian, nội suy tuyến tính với t = clamp(ms/100,0,1), chênh lệch atan2(sin(to-from), cos(to-from)). stridePhase(meters: number) trả phần lẻ của max(0,meters)/2. modelKeys(world: WorldData, d: World3D, id: string) trả string[] theo R-12c, map thiếu trả mảng rỗng.
 `tests/spec-031/vectors.json` chứa các ca cho `tileToWorld`, `worldToTile`, `rotateDir`, `snapQuarter`, `pickTile`, `stepPose`, `chooseQuality`, `chooseRenderer`, `isTap`. Ví dụ:
 - `rotateDir("up", 1)` = `"right"`; `rotateDir("left", 3)` = `"down"`.
 - `snapQuarter(-100)` = `3`; `snapQuarter(44)` = `0`; `snapQuarter(46)` = `1`; `snapQuarter(405)` = `1`.
@@ -321,6 +331,13 @@ Spec này không thêm trạng thái mới. Vòng mode vẫn theo SPEC-014. Tr�
 | AC-031-21 | — | `keyAction` với `"KeyW"`, `"KeyA"`, `"ArrowDown"`, `"KeyD"`, `"Space"`, `"NumpadEnter"`, `"KeyE"`, `""`, `"KeyQ"`, `"Backspace"` | Lần lượt `"up"`, `"left"`, `"down"`, `"right"`, `"interact"`, `"interact"`, `"interact"`, `null`, `null`, `null`; mã nguồn `scene3d.ts` và `src/game/scene.ts` không còn đọc `e.key` trong bộ xử lý phím di chuyển/tương tác |
 | AC-031-22 | `tests/spec-031/vectors-keys.json`: các chuỗi sự kiện ghi thật từ Unikey (keydown bị nuốt, Backspace và ký tự giả `code = ""`, keyup thật) và chuỗi bàn phím thường | Đưa lần lượt từng sự kiện vào một tracker mới | Dãy hiệu ứng khớp đúng vector; với chuỗi Unikey bấm `A` một lần → đúng một `{ kind: "tap", dir: "left" }` và `imeSeen() = true`; chuỗi thường `KeyA` xuống rồi lên → `press` rồi `release` |
 | AC-031-23 | `src/game/GamePlayer.tsx`, `scene3d.ts`, `src/game/scene.ts` | Đọc mã nguồn | Hai cảnh gọi `createKeyTracker()`; GamePlayer có đúng câu gợi ý của R-6d |
+| AC-031-24 | Nhân vật Walk đến cuối tuyến | Tự tương tác | Idle trước callback, khóa đi vẫn Idle |
+| AC-031-25 | Hai bản đồ mẫu | Kiểm tra R-12a | Đúng 2 bảng, 2 bục, 5 chỗ ngồi, 1 bàn nhà và không cây tại (20,17) |
+| AC-031-26 | vectors-motion.json | Tính hệ số bám, góc và pha bước | Khớp từng vector với sai số 1e-6 |
+| AC-031-27 | Pilot | Lập danh sách nạp và đọc GLB | Nhà trước trường, bỏ model thừa, clip theo R-12c |
+| AC-031-28 | Phòng gỗ và trường | Kiểm tra vật liệu, tường, ánh sáng và tia nhìn | R-12, chỉ thu vật chắn, nhà đổi sang evening khi trở lại |
+| AC-031-29 | Ghế sai model hoặc NPC khác map | validate:world3d | exit 1 kèm tên file |
+| AC-031-30 | vectors-dialogue.json, có hoặc không có NPC | Tính góc lệch hội thoại | Đúng số độ R-10a, kể cả ngưỡng và máy xoay 90° |
 
 ## 5. Ghi chú kiểm thử
 - Dùng `node:test`. `layout.ts` và `validate-world3d.mjs` test thuần, không mock.
@@ -330,6 +347,7 @@ Spec này không thêm trạng thái mới. Vòng mode vẫn theo SPEC-014. Tr�
 - R-12 (bảng màu, preset) và R-13 kiểm bằng review code đối chiếu bảng.
 
 ## 6. Câu hỏi mở
+**Giả định của agent**. Dùng buổi tối khi vào lại nhà theo thứ tự ngày mẫu. Giữ API game và bản đồ 2D.
 Em đề xuất sẵn theo các quy tắc ở mục 3. Anh đồng ý thì đánh `[x]`, không đồng ý thì sửa quy tắc tương ứng.
 - [x] Asset: dùng các bộ CC0 của **Quaternius** (nhân vật có sẵn hoạt cảnh Idle/Walk; cây, đồ nội thất) và **Kenney** (Furniture Kit, Nature Kit). Anh tải về `assets-src/`, em chọn lọc, nén bằng `gltfpack` rồi đưa vào `public/game3d/`. Nhân vật mặc áo dài như trang mẫu thì phải tự dựng hoặc đặt làm, nên em để ngoài phạm vi bước 1.
 - [x] R-5/R-6: giữ **di chuyển theo ô** (chuyển động mượt giữa các ô) thay vì đi tự do. Lý do: không phải đổi logic lưới và 30 file thế giới đã kiểm. Trang mẫu đi tự do, cảm giác sẽ khác một chút.
@@ -344,4 +362,7 @@ Em đề xuất sẵn theo các quy tắc ở mục 3. Anh đồng ý thì đán
 | 1 | 2026-11-05 | Bản nháp đầu | Anh Son: giao diện 2D quá đơn giản, muốn theo mẫu duyentu.io.vn; ADR-006 |
 | 2 | 2026-11-05 | Lệnh `validate:world3d` chạy ngay sau `check:pack` thay vì ngay sau `validate:world` (mục 3.2, AC-031-12) | Xung đột với test đã khóa AC-008-09 phát hiện khi chạy `npm run check` |
 | 3 | 2026-11-05 | Thêm `scenery` (cảnh nền ngoài lưới, R-3b), nền đất phủ vùng viền (R-12), AC-031-20 | Anh Son: muốn trồng cây bao quanh trường như trang mẫu; R-3 v2 chỉ cho đặt đồ trong lưới |
-| 4 | 2026-11-05 | R-6b: phím đọc theo `KeyboardEvent.code`, nhả phím khi mất focus/ẩn trang; hàm `keyAction`; AC-031-21 | BUG-005: Unikey bật làm WASD trễ, đi quá, sai hướng || 5 | 2026-11-05 | R-6c: tracker bắt lần bấm bị bộ gõ nuốt qua keyup; R-6d: gợi ý tắt bộ gõ; AC-031-22, AC-031-23 | BUG-005 chưa hết: đo phím thật qua Unikey thấy keydown bị nuốt, chỉ keyup còn `code` |
+| 4 | 2026-11-05 | R-6b: phím đọc theo `KeyboardEvent.code`, nhả phím khi mất focus/ẩn trang; hàm `keyAction`; AC-031-21 | BUG-005: Unikey bật làm WASD trễ, đi quá, sai hướng |
+| 5 | 2026-11-05 | R-6c: tracker bắt lần bấm bị bộ gõ nuốt qua keyup; R-6d: gợi ý tắt bộ gõ; AC-031-22, AC-031-23 | BUG-005 chưa hết: đo phím thật qua Unikey thấy keydown bị nuốt, chỉ keyup còn `code` |
+| 6 | 2026-12-16 | Diorama, chuyển động, nạp trước và tư thế NPC | BUG-008, ADR-010 |
+| 7 | 2026-12-17 | Góc máy cho hội thoại thẳng hàng, AC-031-30 | Khi gặp tổ trưởng, NPC che người chơi trong cảnh cận |

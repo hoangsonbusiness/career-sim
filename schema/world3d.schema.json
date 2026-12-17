@@ -36,6 +36,16 @@
         "required": ["lighting", "floor", "wall", "props"],
         "properties": {
           "lighting": { "enum": ["day", "evening", "indoor"] },
+          "return_lighting": { "const": "evening" },
+          "seating": {
+            "type": "object",
+            "required": ["model", "npcs"],
+            "additionalProperties": false,
+            "properties": {
+              "model": { "type": "string" },
+              "npcs": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+            }
+          },
           "floor": {
             "type": "object",
             "additionalProperties": false,
