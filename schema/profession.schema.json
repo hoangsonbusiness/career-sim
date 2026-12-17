@@ -146,6 +146,24 @@
         { "if": { "properties": { "type": { "const": "time_budget" } } }, "then": { "required": ["budget_min", "activities"], "properties": { "budget_min": { "type": "integer", "minimum": 30 }, "activities": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["label", "effect_per_30min"], "properties": { "label": { "type": "string" }, "effect_per_30min": { "$ref": "#/$defs/Effect" } } } } } } }
       ]
     },
+    "Line": { "type": "string", "pattern": "\\S" },
+    "Pair": {
+      "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/Line" }
+    },
+    "Page": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": { "$ref": "#/$defs/Line" },
+        "speaker": { "$ref": "#/$defs/Line" },
+        "paper": { "$ref": "#/$defs/Line" },
+        "crossed": { "$ref": "#/$defs/Line" },
+        "action": { "$ref": "#/$defs/Line" },
+        "choices": { "$ref": "#/$defs/Pair" },
+        "variants": { "$ref": "#/$defs/Pair" }
+      }
+    },
     "Segment": {
       "type": "object",
       "additionalProperties": false,
@@ -156,7 +174,8 @@
         "title": { "type": "string" },
         "narrative": { "type": "string", "description": "Hư cấu minh họa (R6)" },
         "basis": { "$ref": "#/$defs/Item", "description": "Fact có nguồn chứng minh công việc này có thật" },
-        "task": { "$ref": "#/$defs/Task" }
+        "task": { "$ref": "#/$defs/Task" },
+        "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Page" } }
       }
     },
     "DaySimulation": {
@@ -165,6 +184,7 @@
       "required": ["persona", "setting", "stats", "segments", "time_is_illustrative"],
       "properties": {
         "persona": { "type": "string", "description": "Nhân vật người chơi nhập vai" },
+        "episode": { "$ref": "#/$defs/Line" },
         "setting": { "type": "string" },
         "time_is_illustrative": { "const": true },
         "stats": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/$defs/Stat" } },

@@ -1,15 +1,15 @@
 ---
 id: SPEC-032
 title: Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu
-version: 1
+version: 2
 status: implemented
 features: [F1, F2, F3]   # PRD mục 11: cổng quy trình, áp cho mọi tính năng
 owns: [scripts/lib/lock.mjs, scripts/spec.mjs, scripts/trace.mjs, scripts/scope.mjs, specs/locks/**, specs/SPEC-014-story-mode.md, tests/spec-014/story.test.mjs, tests/tooling/bug-001.test.mjs, AGENTS.md, CLAUDE.md, README.md, specs/README.md]
 owner: anh Son
 created: 2026-11-08
-approved_hash: 6ccd7e3fe69cd6e6
+approved_hash: 650860107f016d8e
 approved_by: agent
-approved_at: 2026-11-08
+approved_at: 2026-12-17
 ---
 
 # SPEC-032 — Bỏ cơ chế khóa test
@@ -56,7 +56,7 @@ Vì vậy bỏ hẳn lớp khóa test; giữ nguyên hai cổng còn lại là *
 - **R-3**: `npm run complete` PHẢI chỉ kiểm 4 điều kiện ở bảng 3.2 và KHÔNG ĐƯỢC đọc hay ghi bất kỳ file nào ngoài `specs/SPEC-NNN-*.md`. *Lý do: `complete` không được là lệnh ghi dữ liệu quy trình.*
 - **R-4**: `npm run trace --check` PHẢI chỉ báo lỗi cho 4 nhóm: thiếu `approved_hash`, hash lệch, AC chưa có test, test trỏ tới AC không tồn tại. KHÔNG ĐƯỢC báo lỗi dựa trên hash của file test. *Lý do: đây chính là nguyên nhân 40 vi phạm giả.*
 - **R-5**: `npm run scope` PHẢI giữ nguyên cảnh báo khi commit chạm file thuộc `owns` của spec khác, và KHÔNG ĐƯỢC còn nhánh lỗi cứng dựa trên `specs/locks/`. Danh sách `INFRA` PHẢI bỏ mục `specs/locks/`. *Lý do: giữ cổng phạm vi, bỏ phần phụ thuộc lớp khóa.*
-- **R-6**: SPEC-014 PHẢI bỏ AC-014-11 (AC cuối) và tăng `version` lên 4; `tests/spec-014/story.test.mjs` PHẢI bỏ phần `verifyLock` theo AC đó. *Lý do: AC đó định nghĩa đúng cơ chế bị bỏ.*
+- **R-6**: SPEC-014 PHẢI bỏ tiêu chí kiểm khóa test từ phiên bản 4. Bảng AC PHẢI giữ mười mã gốc AC-014-01 đến AC-014-10, phiên bản 4 chỉ gồm mười mã đó. Từ phiên bản 5 các mã tiếp theo dùng cho tính năng mới. KHÔNG ĐƯỢC có tiêu chí kiểm khóa từ phiên bản 4. Lý do: giữ nguyên mục tiêu bỏ khóa khi phát triển trò chơi (ADR-012).
 - **R-7**: `tests/tooling/bug-001.test.mjs` PHẢI bỏ khẳng định có `specs/locks/SPEC-002.lock.json`, vẫn giữ khẳng định `status: implemented` và exit 0. *Lý do: giữ nguyên giá trị hồi quy của BUG-001 (chạy `complete` được trên Windows), bỏ phần phụ thuộc lớp khóa.*
 - **R-8**: `AGENTS.md`, `CLAUDE.md`, `README.md`, `specs/README.md` PHẢI không còn chuỗi `specs/locks`, `lock.json`, `khóa test`. *Lý do: tài liệu còn nhắc cơ chế đã xóa là lỗi D6.*
 - **R-9**: `AGENTS.md` PHẢI trỏ hook SessionStart tới `.codex/hooks.json` và `.claude/settings.json`, KHÔNG ĐƯỢC chứa `.Codex/` (sai hoa thường, không tồn tại trên Linux). Dòng phân vai PHẢI đọc `Agent (Claude Code, Codex): research, nội dung, engine.` và chỉ xuất hiện một lần. *Lý do: bản copy từ CLAUDE.md bị hỏng hai chỗ.*
@@ -100,7 +100,7 @@ Không có: spec này không chứa logic tính toán, chỉ bỏ một lớp fi
 | AC-032-07 | 4 file `AGENTS.md`, `CLAUDE.md`, `README.md`, `specs/README.md` | Tìm chuỗi `specs/locks`, `lock.json`, `khóa test` | 0 kết quả ở cả 4 file |
 | AC-032-08 | `AGENTS.md` | Tìm chuỗi | Có `.codex/hooks.json` và `.claude/settings.json`; không có `.Codex/`; `Agent (Claude Code, Codex): research, nội dung, engine.` xuất hiện đúng 1 lần |
 | AC-032-09 | `specs/README.md` | Đếm mục trong phần chống "sửa test cho xanh" | Đúng 2 mục; không chứa `Cần ANH SON` |
-| AC-032-10 | `specs/SPEC-014-story-mode.md` | Đọc frontmatter và mã AC | `version: 4`; không còn AC-014-11; 10 AC |
+| AC-032-10 | SPEC-014 | Đọc phiên bản và bảng AC | Phiên bản ≥ 4, đủ 10 mã gốc, v4 chỉ 10 mã, không có tiêu chí kiểm khóa |
 | AC-032-11 | `tests/spec-014/story.test.mjs` và `tests/tooling/bug-001.test.mjs` | Tìm chuỗi `verifyLock`, `lock.mjs`, `locks/` | 0 kết quả |
 | AC-032-12 | `specs/adr/ADR-007-bo-khoa-test.md` | Kiểm file | Tồn tại, chứa `## Bối cảnh`, `## Các phương án`, `## Lựa chọn`, `## Hệ quả` |
 
@@ -121,3 +121,4 @@ Giả định của agent (chế độ tự chủ):
 | Version | Ngày | Thay đổi | Lý do (BUG/ADR nếu có) |
 |---|---|---|---|
 | 1 | 2026-11-08 | Bản đầu: bỏ lớp khóa test, sửa 2 lỗi văn bản trong AGENTS.md | Anh Son yêu cầu bỏ `specs/locks`; 31/31 lock sinh trên Windows gây 40 vi phạm giả trên Linux (ADR-007) |
+| 2 | 2026-12-17 | Sửa AC-032-10 và test vốn buộc mọi phiên bản sau v4 phải giữ nguyên v4 và đúng 10 AC. Kiểm tiêu chí cấm khóa trên mọi dòng thay vì cấm số thứ tự đã tái sử dụng. | ADR-012, SPEC-014 v5 bổ sung 3 AC |

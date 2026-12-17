@@ -4,7 +4,7 @@
 
 | Spec | Ver | Trạng thái | Duyệt | Features | AC có test |
 |---|---|---|---|---|---|
-| [SPEC-001](SPEC-001-content-validation.md) Kiểm tra tự động nội dung nghề (schema + luật trích nguồn) | 1 | implemented | ✓ Son 2026-11-02 | [F2, F5] | 14/14 |
+| [SPEC-001](SPEC-001-content-validation.md) Kiểm tra tự động nội dung nghề (schema + luật trích nguồn) | 2 | implemented | ✓ agent 2026-12-17 | [F2, F5] | 16/16 |
 | [SPEC-002](SPEC-002-day-simulation-engine.md) Engine mô phỏng "một ngày làm việc" (lõi logic, không gồm render) | 2 | implemented | ✓ Son 2026-11-02 | [F3, F7] | 17/17 |
 | [SPEC-003](SPEC-003-app-shell.md) Khung app — Next.js static export, nạp nội dung nghề, sinh type từ schema | 1 | implemented | ✓ Son 2026-11-02 | [F1, F2, F3] | 16/16 |
 | [SPEC-004](SPEC-004-profession-profile.md) Trang hồ sơ nghề và trích dẫn nguồn | 1 | implemented | ✓ Son 2026-11-02 | [F2, F5] | 13/13 |
@@ -17,7 +17,7 @@
 | [SPEC-011](SPEC-011-ke-toan.md) Gói nghề Kế toán (nội dung + bản đồ văn phòng doanh nghiệp) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-012](SPEC-012-ky-su-xay-dung.md) Gói nghề Kỹ sư xây dựng (nội dung + bản đồ công trường) | 2 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-013](SPEC-013-nhan-vien-marketing.md) Gói nghề Nhân viên Marketing (nội dung + bản đồ agency) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-014](SPEC-014-story-mode.md) Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề | 4 | implemented | ✓ agent 2026-11-08 | [F3] | 10/10 |
+| [SPEC-014](SPEC-014-story-mode.md) Kể chuyện và nhập vai có lựa chọn, không chấm điểm | 5 | implemented | ✓ agent 2026-12-17 | [F3] | 13/13 |
 | [SPEC-015](SPEC-015-duoc-si.md) Gói nghề Dược sĩ nhà thuốc (nội dung + bản đồ nhà thuốc) | 3 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-016](SPEC-016-luat-su.md) Gói nghề Luật sư (nội dung + bản đồ văn phòng luật) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-017](SPEC-017-thiet-ke-do-hoa.md) Gói nghề Nhà thiết kế đồ họa (nội dung + bản đồ studio) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
@@ -35,7 +35,7 @@
 | [SPEC-029](SPEC-029-chuyen-vien-phan-tich-du-lieu.md) Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 7 | implemented | ✓ agent 2026-12-17 | [F3] | 30/30 |
-| [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 12/12 |
+| [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 2 | implemented | ✓ agent 2026-12-17 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
 | [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
 | [SPEC-035](SPEC-035-harness-do-fps.md) Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
@@ -60,6 +60,8 @@
 | AC-001-12 | tests/spec-001/validate.test.mjs — "AC-001-12 effect dùng stat chưa khai báo" |
 | AC-001-13 | tests/spec-001/validate.test.mjs — "AC-001-13 nguồn mồ côi → chỉ cảnh báo, exit 0" |
 | AC-001-14 | tests/spec-001/validate.test.mjs — "AC-001-14 segment basis là advice → R6" |
+| AC-001-15 | tests/spec-001/episode.test.mjs — "AC-001-15 schema trang có cặp lựa chọn, hệ quả và lời kể" |
+| AC-001-16 | tests/spec-001/episode.test.mjs — "AC-001-16 không nhận tập thiếu nguồn, thiếu trang hay lựa ch" |
 
 ## SPEC-002 — Engine mô phỏng "một ngày làm việc" (lõi logic, không gồm render)
 
@@ -255,7 +257,7 @@
 | AC-013-06 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-06 phần 6 chia đúng 180 phút bằng time_budget" |
 | AC-013-07 | tests/spec-013/nhan-vien-marketing.test.mjs — "AC-013-07 bản build có trang hồ sơ và trang màn chơi" |
 
-## SPEC-014 — Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề
+## SPEC-014 — Kể chuyện và nhập vai có lựa chọn, không chấm điểm
 
 | AC | Test |
 |---|---|
@@ -269,6 +271,9 @@
 | AC-014-08 | tests/spec-014/story.test.mjs — "AC-014-08 GamePlayer không còn chữ chấm đúng/sai" |
 | AC-014-09 | tests/spec-014/story.test.mjs — "AC-014-09 GamePlayer có thẻ Ngoài đời thật và màn kết mới" |
 | AC-014-10 | tests/spec-014/story.test.mjs — "AC-014-10 trang một ngày của mọi nghề có bản đồ có nút bắt đ" |
+| AC-014-11 | tests/spec-014/episode.test.mjs — "AC-014-11 chuyển trang thuần, không vượt lựa chọn, ghi nhớ n" |
+| AC-014-12 | tests/spec-014/episode.test.mjs — "AC-014-12 GamePlayer giới thiệu tập, giữ nguồn, khóa phím tắ" |
+| AC-014-13 | tests/spec-014/episode.test.mjs — "AC-014-13 Câu em gạch đi có hai lộ trình qua đủ bảy cảnh" |
 
 ## SPEC-015 — Gói nghề Dược sĩ nhà thuốc (nội dung + bản đồ nhà thuốc)
 
@@ -512,7 +517,7 @@
 | AC-032-07 | tests/spec-032/bo-khoa.test.mjs — "AC-032-07 tài liệu không còn nhắc cơ chế khóa" |
 | AC-032-08 | tests/spec-032/bo-khoa.test.mjs — "AC-032-08 AGENTS.md trỏ đúng hook và dòng phân vai không lặp" |
 | AC-032-09 | tests/spec-032/bo-khoa.test.mjs — "AC-032-09 specs/README.md mô tả đúng 2 lớp và không nhắc mục" |
-| AC-032-10 | tests/spec-032/bo-khoa.test.mjs — "AC-032-10 SPEC-014 lên v4 và bỏ AC-014-11" |
+| AC-032-10 | tests/spec-032/bo-khoa.test.mjs — "AC-032-10 SPEC-014 từ v4 giữ mười AC gốc và không khôi phục " |
 | AC-032-11 | tests/spec-032/bo-khoa.test.mjs — "AC-032-11 test cũ không còn import hay kiểm tra lock" |
 | AC-032-12 | tests/spec-032/bo-khoa.test.mjs — "AC-032-12 ADR-007 ghi đủ bối cảnh, phương án, lựa chọn, hệ q" |
 

@@ -11,6 +11,8 @@ Quy ước:
 
 ### SIM · F3 · Chuẩn hình ảnh 3D
 
+[ADR-012](adr/ADR-012-nhap-vai-theo-kich-ban.md) bổ sung hướng nhập vai theo kịch bản trong SPEC-014. Tập Giáo viên THPT dùng chung luồng cho 2D và 3D. Mốc tích hợp hình ảnh 11A2 vẫn tính riêng.
+
 [ADR-011](adr/ADR-011-chuan-3d-11a2.md) ghi quyết định ngày 17/12/2026. Khi tiếp tục SIM, lấy [lớp 11A2](research/2026-12-17-lop-11a2/README.md) làm mẫu. Đối chiếu SPEC-031 v7 trước khi cập nhật hành vi camera và di chuyển. Giữ luồng kể chuyện SPEC-014, tự đi tới nhiệm vụ SPEC-037 và dự phòng 2D. Mốc tiếp theo của 3D là chơi trọn bảy phân đoạn Giáo viên THPT theo hướng mới.
 
 | Mã | Hạng mục | Feature | Ưu tiên | Phụ thuộc | Spec |

@@ -36,7 +36,7 @@ export default async function DayPage({ params }: { params: Promise<{ id: string
     <main className="space-y-6">
       <h1 className="text-2xl font-bold">Một ngày làm {p.name}</h1>
       {world
-        ? <GamePlayer professionId={p.id} name={p.name} sim={sim} world={world} world3d={world3d} credits3d={credits3d} citations={citations} />
+        ? <GamePlayer professionId={p.id} name={p.name} sim={p.day_simulation} world={world} world3d={world3d} credits3d={credits3d} citations={citations} />
         : <DayPlayer professionId={p.id} sim={sim} citations={citations} />}
     </main>
   );

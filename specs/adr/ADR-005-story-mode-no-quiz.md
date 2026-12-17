@@ -1,5 +1,7 @@
 # ADR-005 — Bỏ quiz, game một ngày chỉ còn "xem và nghe kể"
 
+> Ngày 17/12/2026, [ADR-012](ADR-012-nhap-vai-theo-kich-ban.md) bổ sung lựa chọn có hệ quả cho nghề có kịch bản. Vẫn giữ nguyên nguyên tắc bỏ quiz và điểm số.
+
 - Ngày: 2026-11-03
 - Liên quan: SPEC-014. Thay một phần SPEC-006 (mode `task`/`result`, HUD chỉ số); SPEC-007 không còn được dùng.
 

@@ -9,15 +9,17 @@ import { createStory, reduce, type StoryAction, type StoryState } from "./story"
 import type { WorldData } from "./types";
 import type { World3D } from "../game3d/types";
 import { chooseRenderer } from "../game3d/layout";
+import type { DaySimulation, Item, Segment } from "../types/profession";
+import { advancePage, type PageAction, type PageState } from "./episode";
 
-type Confidence = "verified" | "single_source" | "needs_verification";
+type Confidence = NonNullable<Item["confidence"]>;
 
 /** Phần của file nghề mà game cần (R-6: không đọc `task`). */
-export interface StorySimulation {
-  persona: string;
-  segments: { id: string; time: string; title: string; narrative: string; basis: { text: string; confidence?: Confidence } }[];
-  reflection_questions?: string[];
-}
+export type StorySimulation = Pick<DaySimulation, "persona" | "episode" | "reflection_questions"> & {
+  segments: (Pick<Segment, "id" | "time" | "title" | "narrative" | "pages"> & {
+    basis: Pick<Item, "text" | "confidence">;
+  })[];
+};
 
 interface Props {
   professionId: string;
@@ -72,6 +74,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   const storyRef = useRef<StoryState>(createStory(sim.segments.length, (sim.reflection_questions ?? []).length));
 
   const [story, setStory] = useState<StoryState>(storyRef.current);
+  const [cursor, setCursor] = useState<PageState>({ page: 0, choice: null });
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [renderer, setRenderer] = useState<"three" | "phaser" | null>(null);
@@ -90,6 +93,8 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   const mode = story.mode;
   const seg = mode === "walk" || mode === "scene" ? sim.segments[story.index] : null;
   const ws = seg ? world.segments[seg.id] : null;
+  const pages = seg?.pages;
+  const page = pages?.[cursor.page];
 
   const enterSegment = useCallback(async (s: StoryState) => {
     const w = world.segments[sim.segments[s.index].id];
@@ -141,11 +146,19 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   useEffect(() => () => game.current?.destroy(), []);
 
   /** R-7, R-10 */
-  const next = useCallback(async () => {
+  const next = useCallback(async (action: PageAction = "next") => {
+    if (storyRef.current.mode === "scene" && pages) {
+      const move = advancePage(pages, cursor, action);
+      if (move) {
+        setCursor(move);
+        return;
+      }
+      setCursor({ page: 0, choice: action === "next" ? cursor.choice : action });
+    }
     const s = dispatch("continue");
     game.current?.focusOn(null);
     if (s.mode === "walk") await enterSegment(s);
-  }, [dispatch, enterSegment]);
+  }, [cursor, dispatch, enterSegment, pages]);
 
   useEffect(() => {
     if (mode !== "walk" || imeOn) return;
@@ -156,17 +169,18 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
 
   // R-7: phím Space/Enter/E cũng là "Tiếp tục" khi đang xem cảnh.
   useEffect(() => {
-    if (mode !== "scene") return;
+    if (mode !== "scene" || page?.choices) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.defaultPrevented || e.target instanceof Element && e.target.closest("a,summary,button")) return;
       if (e.key === " " || e.key === "Enter" || e.key.toLowerCase() === "e") { e.preventDefault(); void next(); }
     };
     // Bỏ qua phím vừa dùng để tương tác mở cảnh.
     const t = setTimeout(() => window.addEventListener("keydown", onKey), 200);
     return () => { clearTimeout(t); window.removeEventListener("keydown", onKey); };
-  }, [mode, next]);
+  }, [mode, next, page]);
 
   const questions = sim.reflection_questions ?? [];
-  const anchor = useAnchor(game.current, ws?.npc ?? null, mode === "scene");
+  const anchor = useAnchor(game.current, ws?.npc ?? null, mode === "scene" && !page);
   const conf = seg?.basis.confidence ? CONFIDENCE[seg.basis.confidence] : null;
 
   return (
@@ -175,8 +189,12 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
 
       {mode === "intro" && (
         <div className="absolute inset-0 flex items-center justify-center p-4">
-          <div className={`${frame} max-w-md space-y-3 p-5 text-center`}>
-            <p className="">{sim.persona.split(/[—.]/)[0].trim()}</p>
+          <div className={`${frame} max-h-full max-w-md space-y-3 overflow-auto p-5 text-center`}>
+            {sim.episode ? <>
+              <h2 className="text-2xl font-bold text-[var(--hud-accent)]">{sim.episode}</h2>
+              <p>{sim.persona}</p>
+              <p className="text-sm hud-muted">Câu chuyện hư cấu · Giờ giấc chỉ để minh họa</p>
+            </> : <p>{sim.persona.split(/[—.]/)[0].trim()}</p>}
             <button className={primary} onClick={start} disabled={loading}>Bắt đầu ngày làm việc</button>
             {loading && <p className="text-sm hud-muted">Đang mở bản đồ…</p>}
             {loadError && <p className="text-sm text-red-300">Không tải được game. Thử lại</p>}
@@ -226,20 +244,36 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
       {/* Cảnh (R-4, R-5, R-6) */}
       {mode === "scene" && seg && (
         <>
-          <div
+          {!page && <div
             className="pointer-events-none absolute z-10 w-[min(22rem,80%)] -translate-x-1/2 -translate-y-full"
             style={anchor ? { left: anchor.x, top: anchor.y - 8 } : { left: "50%", top: "40%" }}
           >
             <div className={`${frame} px-3 py-2 text-sm`}>{seg.narrative}</div>
-          </div>
-          <div className="absolute bottom-2 left-2 right-2 z-20 flex justify-center">
-            <div className={`${frame} w-full max-w-xl space-y-2 p-3`}>
+          </div>}
+          <div className="absolute inset-x-2 bottom-2 z-20 flex max-h-[calc(100%-3rem)] justify-center">
+            <div key={cursor.page} className={`${frame} w-full max-w-xl space-y-2 overflow-y-auto p-3`}>
+              {page && <section aria-live="polite" className="space-y-2 border-b border-[var(--hud-border)] pb-3">
+                <p className="text-sm font-bold text-[var(--hud-accent)]">{page.speaker ?? seg.title}</p>
+                {(page.paper || page.crossed) && (
+                  <blockquote className="rounded-sm border-l-4 border-amber-600 bg-amber-50 px-4 py-2 text-base whitespace-pre-line text-slate-900">
+                    {page.paper}
+                    {page.crossed && <span className="block"><s>{page.crossed}</s></span>}
+                  </blockquote>
+                )}
+                <p>{page.text}{page.variants && cursor.choice !== null && <> {page.variants[cursor.choice]}</>}</p>
+                {page.choices && page.choices.map((line, i) => (
+                  <button type="button" key={line} onClick={() => void next(i === 0 ? 0 : 1)}
+                    className="block w-full cursor-pointer rounded-md border border-[var(--hud-border)] bg-amber-50 p-3 text-left text-sm text-red-950 italic hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2">
+                    {line}
+                  </button>
+                ))}
+              </section>}
               <p className="text-xs font-bold uppercase tracking-wide hud-muted">Ngoài đời thật · {seg.title}</p>
               <p className="text-sm">{seg.basis.text}</p>
               <div className="flex flex-wrap items-center gap-2">
                 {conf && <span className={`rounded px-1.5 text-xs ${conf.cls}`}>{conf.label}</span>}
-                {(citations[seg.id] ?? []).map((c, k) => <Citation key={k} c={c} />)}
-                <button className={`${primary} ml-auto`} onClick={() => void next()}>Tiếp tục</button>
+                {(citations[seg.id] ?? []).map((c) => <span key={c.id} className="min-w-0 text-slate-900"><Citation c={c} /></span>)}
+                {!page?.choices && <button className={`${primary} ml-auto`} onClick={() => void next()}>{page?.action ?? "Tiếp tục"}</button>}
               </div>
             </div>
           </div>
@@ -252,7 +286,10 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
           <div className={`${frame} max-w-md space-y-3 p-5`}>
             <p className="text-sm font-bold">Nhìn lại một ngày</p>
             <p className="text-lg">💭 {questions[story.question]}</p>
-            <div className="flex justify-end">
+            <div className="flex justify-end gap-4">
+              {sim.episode && <button className="underline" onClick={() => {
+                for (let i = story.question; i < questions.length; i++) dispatch("continue");
+              }}>Bỏ qua</button>}
               <button className={primary} onClick={() => void next()}>Tiếp</button>
             </div>
           </div>

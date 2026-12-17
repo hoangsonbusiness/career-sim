@@ -80,6 +80,32 @@ for (const file of files) {
   for (const [i, seg] of (data.day_simulation?.segments ?? []).entries()) {
     if (seg.basis?.kind !== "fact") errors.push(`segments[${i}].basis phải là fact (R6)`);
   }
+  // SPEC-001 R-6..8. Schema kiểm từng trang, ở đây kiểm quan hệ giữa các cảnh.
+  const sim = data.day_simulation;
+  if (sim?.episode !== undefined || sim?.segments?.some(s => s.pages !== undefined)) {
+    const invalid = msg => errors.push(`INVALID_EPISODE: ${msg}`);
+    if (!sim.episode) invalid("thiếu tên tập");
+    let decision;
+    let consequence = false;
+    for (const [i, s] of sim.segments.entries()) {
+      if (!s.basis?.source_ids?.length) invalid(`${s.id} thiếu nguồn`);
+      if (!Array.isArray(s.pages) || !s.pages.length) {
+        invalid(`${s.id} thiếu trang`);
+        continue;
+      }
+      for (const page of s.pages) {
+        if (page?.choices) {
+          if (decision !== undefined || page.action) invalid(`${s.id} thừa lựa chọn hoặc nút tiếp`);
+          decision = i;
+        }
+        if (page?.variants) {
+          if (decision === undefined || i <= decision) invalid(`${s.id} phải có lựa chọn ở cảnh trước`);
+          consequence = true;
+        }
+      }
+    }
+    if (decision === undefined || !consequence) invalid("cần lựa chọn và hệ quả");
+  }
   // downsides tối thiểu 3 fact
   if ((data.downsides ?? []).filter((d) => d.kind === "fact").length < 3) errors.push("downsides cần ≥3 fact (R7)");
 

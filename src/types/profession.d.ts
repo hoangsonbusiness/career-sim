@@ -31,6 +31,7 @@ export type ItemList2 = Item[];
  */
 export type ItemList3 = Item[];
 export type ItemList4 = Item[];
+export type Line = string;
 /**
  * Fact có nguồn chứng minh công việc này có thật
  */
@@ -53,6 +54,11 @@ export type Task = {
   prompt: string;
   duration_sec?: number;
 };
+/**
+ * @minItems 2
+ * @maxItems 2
+ */
+export type Pair = [Line, Line];
 /**
  * @minItems 3
  */
@@ -143,6 +149,7 @@ export interface DaySimulation {
    * Nhân vật người chơi nhập vai
    */
   persona: string;
+  episode?: Line;
   setting: string;
   time_is_illustrative: true;
   /**
@@ -171,6 +178,19 @@ export interface Segment {
   narrative: string;
   basis: Item1;
   task: Task;
+  /**
+   * @minItems 1
+   */
+  pages?: [Page, ...Page[]];
+}
+export interface Page {
+  text: Line;
+  speaker?: Line;
+  paper?: Line;
+  crossed?: Line;
+  action?: Line;
+  choices?: Pair;
+  variants?: Pair;
 }
 export interface CareerLadder {
   /**

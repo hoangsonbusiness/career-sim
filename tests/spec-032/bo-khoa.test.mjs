@@ -113,12 +113,15 @@ test("AC-032-09 specs/README.md mô tả đúng 2 lớp và không nhắc mục 
   assert.equal(t.includes("Cần ANH SON"), false);
 });
 
-test("AC-032-10 SPEC-014 lên v4 và bỏ AC-014-11", () => {
+test("AC-032-10 SPEC-014 từ v4 giữ mười AC gốc và không khôi phục khóa", () => {
   const t = read("specs/SPEC-014-story-mode.md");
-  assert.match(t, /^version: 4$/m);
-  assert.equal(t.includes("| AC-014-11 |"), false, "không được còn dòng AC-014-11 trong bảng AC");
-  const acs = [...t.matchAll(/^\| (AC-014-\d{2}) /gm)].map((m) => m[1]);
-  assert.equal(acs.length, 10, acs.join(","));
+  const version = Number(t.match(/^version: (\d+)$/m)?.[1]);
+  assert.ok(version >= 4);
+  const rows = [...t.matchAll(/^\| (AC-014-\d{2}) .*/gm)];
+  const original = Array.from({length: 10}, (_, i) => "AC-014-" + String(i + 1).padStart(2, "0"));
+  assert.deepEqual(rows.slice(0, 10).map(r => r[1]), original);
+  if (version === 4) assert.equal(rows.length, 10);
+  for (const [row] of rows) assert.doesNotMatch(row, /verifyLock|lock\.mjs|locks\/|khóa test|hash test|test đã khóa/i);
 });
 
 test("AC-032-11 test cũ không còn import hay kiểm tra lock", () => {

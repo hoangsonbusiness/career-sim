@@ -42,7 +42,7 @@ Dùng chung schema, nhưng có thể bỏ trống `day_simulation`. Giao diện 
 |---|---|---|---|
 | F1 | Danh mục nghề | Lưới thẻ nghề, lọc theo nhóm ngành và nhóm Holland, tìm kiếm | P0 |
 | F2 | Trang hồ sơ nghề | Tóm tắt, yêu cầu 3 chặng, điều kiện làm việc, thu nhập, mặt khó, nguồn trích dẫn | P0 |
-| F3 | Mô phỏng một ngày | Đi tới điểm làm việc, xem lời kể và đọc thẻ “Ngoài đời thật” có nguồn. Chuẩn hình ảnh 3D theo ADR-011 | P0 |
+| F3 | Mô phỏng một ngày | Nhập vai theo kịch bản, lựa chọn có hệ quả, thẻ “Ngoài đời thật” có nguồn. Chuẩn hình ảnh 3D theo ADR-011 | P0 |
 | F4 | Lộ trình thăng tiến | Cây/đồ thị các nấc, bấm vào từng nấc để xem điều kiện (có nguồn) | P0 |
 | F5 | Hiển thị nguồn | Mỗi dữ kiện có icon nguồn → popover: tên văn bản, đơn vị ban hành, link, độ tin cậy | P0 |
 | F6 | Trắc nghiệm Holland + gợi ý | Khoảng 30 câu, kết hợp tín hiệu khi chơi (thời gian, số lần chơi lại, mức hài lòng) | P1 |
@@ -55,7 +55,7 @@ Dùng chung schema, nhưng có thể bỏ trống `day_simulation`. Giao diện 
 
 ### 6.1 Màn chơi F3
 
-Theo [SPEC-014](specs/SPEC-014-story-mode.md), người chơi đi đến điểm làm việc, xem lời kể và thẻ nguồn rồi tiếp tục sang phân đoạn sau. Có thể bấm dòng nhiệm vụ để tự đi tới nơi.
+Anh Son duyệt [hướng nhập vai theo kịch bản](specs/adr/ADR-012-nhap-vai-theo-kich-ban.md) ngày 17/12/2026. Người chơi đi đến điểm làm việc hoặc bấm dòng nhiệm vụ để tự đi. Trong tập [Câu em gạch đi](specs/research/2026-12-17-kich-ban-nghe/giao-vien.md), người chơi vào vai cô Minh, chọn lời phê cho Linh rồi thấy hệ quả qua cuộc gọi và việc chuẩn bị buổi tối. Không có đáp án đúng sai hay chấm điểm. Mỗi cảnh có thẻ nguồn. Các nghề chưa có kịch bản tiếp tục kể tuyến tính theo [SPEC-014](specs/SPEC-014-story-mode.md).
 
 ### 6.2 Hướng 3D đã duyệt ngày 17/12/2026
 
@@ -92,6 +92,8 @@ Chỉ số hiển thị khai báo theo nghề (`stats`), ví dụ với giáo vi
 - Deploy: Vercel.
 
 ## 8. Quy trình nội dung (research → review → publish)
+
+Với kịch bản mới, bắt đầu từ công việc có căn cứ, viết một tình huống và hệ quả để thử trước. Nghiên cứu hồ sơ song song. Thiếu nguồn cho một hành động thì đổi cảnh hoặc giữ ở bản thảo. Khi phát hành vẫn kiểm chứng toàn bộ hồ sơ theo quy trình dưới đây.
 
 1. **Research** (Claude Code): theo quy tắc trong `CLAUDE.md`, xuất JSON có `sources[]`.
 2. **Kiểm tra máy** (Codex + `validate.mjs`): schema hợp lệ; mỗi `fact` có nguồn; mỗi nguồn pháp luật có ngày hiệu lực; không có nguồn mồ côi.

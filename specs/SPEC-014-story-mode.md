@@ -1,18 +1,18 @@
 ---
 id: SPEC-014
-title: Chế độ "xem và nghe kể" — bỏ quiz khỏi game một ngày làm nghề
-version: 4
+title: Kể chuyện và nhập vai có lựa chọn, không chấm điểm
+version: 5
 status: implemented
 features: [F3]
-owns: [src/game/story.ts, src/game/GamePlayer.tsx, src/game/scene.ts, src/game/types.ts]
+owns: [src/game/story.ts, src/game/GamePlayer.tsx, src/game/scene.ts, src/game/types.ts, src/game/episode.ts, content/professions/giao-vien-thpt.json]
 owner: anh Son
 created: 2026-11-03
-approved_hash: eecc76708e52fc1d
+approved_hash: cc639f535db21c95
 approved_by: agent
-approved_at: 2026-11-08
+approved_at: 2026-12-17
 ---
 
-# SPEC-014 — Chế độ "xem và nghe kể"
+# SPEC-014 — Kể chuyện và nhập vai có lựa chọn
 
 > Viết theo specs/STANDARD.md. Mục 2–4 là phần quy phạm.
 
@@ -31,8 +31,9 @@ Những gì đổi (thay cho các quy tắc đã duyệt, cần anh duyệt lạ
 - SPEC-007: game không dùng hoạt cảnh mini-game nữa.
 
 ## 2. Phạm vi
+- V5 bổ sung cảnh nhiều trang cho tập theo SPEC-001 R-6..8 và tập mẫu Giáo viên THPT.
 - Trong phạm vi: module thuần `src/game/story.ts` (vòng đi → cảnh → suy ngẫm → xong); mode `scene` và thẻ "Ngoài đời thật" trong `GamePlayer`; HUD và màn `done` mới; gỡ việc gọi engine, mini-game và chỉ số khỏi game; áp dụng cho mọi gói sâu (mọi nghề có bản đồ trong `content/worlds/`).
-- Ngoài phạm vi: sửa engine SPEC-002, controller SPEC-005 và trang biểu mẫu SPEC-005; xóa trường `task` khỏi schema và nội dung; xóa mã `src/game/minigames/**` (các test khóa của SPEC-007 vẫn import `layout.ts`); sửa `check:pack` (SPEC-008); viết lời kể mới cho nghề; âm thanh.
+- Ngoài phạm vi: sửa engine SPEC-002, controller SPEC-005 và trang biểu mẫu SPEC-005; xóa trường `task` khỏi schema và nội dung; xóa mã `src/game/minigames/**` (các test khóa của SPEC-007 vẫn import `layout.ts`); sửa `check:pack` (SPEC-008); âm thanh.
 
 ## 3. Thiết kế
 
@@ -93,6 +94,21 @@ export function reduce(s: StoryState, a: StoryAction): StoryState;           // 
 - R-11. Mọi gói sâu trong `content/worlds/` PHẢI chơi được trọn ngày bằng `story.ts` + `grid.ts`. Với mỗi segment: đi theo `findPath` tới `standSpots[0]` có đường, quay mặt vào, `interact`, rồi `continue`. Chạy hết ngày PHẢI kết thúc ở `done` với `seen = [0..total-1]`.
 - R-12. Sau khi SPEC-014 được duyệt, SPEC-006 PHẢI lên v2 (mode và màn hình ghi trỏ sang SPEC-014) và SPEC-007 PHẢI chuyển sang `deprecated`. Trước đó, SPEC-007 lên v2: AC-007-09 kiểm hoạt cảnh trong mã nguồn thay vì bản build, vì game không còn đóng gói mini-game. Hai việc này do anh Son duyệt, agent không tự sửa phần quy phạm của hai spec đó trước khi được duyệt.
 
+**Tập nhập vai theo ADR-012**
+
+- R-13. Khi có episode, GamePlayer PHẢI giới thiệu tên tập, vai và nhãn hư cấu, giờ minh họa. Trong scene PHẢI thay bong bóng R-4 bằng trang hiện tại, hiện text, speaker, paper, crossed dạng gạch ngang nếu có, thêm variants[choice] khi có. PHẢI giữ thẻ R-5 và nguồn, thay nút tiếp bằng action nếu có hoặc hai nút lời phê khi có choices. Khung PHẢI cuộn được để đọc trên màn hình hẹp. Không có episode PHẢI giữ R-4..7 cũ.
+- R-14. PHẢI dùng hàm thuần `advancePage(pages: Page[], state: { page: number, choice: 0 | 1 | null }, action: "next" | 0 | 1): { page: number, choice: 0 | 1 | null } | null` với Page sinh theo SPEC-001. Bắt đầu trang 0, choice null. Chỉ kết quả null mới kết thúc cảnh theo R-7. Chọn nhánh PHẢI giữ trong lượt chơi qua các cảnh và xóa khi mở lại trang web để thử nhánh khác. Không lưu hay tính điểm.
+- R-15. Trang chọn KHÔNG ĐƯỢC tiến bằng phím tắt hay tự chọn. Nút gốc PHẢI dùng được qua bàn phím. PHẢI bỏ qua sự kiện giữ phím và tránh chiếm phím của liên kết, nút nguồn để người chơi đọc theo nhịp riêng.
+- R-16. Tập mẫu PHẢI mang tên “Câu em gạch đi”, có bảy cảnh theo bản duyệt, chọn lời phê ở cảnh 5, biến thể hội thoại mẹ Linh ở cảnh 6 và chuẩn bị tiết sau ở cảnh 7. Mỗi cảnh PHẢI có thẻ sát nhiệm vụ. Kết thúc PHẢI có ba câu suy ngẫm và cho phép bỏ qua bằng nút “Bỏ qua” để giữ quyền tự quyết.
+
+| Trang | Thao tác | Kết quả |
+|---|---|---|
+| Có choices, chưa chọn | 0 hoặc 1 | Ghi choice và tăng page nếu còn trang, cuối cảnh trả null để UI lưu choice từ thao tác và chuyển cảnh |
+| Trang thường | next | Trang sau cùng choice, cuối cảnh trả null |
+| Ngoài miền, trang trống, sai thao tác, chọn lại | Mọi trường hợp khác | Trả chính state, không ném lỗi |
+
+Với trang chọn cuối cảnh, UI PHẢI ghi lại lựa chọn khi chuyển cảnh. Khi chuyển cảnh KHÔNG ĐƯỢC giữ số trang cũ.
+
 ### 3.4 Bảng chuyển trạng thái (`reduce`)
 
 | Mode | `start` | `interact` | `continue` |
@@ -128,12 +144,17 @@ export function reduce(s: StoryState, a: StoryAction): StoryState;           // 
 | AC-014-08 | Mã nguồn `src/game/GamePlayer.tsx` | Tìm chuỗi `Chính xác`, `Chưa đúng`, `Làm lại`, `❤️`, `💧` | Không có kết quả nào |
 | AC-014-09 | `src/game/GamePlayer.tsx` | Tìm chuỗi | Có `Ngoài đời thật`, `Đã kiểm chứng`, `Một nguồn`, `Cần kiểm chứng thêm`, `Hết một ngày làm`, `Về hồ sơ nghề`, `Kenney.nl (CC0)` |
 | AC-014-10 | Bản build, trang `/nghe/<id>/mot-ngay/` của mọi nghề có file trong `content/worlds/` (≥ 6) | Đọc HTML | Với từng nghề: có nút "Bắt đầu ngày làm việc"; không `<script src>` nào chứa mã Phaser (giữ AC-006-11) |
+| AC-014-11 | Trang theo bảng R-14 | Thử next, 0, 1, chỉ số sai và trang cuối | Trả đúng page, choice hoặc null theo từng dòng, không sửa đầu vào |
+| AC-014-12 | GamePlayer có tập | Kiểm tra hiển thị và thao tác | Có nhãn hư cấu, giấy, gạch ngang, 2 nút khi chọn, nguồn, bỏ qua và chặn phím R-15 |
+| AC-014-13 | Tập Câu em gạch đi | Đi hết cả hai đường | 7 cảnh, chọn ở cảnh 5, lời của mẹ và việc tối khác nhau ở 6, 7, ba câu cuối |
 
 ## 5. Ghi chú kiểm thử
 - `node:test`. `story.ts` là test thuần, không mock. AC-014-06 dùng lại `tests/lib/play-day.mjs` nếu hợp, nếu không thì viết helper mới trong `tests/spec-014/` (không sửa file của spec khác).
 - AC-014-07..09 là test tĩnh trên mã nguồn. Phần hiển thị cảnh (bong bóng, thẻ, đổi bản đồ) em chơi thử trọn ngày ít nhất 2 nghề trên preview, chụp màn hình và ghi vào commit.
 
 ## 6. Câu hỏi mở
+Giả định của agent — giữ dữ liệu cũ cho gói tuyến tính và dùng chung lựa chọn cho hai cách hiển thị.
+
 Em đã chốt theo đề xuất dưới đây. Anh đồng ý thì đánh `[x]`, không đồng ý thì sửa quy tắc tương ứng ở mục 3.
 - [x] Bỏ hẳn chỉ số (Năng lượng, Áp lực…) khỏi game (R-8, R-9), vì không còn việc nào làm thay đổi chỉ số.
 - [x] Trường `task` tạm giữ trong nội dung và schema, game chỉ bỏ qua. Việc dọn `task` khỏi schema, 6 file nghề và `check:pack` (SPEC-001, SPEC-008 R-2/R-3/R-9) để sang spec sau. *Lý do: tách nhỏ thay đổi, không phải mở khóa test của 7 spec cùng lúc.*
@@ -147,3 +168,4 @@ Em đã chốt theo đề xuất dưới đây. Anh đồng ý thì đánh `[x]`
 | 2 | 2026-11-03 | AC-014-11 bỏ SPEC-007 khỏi danh sách khóa phải giữ nguyên; R-12 thêm bước SPEC-007 v2 | Khi implement, test khóa AC-007-09 (bắt mini-game có trong bản build) mâu thuẫn với R-2; v1 bỏ sót (D6) |
 | 3 | 2026-11-04 | AC-014-10: kiểm mọi nghề có bản đồ (≥ 6) thay vì đúng 6 nghề; mục 2 bỏ con số 6 | Thêm gói nghề mới (SPEC-015) làm test khóa AC-014-10 đỏ dù hành vi vẫn đúng; AC v2 đếm cứng số nghề (D6) |
 | 4 | 2026-11-08 | Bỏ AC-014-11 (kiểm hash test đã khóa); còn 10 AC | SPEC-032 bỏ hẳn cơ chế khóa test — AC này định nghĩa đúng cơ chế đó (ADR-007) |
+| 5 | 2026-12-17 | Bổ sung tập Câu em gạch đi và lựa chọn không điểm | ADR-012 |

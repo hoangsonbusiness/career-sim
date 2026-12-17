@@ -1,0 +1,99 @@
+<div id="doc-thu-11a2" lang="vi">
+  <style>
+    #doc-thu-11a2{color-scheme:light dark;--ink:light-dark(#18302e,#eef6ef);--page:light-dark(#f6f3e9,#1c2527);--pen:light-dark(#a33e25,#ffb799);--board:light-dark(#164c45,#93d4bf);--lines:light-dark(#cfd8ce,#394748);--blueink:light-dark(#233f78,#aecafa);--quiet:light-dark(#536360,#b7c6c3);font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--page);border:1px solid var(--lines);border-radius:17px;overflow:hidden}
+    #doc-thu-11a2 *{box-sizing:border-box}
+    #doc-thu-11a2 header{background:var(--board);color:var(--page);padding:19px clamp(16px,4%,32px)}
+    #doc-thu-11a2 h2{font:600 27px/1.25 Georgia,serif;margin:5px 0 0;color:inherit}
+    #doc-thu-11a2 .cap{font:600 12px/1.5 system-ui;letter-spacing:.07em;text-transform:uppercase;padding-right:62px}
+    #doc-thu-11a2 .work{padding:20px clamp(15px,4%,32px)}
+    #doc-thu-11a2 .place{font-weight:650;color:var(--board);margin-bottom:9px;font-size:14px}
+    #doc-thu-11a2 p{margin:9px 0}
+    #doc-thu-11a2 .paper{margin:16px 0;padding:14px 14px 14px 24px;position:relative;background:repeating-linear-gradient(transparent 0 29px,var(--lines) 29px 30px) 0 10px,light-dark(#fffcf5,#222e30);box-shadow:0 2px 6px #0001;font:18px/30px Georgia,serif;color:var(--blueink);border:1px solid var(--lines)}
+    #doc-thu-11a2 .paper:before{content:"";position:absolute;left:14px;inset-block:0;border-left:1px solid color-mix(in srgb,var(--pen) 42%,transparent)}
+    #doc-thu-11a2 .ink {color:var(--pen);font-style:italic}
+    #doc-thu-11a2 .say{font:19px/1.5 Georgia,serif;margin:14px 0}
+    #doc-thu-11a2 b{font-weight:650;color:var(--board)}
+    #doc-thu-11a2 .actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:19px}
+    #doc-thu-11a2 button{font:600 14px/1.4 system-ui;color:var(--board);border:1px solid var(--board);border-radius:10px;background:transparent;padding:10px 15px;min-height:44px;text-align:left;white-space:normal}
+    #doc-thu-11a2 .go{background:var(--board);color:var(--page)}
+    #doc-thu-11a2 .choice{flex-basis:100%;font:italic 17px/1.5 Georgia,serif;color:var(--pen);border-color:currentColor}
+    #doc-thu-11a2 button:hover{box-shadow:0 0 0 2px var(--lines)}
+    #doc-thu-11a2 details{margin-top:16px;padding-top:12px;border-top:1px solid var(--lines);font-size:14px;color:var(--quiet)}
+    #doc-thu-11a2 summary{font-weight:600;color:var(--board);line-height:32px}
+    #doc-thu-11a2 .note{font-size:13px;color:var(--quiet)}
+    #doc-thu-11a2 .rail{display:flex;gap:4px;margin:0 0 16px}
+    #doc-thu-11a2 .rail span{height:4px;flex:1;background:var(--lines)}
+    #doc-thu-11a2 .rail .past{background:var(--board)}
+    #doc-thu-11a2 .rail .here{background:var(--pen)}
+  </style>
+  <header>
+    <div class="cap">Một ngày làm nghề · Văn 11A2</div>
+    <h2>Câu em gạch đi</h2>
+  </header>
+  <div class="work">
+    <div class="rail" aria-hidden="true"></div>
+    <section aria-live="polite" aria-atomic="true"></section>
+    <div class="actions"></div>
+    <details><summary class="cursor-interaction">Ngoài đời thật</summary><p></p></details>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('doc-thu-11a2');
+  const get=s=>root.querySelector(s);
+  const steps=[
+    ['06:15 · Bàn làm việc ở nhà','Bạn là cô Minh, chủ nhiệm 11A2. Trước khi đi dạy, bạn xem lại phiếu đọc của lớp 10A5.','Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ.<br><i>Bà đang đợi ai?</i>','Bạn dừng ở chữ “đợi”. Liệu mình có đang đoán hộ cả lớp?','Sửa câu hỏi trên phiếu','Giáo viên có thể gợi mở để học sinh tự hiểu văn bản. · Cổng TTĐT Chính phủ, Hướng dẫn đổi mới phương pháp dạy học môn Ngữ văn.'],
+    ['06:15 · Phiếu của 10A5','Bạn đặt tờ vừa sửa vào bìa 10A5. Mép sổ ghi lịch gọi với mẹ Linh, học sinh lớp 11A2.','<s>Bà đang đợi ai?</s><br><span class="ink">Theo em, vì sao đèn còn sáng?</span>','<b>Mẹ Linh nhắn hôm qua</b> · “Cô ơi, dạo này con cứ viết rồi xóa. Chiều mai cô rảnh cho chị gọi một lát nhé.”','Tới lớp chủ nhiệm 11A2',null],
+    ['07:00 · Cửa lớp 11A2','Linh chờ bên cửa, tay miết góc tờ giấy gập.','','<b>Linh</b> · “Cô ơi, câu em gạch đi, cô có đọc không ạ?”<p><b>Bạn</b> · “Em muốn cô đọc cả câu ấy à?”</p><p><b>Linh</b> · “Dạ. Nhưng cô đừng đọc trước lớp nhé.”</p><p><b>Bạn</b> · “Ừ. Để cô đọc riêng.”</p>','Cất bài, sang lớp 10A5','Cô Trịnh Thị Hiên, THPT Minh Châu, chia sẻ về việc lắng nghe và hỗ trợ học sinh trong công tác chủ nhiệm. · Giáo dục & Thời đại, 25/04/2023.'],
+    ['07:45 · Tiết Văn ở 10A5','Bạn hỏi vì sao đèn còn sáng. Cả nhóm đoán bà đợi cháu. Bàn cuối có tiếng cười.','Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ.','<b>Phúc</b> · “Hay bà quên tắt, cô?”<p><b>Bạn</b> · “Em gạch dưới chữ nào làm em nghĩ vậy được không?”</p>','Đưa viên phấn cho Phúc','Thảo luận và tìm hiểu cách đọc riêng của học sinh là những việc giáo viên có thể tổ chức trong tiết Văn. · Cổng TTĐT Chính phủ, Hướng dẫn đổi mới phương pháp dạy học môn Ngữ văn.'],
+    ['07:45 · Tiết Văn ở 10A5','Phúc ngập ngừng trước bảng.','Bà <u>vẫn</u> để đèn ngoài ngõ.','<b>Phúc</b> · “Ơ… em đoán thôi. Mà chữ ‘vẫn’ nghe như bà biết đèn đang sáng.”<p><b>Mai</b> · “Nhưng trong bài có chữ nào nói bà có cháu đâu cô?”</p>Trống vang lên. Phần luyện viết còn nguyên.','Ghi lại phần phải dời, tới phòng tổ',null],
+    ['10:30 · Phòng tổ Ngữ văn','Bạn mở phiếu của mình. Bìa bài của 11A2 vẫn đóng.','<s>Cần phân tích sâu hơn.</s>','<b>Bạn</b> · “Hồi đi học, em đọc câu đó cũng chẳng biết sửa ở đâu.”<p><b>Cô Hạnh</b> · “Thế lúc nãy em hỏi cậu bàn cuối câu gì?”</p><p><b>Bạn</b> · “Em dựa vào chữ nào?”</p><b>Cô Hạnh</b> · “Chị hay hỏi thêm ‘Đọc đến đấy, em hình dung ra gì?’ Có đứa nói ra được rồi mới viết được.”','Ghi lại rồi mở tập bài 11A2','Giáo viên tham gia hoạt động tổ chuyên môn, trao đổi với đồng nghiệp. · Điều 5 Thông tư 30/2026/TT-BGDĐT và chia sẻ của cô Trịnh Thị Hiên.'],
+    ['14:00 · Bài luyện viết của Linh','Tới tờ giấy gập, bạn dừng bút. Đề của 11A2 hỏi về hành động của người cha.','“Tôi dắt xe ra cổng. Bố quay vào, bảo muộn rồi. Đến đầu ngõ, tôi ngoái lại. Cánh cổng vẫn hé.”<br><br>Người bố rất yêu thương con.<br><s>Em nghĩ bố cũng muốn đi theo.</s>','Bạn đọc lại câu bị gạch rồi nhìn về chữ “hé”. Lề giấy vừa một lời nhắn. Bạn viết gì?','','Giáo viên nhận xét bản thảo và hướng dẫn học sinh tự sửa. · Nguyễn Đình Ánh, THPT Nghi Lộc 2, Giáo dục & Thời đại, 29/04/2024.']
+  ];
+  const lines=['Cô đọc rồi. Chi tiết nào khiến em nghĩ bố muốn đi theo? Gạch dưới rồi viết tiếp nhé.','Cô đọc rồi. Mai trước giờ vào lớp, em kể riêng cho cô nghe lúc ấy em hình dung bố đứng đâu nhé?'];
+  const scene=[1,1,2,3,3,4,5,6,7];
+  let i=0,choice=null;
+  function render(){
+    const a=choice===0;
+    const phone=['16:45 · Cuộc gọi đã hẹn','Bạn gấp bài lại để mai trả. Linh chưa thấy lời phê. Mẹ em gọi.','<span class="ink">'+lines[choice]+'</span>','<b>Mẹ Linh</b> · “Hay cô cho chị xin một đoạn mẫu? Cứ đọc cho chị nghe xong là nó gạch. Chị hay hỏi ‘Cô có dạy thế không?’”<p><b>Bạn</b> · '+(a?'“Mai em trả bài, có đánh dấu chỗ cháu thử viết tiếp. Chị thử hỏi xem cháu dựa vào đâu nhé.”':'“Mai em hẹn nghe cháu kể trước giờ học. Chị đừng bắt cháu chuẩn bị câu trả lời trước nhé.”')+'</p><b>Mẹ Linh</b> · '+(a?'“Ừ, để lần này chị nghe hết câu đã.”':'“May cô nói. Chị đang định bảo cháu ngồi viết lại cả bài.”'),'Khép bìa bài, về nhà','Giáo viên chủ nhiệm có thể gọi điện trao đổi với gia đình về việc học. · Cô Trịnh Thị Hiên, Giáo dục & Thời đại, 25/04/2023.'];
+    const end=['20:00 · Trở lại bàn làm việc','Bạn bớt một ví dụ để 10A5 có thời gian viết tiếp. Rồi bạn mở sổ của 11A2.',a?'Phiếu luyện viết ngày mai<br>Em nghĩ…<br>Vì trong bài có…':'<span class="ink">Gặp riêng Linh trước giờ học.<br>Để em kể hết.</span>',(a?'Bạn xếp phiếu lên chồng bài. Bạn vẫn chưa biết vì sao Linh xóa câu ấy.':'Bạn phải xếp phiếu ngay tối nay để sáng mai có thời gian nghe Linh kể.')+'<p>Tờ phiếu của 10A5 nằm dưới tay. Chữ “đang đợi” bị gạch đi.</p><b>Bạn</b> · “Hôm nay mình cũng gạch đi một câu.”<p>Bạn muốn ở lại lâu hơn ở bàn chấm bài hay giữa cuộc tranh luận trên lớp?</p>','Thử lời phê khác','Thầy Nguyễn Cung Hoàng Nam, THPT Trưng Vương, kể có hôm thầy chuẩn bị bài ở nhà buổi tối. · Thanh Niên, 11/12/2026.'];
+    const [place,lead,paper,dialog,go,source]=steps[i]??(i===7?phone:end);
+    get('.rail').innerHTML=Array.from({length:7},(_,n)=>'<span class="'+(n+1===scene[i]?'here':n+1<scene[i]?'past':'')+'"></span>').join('');
+    get('section').innerHTML='<div class="place">'+scene[i]+'/7 · '+place+'</div><p>'+lead+'</p>'+(paper?'<div class="paper">'+paper+'</div>':'')+'<div class="say">'+dialog+'</div>'+(i===0?'<div class="note">Ngày làm việc hư cấu · Giờ giấc minh họa · Bản đọc rút gọn</div>':'');
+    get('details').open=false;
+    get('details p').textContent=source||steps[i-1][5];
+    const actions=get('.actions');
+    actions.replaceChildren();
+    function action(label,style,next,c){
+      const el=document.createElement('button');
+      el.type='button';
+      el.className=style+' cursor-interaction';
+      el.textContent=label;
+      el.onclick=()=>{
+        choice=next<7?null:c;
+        i=next;
+        render();
+        actions.querySelector('button').focus({preventScroll:true});
+        window.openai?.setWidgetState?.({modelContent:null,privateContent:{i,choice}})?.catch(()=>{});
+      };
+      actions.append(el);
+    }
+    if(i===6)lines.forEach((line,n)=>action(line,'choice',7,n));
+    else action(go,'go',i===8?6:i+1,choice);
+    if(i>0)action(i===8?'Đọc từ đầu':'Quay lại','back',i===8?0:i-1,choice);
+  }
+  function restore(state){
+    const d=state?.privateContent;
+    if(d&&Number.isInteger(d.i)&&d.i>=0&&d.i<=8&&(d.i<7||[0,1].includes(d.choice))){
+      i=d.i;
+      choice=i<7?null:d.choice;
+    }else{i=0;choice=null}
+    render();
+  }
+  window.addEventListener('openai:set_globals',e=>{
+    const globals=e.detail?.globals;
+    if(globals&&'widgetState' in globals)restore(globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>
