@@ -1,6 +1,6 @@
 # PRD — "Một Ngày Làm Nghề" (Career Day Simulator) — bản Demo
 
-> Trạng thái: Draft v0.1 · Ngày: 2026-11-02 · Chủ sản phẩm: anh Son
+> Bản nháp v0.2 · Khởi tạo 02/11/2026 · Cập nhật F3 ngày 17/12/2026 · Chủ sản phẩm anh Son
 > Nguồn lực: Claude Code + Codex · Mục tiêu demo: 7–10 ngày
 
 ## 1. Vấn đề
@@ -9,14 +9,14 @@ Học sinh THCS/THPT và sinh viên chọn ngành dựa trên tên ngành, đi�
 
 ## 2. Mục tiêu sản phẩm
 
-1. Người dùng **trải nghiệm** một ngày làm việc của nghề qua mô phỏng 2D tương tác, không chỉ đọc mô tả.
+1. Người dùng **trải nghiệm** một ngày làm việc qua mô phỏng tương tác. F3 dùng 3D cho nghề có thế giới 3D và hỗ trợ 2D dự phòng.
 2. Mỗi nghề có **yêu cầu trình độ theo 3 chặng**: THCS → THPT → Đại học/Cao đẳng → đi làm.
 3. Mỗi nghề có **lộ trình thăng tiến** (thăng tiến dọc và rẽ ngang).
 4. **Mọi dữ kiện đều truy được nguồn.** Không có dữ kiện không nguồn. Đây là tiêu chí chất lượng số 1.
 5. Gợi ý nghề phù hợp dựa trên trắc nghiệm Holland (RIASEC) kết hợp hành vi khi chơi.
 
 ### Không nằm trong phạm vi demo
-Mobile app, tài khoản/đăng nhập, backend/DB, 3D, AI NPC, dashboard cho trường học, đa ngôn ngữ.
+Mobile app, tài khoản/đăng nhập, backend/DB, AI NPC, dashboard cho trường học, đa ngôn ngữ.
 
 ## 3. Người dùng
 
@@ -42,7 +42,7 @@ Dùng chung schema, nhưng có thể bỏ trống `day_simulation`. Giao diện 
 |---|---|---|---|
 | F1 | Danh mục nghề | Lưới thẻ nghề, lọc theo nhóm ngành và nhóm Holland, tìm kiếm | P0 |
 | F2 | Trang hồ sơ nghề | Tóm tắt, yêu cầu 3 chặng, điều kiện làm việc, thu nhập, mặt khó, nguồn trích dẫn | P0 |
-| F3 | Mô phỏng một ngày | Các phân đoạn theo giờ; mỗi phân đoạn là một mini-game hoặc quyết định; có thanh chỉ số | P0 |
+| F3 | Mô phỏng một ngày | Đi tới điểm làm việc, xem lời kể và đọc thẻ “Ngoài đời thật” có nguồn. Chuẩn hình ảnh 3D theo ADR-011 | P0 |
 | F4 | Lộ trình thăng tiến | Cây/đồ thị các nấc, bấm vào từng nấc để xem điều kiện (có nguồn) | P0 |
 | F5 | Hiển thị nguồn | Mỗi dữ kiện có icon nguồn → popover: tên văn bản, đơn vị ban hành, link, độ tin cậy | P0 |
 | F6 | Trắc nghiệm Holland + gợi ý | Khoảng 30 câu, kết hợp tín hiệu khi chơi (thời gian, số lần chơi lại, mức hài lòng) | P1 |
@@ -53,7 +53,19 @@ Dùng chung schema, nhưng có thể bỏ trống `day_simulation`. Giao diện 
 
 **Nguyên tắc: engine dùng chung, nghề là dữ liệu.** Thêm một nghề = thêm một file JSON, không phải viết code mới.
 
-Vòng lặp: `Ngày → Phân đoạn (segment) → Task (mini-game | quyết định) → Kết quả → cập nhật chỉ số → phân đoạn tiếp`.
+### 6.1 Màn chơi F3
+
+Theo [SPEC-014](specs/SPEC-014-story-mode.md), người chơi đi đến điểm làm việc, xem lời kể và thẻ nguồn rồi tiếp tục sang phân đoạn sau. Có thể bấm dòng nhiệm vụ để tự đi tới nơi.
+
+### 6.2 Hướng 3D đã duyệt ngày 17/12/2026
+
+Anh Son chọn [mẫu lớp 11A2](specs/research/2026-12-17-lop-11a2/README.md) làm chuẩn hình ảnh cho các cảnh 3D. Theo [ADR-011](specs/adr/ADR-011-chuan-3d-11a2.md), dùng tỷ lệ cơ thể tự nhiên, góc nhìn thứ ba sau vai, bước đi liên tục và chất liệu, ánh sáng sát môi trường nghề ở Việt Nam.
+
+Mẫu chỉ cho thử tuyến hành lang vào lớp. Ứng dụng chính tại thời điểm duyệt còn dùng cảnh thu nhỏ. Mục tiêu tiếp theo của phần 3D là tích hợp đủ bảy phân đoạn Giáo viên THPT, bao gồm nhà buổi sáng, trường và nhà buổi tối. Giữ chế độ 2D cho nghề chưa có 3D hoặc thiết bị không tương thích.
+
+### 6.3 Thiết kế nhiệm vụ ban đầu
+
+Phần dưới ghi lại cơ chế cũ để tra cứu dữ liệu. Luồng kể chuyện ở mục 6.1 đã thay thế việc làm bài và chấm điểm trong màn chơi.
 
 Các loại mini-game (`task.type`) dùng chung:
 
@@ -73,7 +85,7 @@ Chỉ số hiển thị khai báo theo nghề (`stats`), ví dụ với giáo vi
 ## 7. Kỹ thuật
 
 - **Next.js (App Router), static export**, TypeScript, Tailwind.
-- **Phaser 3** cho các mini-game, nhúng trong React component. Lazy load từng scene.
+- **Three.js** hiển thị thế giới 3D trong trình duyệt. Blender là công cụ dựng tài nguyên. **Phaser 4** hiển thị thế giới 2D. Màn chơi React dùng chung giao diện `GameHandle`.
 - Nội dung: `content/professions/*.json`, validate bằng JSON Schema (`schema/profession.schema.json`) + script kiểm tra nguồn (`scripts/validate.mjs`) chạy trong CI.
 - Không backend. Trạng thái người chơi lưu ở `localStorage` (bọc try/catch).
 - Hiệu năng: tổng JS trang đầu ≤ 300KB gzip; chạy mượt trên Chrome máy 4GB RAM; không bắt buộc WebGL (Phaser fallback Canvas).
@@ -95,7 +107,7 @@ Chỉ số hiển thị khai báo theo nghề (`stats`), ví dụ với giáo vi
 - [ ] Trắc nghiệm Holland trả về top 3 nghề.
 - [ ] Lighthouse Performance ≥ 80 trên mobile emulation.
 
-## 10. Kế hoạch 10 ngày
+## 10. Kế hoạch 10 ngày ban đầu (lịch sử)
 
 | Ngày | Đầu ra |
 |---|---|
@@ -116,9 +128,9 @@ Mục tiêu: dễ truy vết, dễ implement, dễ sửa bug về sau.
 - **Test-Driven**: mỗi AC có ít nhất một test, viết **trước** code (red → green → refactor). Tên test mang mã AC.
 - **Truy vết**: `PRD F<n> → SPEC → AC → test → commit (Refs: AC)`. `specs/TRACEABILITY.md` được sinh tự động; CI fail nếu spec đã duyệt mà còn AC chưa có test.
 - **Bug**: mỗi bug có `BUG-NNN`, trỏ về AC bị vi phạm. Sửa bằng cách viết test tái hiện trước; test giữ lại vĩnh viễn để chặn lỗi quay lại.
-- **Kiến trúc tách lớp để test được**: logic engine (TypeScript thuần) tách khỏi render (Phaser), nên phần lớn hành vi được unit test mà không cần trình duyệt.
+- **Kiến trúc tách lớp để test được**: logic engine (TypeScript thuần) tách khỏi render (Three.js và Phaser), nên phần lớn hành vi được unit test mà không cần trình duyệt.
 
-Spec hiện có: `SPEC-001` Kiểm tra nội dung (implemented, 14/14 AC có test) · `SPEC-002` Engine mô phỏng (draft, 16 AC, chờ duyệt).
+Xem [roadmap](specs/ROADMAP.md), [ma trận truy vết](specs/TRACEABILITY.md) và `npm run next` để biết tiến độ hiện tại.
 
 Kế hoạch 10 ngày (mục 10) áp dụng như sau: đầu mỗi hạng mục có thêm bước viết và duyệt spec (≈ 10–15% thời gian). Đổi lại, ngày 9 (kiểm thử) nhẹ đi vì test đã có sẵn từ đầu.
 

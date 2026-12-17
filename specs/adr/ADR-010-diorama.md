@@ -1,5 +1,7 @@
 # ADR-010 — Cảnh thu nhỏ và chuẩn bị bản đồ
 
+> **Cập nhật ngày 17/12/2026.** [ADR-011](ADR-011-chuan-3d-11a2.md) thay thế hướng mỹ thuật cũ cho các cảnh 3D tiếp theo. Giữ tài liệu này để tra cứu quyết định kỹ thuật tại thời điểm viết.
+
 ## Bối cảnh
 Nội thất đơn sắc và tường dày làm phòng khó đọc. Lần đầu vào trường có khung trễ dù đi bộ ổn định.
 

@@ -2,10 +2,16 @@
 
 Phát triển theo **SDD + TDD**, chế độ **tự chủ**: PRD → ROADMAP → Spec (chuẩn `specs/STANDARD.md`) → agent tự duyệt bằng hash → test đỏ → code xanh → `complete`.
 
+## Tiếp tục phần 3D
+
+Anh Son đã duyệt [mẫu lớp 11A2](specs/research/2026-12-17-lop-11a2/README.md) ngày 17/12/2026. Đọc [ADR-011](specs/adr/ADR-011-chuan-3d-11a2.md) để đối chiếu nhân vật, góc máy sau vai, cách di chuyển và bối cảnh Việt Nam. Thư mục mẫu có ảnh, mã nguồn, tài nguyên và hướng dẫn chạy độc lập.
+
+Ứng dụng chính dùng đường dẫn `/nghe/giao-vien-thpt/mot-ngay/`. Đợt tích hợp tiếp theo cần bao phủ cả bảy phân đoạn ở nhà và trường. Mẫu lớp 11A2 chỉ minh họa một tuyến đi.
+
 ## Bắt đầu
 1. `npm i && npm run check`: validate ✓, spec lint ✓, test pass, truy vết OK.
 2. `git init` và push lên GitLab. Bật protected branch `main` để **chỉ merge qua nhánh** (CI bắt buộc xanh), nhưng **không** bật Code Owner approval và **không** dùng `CODEOWNERS` — agent tự merge, không chờ người duyệt (ADR-008).
-3. Copy `CLAUDE.md` → `AGENTS.md` cho Codex.
+3. Đọc `PRD.md` và hướng dẫn tương ứng với công cụ đang dùng. Giữ các quyết định chung đồng bộ giữa `AGENTS.md` (Codex) và `CLAUDE.md` (Claude Code).
 4. `npm run next` rồi tự xử lý mục **🤖 Chờ AGENT** (agent tự duyệt, tự implement, tự `complete`, tự merge).
    Review của anh Son là **hậu kiểm tuỳ chọn**, không phải cổng chặn.
 5. Mở Claude Code tại thư mục này. Hook tự chạy `npm run next` đầu phiên. Prompt gợi ý:

@@ -4,6 +4,8 @@
 - Trạng thái: đã chốt (thi hành trong SPEC-031, đã `implemented`)
 - Liên quan: SPEC-031 (mới), SPEC-006, SPEC-007, SPEC-014. Bổ sung cho ADR-004, không thay thế.
 
+> **Cập nhật ngày 17/12/2026.** [ADR-011](ADR-011-chuan-3d-11a2.md) thay thế hướng mỹ thuật cũ cho các cảnh 3D tiếp theo. Giữ tài liệu này để tra cứu quyết định kỹ thuật tại thời điểm viết.
+
 ## Bối cảnh
 Game "một ngày làm nghề" đang là bản đồ 2D nhìn từ trên xuống, vẽ bằng Phaser 4 với ô 16×16 px (ADR-004). Anh Son đánh giá giao diện "quá đơn giản và xấu". Anh muốn hướng tới chất lượng như https://duyentu.io.vn/: thế giới 3D stylized, camera góc thứ ba, ánh sáng mềm, HUD tông gỗ ấm.
 

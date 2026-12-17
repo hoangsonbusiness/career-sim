@@ -17,6 +17,9 @@ approved_at: 2026-12-17
 > Viết theo specs/STANDARD.md. Mục 2–4 là phần quy phạm. Quyết định kiến trúc: ADR-006.
 
 ## 1. Bối cảnh & lý do
+
+> **Hướng tiếp theo đã duyệt ngày 17/12/2026** được ghi tại [ADR-011](adr/ADR-011-chuan-3d-11a2.md). Phiên bản 7 mô tả bản thu nhỏ trong ứng dụng. Khi tích hợp mẫu 11A2, cập nhật phần quy phạm theo D1 và D6 trước khi đổi hành vi.
+
 Game một ngày làm nghề (SPEC-006, SPEC-007, SPEC-014) đang vẽ bằng Phaser 2D nhìn từ trên xuống, ô 16×16 px. Anh Son đánh giá giao diện "quá đơn giản và xấu" và lấy https://duyentu.io.vn/ làm mẫu. Trang mẫu là thế giới 3D stylized: camera góc thứ ba, bóng mềm, sương xa, HUD tông gỗ ấm. Phân tích ở ADR-006 cho thấy trang đó dùng Three.js với WebGPURenderer, model GLB và HUD bằng React.
 
 Spec này thay **lớp render** bằng Three.js và giữ nguyên mọi thứ phía dưới:

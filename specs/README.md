@@ -4,6 +4,8 @@ Repo này phát triển theo **Spec-Driven Development** (viết spec trước k
 
 Mục tiêu: **mọi dòng code đều truy ngược được về một yêu cầu**. Mọi bug cũng truy được về tiêu chí chấp nhận (acceptance criterion) mà nó vi phạm.
 
+Khi làm F3, xem [ADR-011](adr/ADR-011-chuan-3d-11a2.md) và [bản mẫu 11A2](research/2026-12-17-lop-11a2/README.md). Mẫu ghi nhận hướng hình ảnh đã duyệt. SPEC-031 v7 ghi nhận hành vi ứng dụng ở thời điểm trước tích hợp. Mọi thay đổi hành vi vẫn theo quy trình cập nhật spec và test dưới đây.
+
 ## Chuỗi truy vết
 
 ```

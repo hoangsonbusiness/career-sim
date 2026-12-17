@@ -2,6 +2,12 @@
 
 Đọc `PRD.md` trước khi làm bất cứ việc gì. File này là **luật làm việc** cho repo.
 
+## Đầu phiên làm việc về 3D (F3)
+
+Sau khi đọc PRD và chạy `npm run next`, mở [ADR-011](specs/adr/ADR-011-chuan-3d-11a2.md) và [mẫu lớp 11A2](specs/research/2026-12-17-lop-11a2/README.md) trước khi đề xuất hoặc sửa cảnh 3D. Anh Son đã duyệt mẫu này ngày 17/12/2026. Giữ tỷ lệ người tự nhiên, camera sau vai, chuyển động liên tục và bối cảnh nghề nghiệp Việt Nam. Không quay lại kiểu chibi, Kenney Mini hay sa bàn nhìn từ trên cao.
+
+Mẫu độc lập chỉ có hành lang và lớp 11A2. Khi tiếp tục phần 3D, kiểm tra mức tích hợp trong ứng dụng chính trước. Đích tiếp theo là cả bảy phân đoạn Giáo viên THPT ở nhà và trường. `SPEC-031` v7 mô tả bản thu nhỏ đã triển khai. Nếu thay hành vi, cập nhật spec và viết test theo D1–D6. Trạng thái `implemented` của bản cũ không xác nhận việc tích hợp mẫu mới.
+
 ## Mục tiêu tối thượng
 App hướng nghiệp cho học sinh/sinh viên Việt Nam. **Sai một con số là mất niềm tin của người dùng.** Khi phải chọn giữa "đủ nội dung" và "đúng nội dung", luôn chọn đúng.
 
@@ -13,7 +19,9 @@ scripts/validate.mjs            # Validate schema + luật trích nguồn (SPEC-
 scripts/trace.mjs               # Ma trận truy vết SPEC → AC → test
 specs/                          # SDD: SPEC-NNN-*.md, bugs/, adr/, TRACEABILITY.md (tự sinh)
 tests/spec-NNN/                 # Test theo từng spec; tên test bắt đầu bằng mã AC
-src/                            # Next.js app + Phaser engine (logic engine tách khỏi render)
+content/worlds3d/              # Dữ liệu cảnh 3D theo nghề
+src/game3d/                     # Three.js và điều khiển 3D
+src/game/                       # Màn chơi chung, lưới và đường dự phòng Phaser
 ```
 
 ## Lệnh
@@ -136,7 +144,7 @@ Chi tiết ở `specs/README.md`. Tóm tắt luật cứng:
 ## Quy tắc code
 - TypeScript strict. Type cho nội dung **sinh từ JSON Schema** (`json-schema-to-typescript`), không viết tay.
 - Engine không được biết tên nghề cụ thể. Không `if (profession === 'giao-vien')`.
-- Mini-game mới = thêm một `task.type` vào schema + một Phaser scene + test.
+- Luồng F3 theo SPEC-014. Khi nâng cấp 3D, giữ lời kể và thẻ nguồn. Chỉ thay cơ chế nhiệm vụ khi có yêu cầu và spec tương ứng.
 - `localStorage` luôn bọc try/catch.
 - Mỗi PR: `npm run validate && npm run build` phải xanh.
 

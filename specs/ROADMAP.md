@@ -9,6 +9,10 @@ Quy ước:
 - Hạng mục **xong** khi spec của nó ở trạng thái `implemented`.
 - Thêm hoặc đổi thứ tự hạng mục là quyết định của anh Son; agent chỉ được đề xuất.
 
+### SIM · F3 · Chuẩn hình ảnh 3D
+
+[ADR-011](adr/ADR-011-chuan-3d-11a2.md) ghi quyết định ngày 17/12/2026. Khi tiếp tục SIM, lấy [lớp 11A2](research/2026-12-17-lop-11a2/README.md) làm mẫu. Đối chiếu SPEC-031 v7 trước khi cập nhật hành vi camera và di chuyển. Giữ luồng kể chuyện SPEC-014, tự đi tới nhiệm vụ SPEC-037 và dự phòng 2D. Mốc tiếp theo của 3D là chơi trọn bảy phân đoạn Giáo viên THPT theo hướng mới.
+
 | Mã | Hạng mục | Feature | Ưu tiên | Phụ thuộc | Spec |
 |---|---|---|---|---|---|
 | CNT | Kiểm tra tự động nội dung nghề | F2, F5 | P0 | — | SPEC-001 |
@@ -16,7 +20,7 @@ Quy ước:
 | APP | Khung app: Next.js, routing, nạp content JSON, sinh type từ schema | — | P0 | — | SPEC-003 |
 | CAT | Danh mục nghề: lưới thẻ, lọc, tìm kiếm | F1 | P0 | APP | — |
 | PRO | Trang hồ sơ nghề + popover nguồn trích dẫn | F2, F5 | P0 | APP, CNT | SPEC-004 |
-| SIM | Màn chơi: render engine bằng Phaser, 6 loại mini-game | F3 | P0 | APP, ENG | SPEC-005, SPEC-006, SPEC-007, SPEC-031 |
+| SIM | Màn chơi 3D theo mẫu 11A2 (ADR-011), kể chuyện và dự phòng 2D | F3 | P0 | APP, ENG | SPEC-005, SPEC-006, SPEC-014, SPEC-031, SPEC-037 |
 | LAD | Lộ trình thăng tiến (đồ thị) | F4 | P0 | PRO | — |
 | REF | Tổng kết sau mô phỏng + lưu tín hiệu hành vi | F7 | P1 | SIM | — |
 | HOL | Trắc nghiệm Holland + gợi ý top 3 nghề | F6 | P1 | REF, CAT | — |

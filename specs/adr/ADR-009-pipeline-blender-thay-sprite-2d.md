@@ -5,6 +5,8 @@
 - Liên quan: ADR-004 (Phaser 2D), ADR-006 (three.js 3D), SPEC-006 (thế giới 2D), SPEC-031 (thế giới 3D, ngân sách R-4/R-18), ROADMAP hạng mục SIM/E2E.
 - Báo cáo đầy đủ kèm số đo và 17 nguồn: `specs/research/2026-11-08-pipeline-blender-3d.md`. ADR này chỉ ghi quyết định và hệ quả, không lặp lại bảng số.
 
+> **Cập nhật ngày 17/12/2026.** [ADR-011](ADR-011-chuan-3d-11a2.md) thay thế hướng mỹ thuật cũ cho các cảnh 3D tiếp theo. Giữ tài liệu này để tra cứu quyết định kỹ thuật tại thời điểm viết.
+
 ## Bối cảnh
 
 Repo có hai đường hiển thị song song: Phaser 4.2.1 (thế giới 2D, 22/22 nghề) và three.js 0.187.0 (thế giới 3D, 1/22 nghề — `content/worlds3d/giao-vien-thpt.json`). Toàn bộ model 3D hiện là asset CC0 của Kenney (36 GLB, 2,73 MB); **Blender chưa tham gia pipeline**.
