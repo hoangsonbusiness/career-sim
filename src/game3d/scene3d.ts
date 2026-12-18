@@ -9,7 +9,7 @@ import type { World3D, Map3D, Target } from "./types";
 import { Person, wardrobe, type Assets } from "./actors";
 import { room, updateBoard } from "./architecture";
 import { buildPlan, focusView, shoulderView, canStand, floorHit, move, relativeMove, routeToTarget, type Plan, type V } from "./navigation";
-import { createKeyTracker, keyAction, type KeyEffect, chooseQuality, dialogueOffset, followAlpha, isTap, lightingFor, modelKeys, turnAngle } from "./layout";
+import { createKeyTracker, keyAction, type KeyEffect, chooseQuality, renderPixelRatio, dialogueOffset, followAlpha, isTap, lightingFor, modelKeys, turnAngle } from "./layout";
 
 const {sin,cos,atan2,min,max,hypot,PI}=Math;
 const rad=PI/180;
@@ -97,6 +97,7 @@ class Scene implements GameHandle {
   private target:Pos|null=null;
   private focus:ReturnType<typeof focusView>|null=null;
   private last=0;
+  private readonly software: boolean;
   private quality:"high"|"low"="high";
   private fps:number[]=[];
   private killed=false;
@@ -116,15 +117,16 @@ class Scene implements GameHandle {
     this.world=world;
     this.data=data;
     this.cb=cb;
-    if(/SwiftShader|llvmpipe/i.test(this.renderer.getContext().getParameter(
-        this.renderer.getContext().getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL??this.renderer.getContext().RENDERER))){
-      this.quality="low";
-    }
+    const gl = this.renderer.getContext();
+    const debug = gl.getExtension("WEBGL_debug_renderer_info");
+    this.software = /SwiftShader|llvmpipe/i.test(gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER));
+    if (this.software) this.quality = "low";
   }
 
   async init(){
     const r=this.renderer;
     r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+    r.shadowMap.enabled = this.quality === "high";
     r.shadowMap.type=T.PCFShadowMap;
     this.sun.castShadow=true;
     this.sun.shadow.mapSize.set(2048,2048);
@@ -173,11 +175,9 @@ class Scene implements GameHandle {
 
   private resize(){
     const w=this.host.clientWidth||1,h=this.host.clientHeight||1;
-    const low=this.quality==="low";
-    const factor=low?min(1,840/w,640/h):min(devicePixelRatio,1.6,2000/w);
+    const factor = renderPixelRatio(w, h, devicePixelRatio, this.software);
     this.renderer.setPixelRatio(factor);
     this.renderer.setSize(w,h,false);
-    this.renderer.shadowMap.enabled=!low;
     this.camera.aspect=w/h;
     this.camera.updateProjectionMatrix();
   }
@@ -461,7 +461,7 @@ class Scene implements GameHandle {
         this.quality=chooseQuality(this.fps,"high");
         if(this.quality==="low"){
           this.scene.environment=null;
-          this.resize();
+          this.renderer.shadowMap.enabled = false;
         }
         this.fps=[];
       }

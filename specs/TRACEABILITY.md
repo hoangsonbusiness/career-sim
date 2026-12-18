@@ -34,7 +34,7 @@
 | [SPEC-028](SPEC-028-nhan-vien-logistics.md) Gói nghề Nhân viên logistics (nội dung + bản đồ văn phòng và kho vận) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-029](SPEC-029-chuyen-vien-phan-tich-du-lieu.md) Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề | 10 | implemented | ✓ agent 2026-12-18 | [F3] | 37/37 |
+| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề | 11 | implemented | ✓ agent 2026-12-18 | [F3] | 38/38 |
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 2 | implemented | ✓ agent 2026-12-17 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
 | [SPEC-034](SPEC-034-instancing-3d.md) Gom vật dụng theo mét bằng InstancedMesh | 4 | implemented | ✓ agent 2026-12-18 | [F3] | 7/7 |
@@ -513,6 +513,7 @@
 | AC-031-35 | tests/spec-031/bug-009.test.mjs — "BUG-009 AC-031-35 bàn khám và tất cả điểm làm việc đủ chỗ lù"<br>tests/spec-031/bug-009.test.mjs — "BUG-009 AC-031-35 chọn góc và vai theo thứ tự trong vectors-" |
 | AC-031-36 | tests/spec-031/bug-009.test.mjs — "BUG-009 AC-031-36 tia từ vai thông nhưng mép cửa chắn đoạn t"<br>tests/spec-031/bug-011.test.mjs — "BUG-011 AC-031-36 cột cửa chắn tia máy và bước chân, phần gi" |
 | AC-031-37 | tests/spec-031/bug-010.test.mjs — "BUG-010 AC-031-37 hai đầu dây theo vectors-badge và mặt thẻ " |
+| AC-031-38 | tests/spec-031/bug-013.test.mjs — "BUG-013 AC-031-38 độ phân giải chỉ phụ thuộc khung, DPR và r"<br>tests/spec-031/bug-013.test.mjs — "BUG-013 AC-031-38 khi FPS thấp chỉ tắt hiệu ứng, không thu c" |
 
 ## SPEC-032 — Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu
 

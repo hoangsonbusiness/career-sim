@@ -1,13 +1,13 @@
 ---
 id: SPEC-031
 title: Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề
-version: 10
+version: 11
 status: implemented
 features: [F3]
 owns: [src/game3d/**, content/worlds3d/**, schema/world3d.schema.json, scripts/validate-world3d.mjs, public/game3d/**, public/fonts/**, scripts/build-actors.mjs, tests/spec-031/**, src/game/GamePlayer.tsx, src/game/scene.ts, src/app/globals.css, src/app/icon.svg, src/types/world3d.d.ts, specs/research/2026-12-18-3d/**]
 owner: anh Son
 created: 2026-11-05
-approved_hash: 01cbeed8f5b68017
+approved_hash: f5fd7dd6e9ba2e7b
 approved_by: agent
 approved_at: 2026-12-18
 ---
@@ -73,7 +73,7 @@ cameraBack(plan:Plan,look:V,yaw:number,pitch:number,zoom:number,lift:number):num
 - R-9. Tại điểm việc, PHẢI quay mặt về look, giữ chế độ kể chuyện, nguồn, lựa chọn và tương tác trang không bị phím game chiếm. Điểm có NPC dùng góc lệch theo vectors-dialogue khi hội thoại để giảm che khuất. Mất điều khiển PHẢI xóa thao tác đang chờ.
 - R-10. PHẢI có dấu hướng tới việc, hiện địa điểm, nhiệm vụ, giờ minh họa, tiến độ và gợi ý thao tác. Game 3D dùng khung rộng khi chơi. Thẻ nguồn và lời kể phải đọc được ở màn hình hẹp, không nằm ngoài khung. Phần 2D giữ Lora và màu HUD hiện có.
 - R-11. Mỗi nghề PHẢI có bản đồ 3D với bối cảnh làm việc, đồ đặc trưng và vai theo dữ liệu, không rẽ nhánh theo id nghề trong engine. Giữ hành lang, bảng, bục, lớp 11A2, 10A5 và phòng làm việc của giáo viên. Ánh sáng PHẢI đổi theo giờ, nhà sáng và tối khác nhau. Bản đồ đổi phải reset vị trí, cùng bản đồ giữ vị trí.
-- R-12. Khi bật prefers-reduced-motion PHẢI bỏ tween camera, chuyển cảnh và nảy dấu chỉ đường. Giữ logic đi, tư thế và đường điều khiển. Hoạt ảnh theo mẫu 11A2, mỗi chu kỳ 1,27 m. Bám máy, góc, pha bước theo vectors-motion. Chất lượng PHẢI hạ khi trung vị 120 khung cuối dưới 45 fps, giữ low tới khi tải lại. Giảm tỉ lệ điểm ảnh và tắt bóng động ở mức thấp.
+- R-12. Khi bật prefers-reduced-motion PHẢI bỏ tween camera, chuyển cảnh và nảy dấu chỉ đường. Giữ logic đi, tư thế và đường điều khiển. Hoạt ảnh theo mẫu 11A2, mỗi chu kỳ 1,27 m. Bám máy, góc, pha bước theo vectors-motion. Chất lượng PHẢI hạ khi trung vị 120 khung cuối dưới 45 fps, giữ low tới khi tải lại. Ở mức thấp PHẢI tắt bóng động và đặt scene.environment = null. Đổi mức hiệu ứng KHÔNG ĐƯỢC đổi tỉ lệ điểm ảnh hay kích thước vùng vẽ để tránh phóng ảnh mờ (BUG-013). Khi khởi tạo hoặc đổi kích thước, hàm renderPixelRatio(width:number,height:number,dpr:number,software:boolean):number PHẢI trả min(dpr,1.6,2000/width) khi dùng GPU và min(1,840/width,640/height) với SwiftShader hay llvmpipe. Từng đầu vào số không hữu hạn hoặc không dương thay bằng 1 trước khi tính. Không làm tròn tỉ lệ. Kiểm tra theo vectors-resolution.json.
 - R-13. PHẢI tải động Three.js sau khi bấm bắt đầu và chỉ khi có thế giới 3D cùng WebGL2. Khi thiếu, hoặc khởi tạo thất bại, PHẢI chạy Phaser đúng một lần. Không ghép Three.js và Phaser vào cùng chunk. Trên trang đầu JS gzip ≤ 300 KiB, phần Three.js và mã cảnh nạp lười ≤ 700 KiB. PHẢI thu hồi tài nguyên GPU, listener và vòng lặp khi rời game.
 
 - R-14. Lúc đi, sau khi đo tia lệch vai và tia lùi theo R-7, nếu đoạn từ tâm nhân vật ở độ cao lift đến máy bị hộp cản che thì PHẢI thu lệch về 0 và đo lại tia lùi từ tâm. Dùng cùng biên an toàn 0,10 m ngang và 0,08 m dọc để tránh nhìn qua mép cửa. Khi mở cảnh PHẢI chọn góc một lần theo hướng đến look (angle), giữ pitch và zoom của người chơi. Thử lần lượt độ lệch tính bằng radian [offset, −offset, 0, 0.42, −0.42, π/2, −π/2]. offset là kết quả dialogueOffset đổi từ độ sang radian và nhân 0,56 như bản v8. Mỗi góc thử vai cùng dấu trước (0 chọn phải), rồi vai đối diện. Chọn phương án đầu tiên lùi được ít nhất min(zoom, 2.1) m. Nếu không đạt thì chọn phương án lùi xa nhất, khi bằng nhau giữ phương án trước. PHẢI trả về vai phải khi rời cảnh. Không sửa tọa độ người, va chạm, zoom hay tốc độ đi để né góc khuất. Vector ở vectors-camera.json dùng để kiểm thứ tự lựa chọn.
@@ -136,6 +136,7 @@ validate:world3d báo tên tệp kèm lỗi, exit 1 nếu có lỗi, 0 nếu s�
 | AC-031-35 | Vectors-camera, bàn khám, phòng họp và các điểm thật | Chọn vai khi mở cảnh với zoom 2,52 m, pitch 0,195 và lift 1,04 | Khớp 100% vector và lùi được ít nhất 1,5 m tại từng điểm |
 | AC-031-36 | Mép cửa chắn đường nhìn từ tâm nhưng tia vai phải thông | Đặt camera sau vai | Độ lệch về 0, máy dừng trước mép cửa |
 | AC-031-37 | Bốn mẫu áo có thẻ | Đo bề mặt vải và hai đầu dây | 100% khớp vectors-badge và độ hở trong [0,006..0,018] m |
+| AC-031-38 | Khung 1920 × 1080 DPR 1 trên GPU và vectors-resolution | Chuyển high sang low sau 120 mẫu 30 FPS, đổi khổ và thử phần mềm | Giữ 1920 × 1080 khi hạ mức, khớp 100% vector, không gọi resize khi hạ hiệu ứng |
 
 ## 5. Ghi chú kiểm thử
 
@@ -158,3 +159,4 @@ Giả định của agent — chỉ đổi 3D. Các nghề chưa có dữ liệu
 | 8 | 2026-12-18 | Thay sa bàn, bỏ kiểm ô, góc cố định, clip và fixture Kenney trong test 01–04, 08–10, 19–20, 24–29 vì sai hệ tọa độ và bộ xương. Thêm kiểm 31–34 cho đủ nghề. | ADR-011, ADR-013 |
 | 9 | 2026-12-18 | Chọn góc còn chỗ lùi khi mở lời kể và kiểm tia từ tâm qua mép cửa. Thêm AC-031-35, 36. AC-031-32 kiểm qua shoulderView và focusView vì tia cameraBack nay nằm trong navigation.ts. | BUG-009, ADR-013 |
 | 10 | 2026-12-18 | Khớp dây đeo và thẻ với bề mặt áo ở góc ngang. | BUG-010 |
+| 11 | 2026-12-18 | Giữ độ phân giải theo màn hình và renderer khi giảm hiệu ứng. | BUG-013, ADR-015 |

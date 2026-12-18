@@ -3,7 +3,16 @@ import type { Dir } from "../game/grid";
 import type { WorldData } from "../game/types";
 import type { Map3D, World3D } from "./types";
 
-/** R-14: trung vị 120 khung cuối; đã "low" thì giữ "low". */
+// R-12. Giữ nguyên mật độ điểm ảnh khi GPU chỉ cần giảm hiệu ứng.
+export function renderPixelRatio(width: number, height: number, dpr: number, software: boolean): number {
+  const positive = (n: number) => Number.isFinite(n) && n > 0 ? n : 1;
+  const w = positive(width);
+  return software
+    ? Math.min(1, 840 / w, 640 / positive(height))
+    : Math.min(positive(dpr), 1.6, 2000 / w);
+}
+
+/** R-12: trung vị 120 khung cuối; đã "low" thì giữ "low". */
 export function chooseQuality(fps: number[], current: "high" | "low"): "high" | "low" {
   if (current === "low") return "low";
   if (fps.length < 120) return current;
