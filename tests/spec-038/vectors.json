@@ -1,0 +1,17 @@
+[
+  ["revise",false,"C",[],null],
+  ["revise",true," A ",[],null],
+  ["revise",true," C ",[],{"value":"C","choice":null}],
+  ["file",false,"",[0],null],
+  ["file",true,"",[0],{"value":"B","choice":null}],
+  ["underline",false,"",[1],{"value":"B","choice":null}],
+  ["compose",false,"",[1,1],null],
+  ["compose",false,"",[1,0],{"value":"B A","choice":null}],
+  ["annotate",false,"",[1],null],
+  ["annotate",true,"",[0],{"value":"A","choice":0}],
+  ["annotate",true,"",[1],{"value":"B","choice":1}],
+  ["call",true,"",[2],null],
+  ["call",true,"",[0],{"value":"A","choice":null}],
+  ["schedule",false,"",[0],null],
+  ["schedule",true,"",[1],{"value":"B","choice":null}]
+]

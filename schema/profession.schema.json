@@ -151,6 +151,15 @@
       "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
       "items": { "$ref": "#/$defs/Line" }
     },
+    "Work": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "title", "items"],
+      "properties": {
+        "kind": { "enum": ["revise", "file", "underline", "compose", "annotate", "call", "schedule"] },
+        "title": { "$ref": "#/$defs/Line" },
+        "items": { "$ref": "#/$defs/Pair" }
+      }
+    },
     "Page": {
       "type": "object", "additionalProperties": false,
       "required": ["text"],
@@ -160,6 +169,7 @@
         "paper": { "$ref": "#/$defs/Line" },
         "crossed": { "$ref": "#/$defs/Line" },
         "action": { "$ref": "#/$defs/Line" },
+        "work": { "$ref": "#/$defs/Work" },
         "choices": { "$ref": "#/$defs/Pair" },
         "variants": { "$ref": "#/$defs/Pair" }
       }

@@ -1,15 +1,15 @@
 ---
 id: SPEC-014
 title: Kể chuyện và nhập vai có lựa chọn, không chấm điểm
-version: 5
+version: 6
 status: implemented
 features: [F3]
 owns: [src/game/story.ts, src/game/GamePlayer.tsx, src/game/scene.ts, src/game/types.ts, src/game/episode.ts, content/professions/giao-vien-thpt.json]
 owner: anh Son
 created: 2026-11-03
-approved_hash: cc639f535db21c95
+approved_hash: e093b4a69100e088
 approved_by: agent
-approved_at: 2026-12-17
+approved_at: 2026-12-18
 ---
 
 # SPEC-014 — Kể chuyện và nhập vai có lựa chọn
@@ -130,6 +130,8 @@ Với trang chọn cuối cảnh, UI PHẢI ghi lại lựa chọn khi chuyển 
 ### 3.6 Conformance vectors
 `tests/spec-014/vectors.json`: mỗi vector gồm `{ total, questions, actions: StoryAction[], expect: StoryState }`. Ví dụ `total = 2, questions = 1`, chuỗi hành động `start, interact, continue, interact, continue, continue` → `{ mode: "done", index: 1, total: 2, question: 0, questions: 1, seen: [0, 1] }`.
 
+- R-17. Trang có work PHẢI dùng SPEC-038 để thực hành trước khi tiến bằng R-14. Thay nút R-7, R-13 bằng xác nhận sau thao tác, chặn phím tắt R-15 trên toàn trang work, giữ thẻ R-5. PHẢI xóa nháp theo trang và giữ kết quả trong lượt. Dùng kết quả soạn câu hỏi khi dạy và khi khép sổ. Màn kết bổ sung sản phẩm đã làm theo R-4 của SPEC-038.
+
 ## 4. Tiêu chí chấp nhận
 
 | ID | Given | When | Then |
@@ -147,6 +149,7 @@ Với trang chọn cuối cảnh, UI PHẢI ghi lại lựa chọn khi chuyển 
 | AC-014-11 | Trang theo bảng R-14 | Thử next, 0, 1, chỉ số sai và trang cuối | Trả đúng page, choice hoặc null theo từng dòng, không sửa đầu vào |
 | AC-014-12 | GamePlayer có tập | Kiểm tra hiển thị và thao tác | Có nhãn hư cấu, giấy, gạch ngang, 2 nút khi chọn, nguồn, bỏ qua và chặn phím R-15 |
 | AC-014-13 | Tập Câu em gạch đi | Đi hết cả hai đường | 7 cảnh, chọn ở cảnh 5, lời của mẹ và việc tối khác nhau ở 6, 7, ba câu cuối |
+| AC-014-14 | GamePlayer với trang work | Đọc mã nối trang | Có thao tác, chặn phím tắt và kết quả ở màn kết |
 
 ## 5. Ghi chú kiểm thử
 - `node:test`. `story.ts` là test thuần, không mock. AC-014-06 dùng lại `tests/lib/play-day.mjs` nếu hợp, nếu không thì viết helper mới trong `tests/spec-014/` (không sửa file của spec khác).
@@ -169,3 +172,4 @@ Em đã chốt theo đề xuất dưới đây. Anh đồng ý thì đánh `[x]`
 | 3 | 2026-11-04 | AC-014-10: kiểm mọi nghề có bản đồ (≥ 6) thay vì đúng 6 nghề; mục 2 bỏ con số 6 | Thêm gói nghề mới (SPEC-015) làm test khóa AC-014-10 đỏ dù hành vi vẫn đúng; AC v2 đếm cứng số nghề (D6) |
 | 4 | 2026-11-08 | Bỏ AC-014-11 (kiểm hash test đã khóa); còn 10 AC | SPEC-032 bỏ hẳn cơ chế khóa test — AC này định nghĩa đúng cơ chế đó (ADR-007) |
 | 5 | 2026-12-17 | Bổ sung tập Câu em gạch đi và lựa chọn không điểm | ADR-012 |
+| 6 | 2026-12-18 | Thêm thao tác tự chọn theo trang của SPEC-038 | ADR-014 |

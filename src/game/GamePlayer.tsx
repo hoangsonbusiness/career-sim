@@ -12,6 +12,9 @@ import { chooseRenderer } from "../game3d/layout";
 import type { DaySimulation, Item, Segment } from "../types/profession";
 import { advancePage, type PageAction, type PageState } from "./episode";
 
+import { Practice, WorkSummary, LightSwitch } from "./practice/Practice";
+import type { Prop, Results, Result } from "./practice/work";
+
 type Confidence = NonNullable<Item["confidence"]>;
 
 /** Phần của file nghề mà game cần (R-6: không đọc `task`). */
@@ -75,6 +78,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
 
   const [story, setStory] = useState<StoryState>(storyRef.current);
   const [cursor, setCursor] = useState<PageState>({ page: 0, choice: null });
+  const [results, setResults] = useState<Results>({});
   const [loading, setLoading] = useState(false);
   const [changing, setChanging] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -96,6 +100,21 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   const ws = seg ? world.segments[seg.id] : null;
   const pages = seg?.pages;
   const page = pages?.[cursor.page];
+
+  const lightSwitch = !!results.schedule && !!pages && cursor.page === pages.length - 1 &&
+    story.index === story.total - 1;
+  const preview = useCallback((prop: Prop | null, word?: string) => {
+    game.current?.setWork?.(prop, results.revise, word ?? results.underline);
+  }, [results]);
+
+  useEffect(() => {
+    if (page?.work) return;
+    if (mode === "scene" && results.call && !results.schedule && pages?.some(p=>p.work?.kind === "call")) {
+      preview("phone");
+    } else if (mode === "scene" || mode === "walk") {
+      preview(null);
+    }
+  }, [mode, page, pages, results, preview]);
 
   const enterSegment = useCallback(async (s: StoryState) => {
     const segment = sim.segments[s.index];
@@ -178,9 +197,16 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
     return () => window.removeEventListener("keydown", onKey, true);
   }, [mode, imeOn]);
 
+  const finishWork = (result: Result) => {
+    if (!page?.work || storyRef.current.mode !== "scene") return;
+    setResults({ ...results, [page.work.kind]: result.value });
+    game.current?.setWork?.(null, results.revise, results.underline);
+    void next(result.choice ?? "next");
+  };
+
   // R-7: phím Space/Enter/E cũng là "Tiếp tục" khi đang xem cảnh.
   useEffect(() => {
-    if (mode !== "scene" || page?.choices) return;
+    if (mode !== "scene" || page?.choices || page?.work || lightSwitch) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.defaultPrevented || e.target instanceof Element && e.target.closest("a,summary,button")) return;
       if (e.key === " " || e.key === "Enter" || e.key.toLowerCase() === "e") { e.preventDefault(); void next(); }
@@ -188,8 +214,11 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
     // Bỏ qua phím vừa dùng để tương tác mở cảnh.
     const t = setTimeout(() => window.addEventListener("keydown", onKey), 200);
     return () => { clearTimeout(t); window.removeEventListener("keydown", onKey); };
-  }, [mode, next, page]);
+  }, [mode, next, page, lightSwitch]);
 
+  const question = results.revise;
+  const revisedSheet = pages?.some(p => p.work?.kind === "revise");
+  const lesson = pages?.some(p => p.work?.kind === "underline");
   const questions = sim.reflection_questions ?? [];
   const wide = renderer === "three";
   const place = wide && world3d && ws && seg ? world3d.maps[ws.map] : null;
@@ -279,14 +308,20 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
                 <p className="text-sm font-bold text-[var(--hud-accent)]">{seg.title}</p>
                 <p>{seg.narrative}</p>
               </section>}
-              {page && <section aria-live="polite" className="space-y-2 border-b border-[var(--hud-border)] pb-3">
+              {page?.work && <Practice page={page} work={page.work} results={results} preview={preview} onDone={finishWork} />}
+              {page && !page.work && <section aria-live="polite" className="space-y-2 border-b border-[var(--hud-border)] pb-3">
                 <p className="text-sm font-bold text-[var(--hud-accent)]">{page.speaker ?? seg.title}</p>
                 {(page.paper || page.crossed) && (
                   <blockquote className="rounded-sm border-l-4 border-amber-600 bg-amber-50 px-4 py-2 text-base whitespace-pre-line text-slate-900">
-                    {page.paper}
+                    {question && (revisedSheet || lightSwitch) ? question : page.paper}
+                    {lesson && question && <span className="block italic">{question}</span>}
                     {page.crossed && <span className="block"><s>{page.crossed}</s></span>}
                   </blockquote>
                 )}
+                {results.annotate && pages?.some(p=>p.work?.kind === "annotate") &&
+                  <blockquote className="rounded bg-amber-50 p-3 text-red-900 italic">{results.annotate}</blockquote>}
+                {results.call && cursor.page === 1 && pages?.[0].work?.kind === "call" &&
+                  <p className="text-sm italic hud-muted">Bạn · {results.call}</p>}
                 <p>{page.text}{page.variants && cursor.choice !== null && <> {page.variants[cursor.choice]}</>}</p>
                 {page.choices && page.choices.map((line, i) => (
                   <button type="button" key={line} onClick={() => void next(i === 0 ? 0 : 1)}
@@ -300,7 +335,8 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
               <div className="flex flex-wrap items-center gap-2">
                 {conf && <span className={`rounded px-1.5 text-xs ${conf.cls}`}>{conf.label}</span>}
                 {(citations[seg.id] ?? []).map((c) => <span key={c.id} className="min-w-0 text-slate-900"><Citation c={c} /></span>)}
-                {!page?.choices && <button className={`${primary} ml-auto`} onClick={() => void next()}>{page?.action ?? "Tiếp tục"}</button>}
+                {lightSwitch && <LightSwitch onOff={() => { preview("off"); void next(); }} />}
+                {!lightSwitch && !page?.work && !page?.choices && <button className={`${primary} ml-auto`} onClick={() => void next()}>{page?.action ?? "Tiếp tục"}</button>}
               </div>
             </div>
           </div>
@@ -328,7 +364,8 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
         <div className="absolute inset-0 flex items-center justify-center bg-black/50 p-4">
           <div className={`${frame} max-h-full w-full max-w-md space-y-3 overflow-auto p-5`}>
             <p className="text-xl font-bold">Hết một ngày làm {name}</p>
-            <p className="text-sm">Hôm nay bạn đã xem:</p>
+            {results.revise && <WorkSummary results={results} />}
+            <p className="text-sm">{results.revise ? "Những việc bạn đã làm" : "Hôm nay bạn đã xem:"}</p>
             <ol className="list-decimal space-y-1 pl-5 text-sm">
               {story.seen.map((i) => <li key={i}>{sim.segments[i].title}</li>)}
             </ol>

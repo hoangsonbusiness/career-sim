@@ -189,8 +189,14 @@ export interface Page {
   paper?: Line;
   crossed?: Line;
   action?: Line;
+  work?: Work;
   choices?: Pair;
   variants?: Pair;
+}
+export interface Work {
+  kind: "revise" | "file" | "underline" | "compose" | "annotate" | "call" | "schedule";
+  title: Line;
+  items: Pair;
 }
 export interface CareerLadder {
   /**

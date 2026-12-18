@@ -7,7 +7,7 @@ import type { WorldData } from "../game/types";
 import type { Dir, Pos } from "../game/grid";
 import type { World3D, Map3D, Target } from "./types";
 import { Person, wardrobe, type Assets } from "./actors";
-import { room } from "./architecture";
+import { room, updateBoard } from "./architecture";
 import { buildPlan, focusView, shoulderView, canStand, floorHit, move, relativeMove, routeToTarget, type Plan, type V } from "./navigation";
 import { createKeyTracker, keyAction, type KeyEffect, chooseQuality, dialogueOffset, followAlpha, isTap, lightingFor, modelKeys, turnAngle } from "./layout";
 
@@ -214,6 +214,7 @@ class Scene implements GameHandle {
     const m=this.data.maps[mapId];
     const changed=this.mapId!==mapId;
     const fade=changed&&this.mapId&&!this.reduced;
+    this.level?.hero.hold(null);
     this.setWalkEnabled(false);
     if(fade){
       this.shade.style.opacity="1";
@@ -329,6 +330,19 @@ class Scene implements GameHandle {
     this.face=atan2(tx-this.pos.x,tz-this.pos.z);
     this.setWalkEnabled(false);
     this.cb.onInteract();
+  }
+
+  setWork(prop: import("../game/practice/work").Prop | null, question?: string, word?: string) {
+    if (this.killed || !this.level) return;
+    this.level.hero.hold(prop);
+    if (question) {
+      for (const level of this.levels.values()) updateBoard(level.group, question, word);
+    }
+    if (prop === "off") {
+      this.lamp.intensity = 0;
+      this.hemi.intensity = .23;
+      this.scene.environmentIntensity = .06;
+    }
   }
 
   setTarget(t:Pos|null){

@@ -94,6 +94,12 @@ for (const file of files) {
         continue;
       }
       for (const page of s.pages) {
+        if (page?.work) {
+          const {kind, items} = page.work;
+          if (kind === "annotate" ? !page.choices || JSON.stringify(items) !== JSON.stringify(page.choices) : page.choices) {
+            invalid(s.id + " thao tác không khớp lựa chọn");
+          }
+        }
         if (page?.choices) {
           if (decision !== undefined || page.action) invalid(`${s.id} thừa lựa chọn hoặc nút tiếp`);
           decision = i;

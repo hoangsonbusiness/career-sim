@@ -13,6 +13,7 @@ export interface GameCallbacks {
 }
 
 export interface GameHandle {
+  setWork?: (prop: import("./practice/work").Prop | null, question?: string, word?: string) => void;
   /** Chuyển bản đồ (mờ dần 300 ms, R-10) và đặt người chơi ở spawn. */
   showMap: (mapId: string, segmentId?: string, time?: string) => Promise<void>;
   /** Đặt điểm việc hiện tại (mũi tên nhấp nháy); null = ẩn. */

@@ -95,6 +95,7 @@ export class Kit {
     plane.rotation.y=rot;
     plane.applyMatrix4(this.placement);
     this.group.add(plane);
+    return texture;
   }
   sign(x:number,y:number,z:number,w:number,h:number,rot:number,text:string,bg="#163e60"){
     this.label(x,y,z,w,h,rot,(c,W,H)=>{

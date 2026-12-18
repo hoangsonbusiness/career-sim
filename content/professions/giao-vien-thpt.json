@@ -92,12 +92,20 @@
         "basis": {"kind":"fact","text":"Khi chuẩn bị tiết đọc, giáo viên có thể dùng câu hỏi gợi mở để học sinh tự giải thích văn bản.","source_ids":["S26"],"confidence":"single_source"},
         "pages": [
           {
-            "text": "Bạn xem lại phiếu đọc của 10A5. Đến chữ “đợi”, bạn chợt nghĩ mình đã đoán hộ cả lớp.",
-            "paper": "Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ.\nBà đang đợi ai?",
-            "action": "Sửa câu hỏi trên phiếu"
+            "text": "Chữ “đợi” đã đoán hộ cả lớp. Bạn sẽ hỏi thế nào để học sinh tự tìm cách hiểu?",
+            "paper": "Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ.",
+            "work": {
+              "kind": "revise",
+              "title": "Phiếu đọc · 10A5",
+              "items": [
+                "Bà đang đợi ai?",
+                "Theo em, vì sao đèn còn sáng?"
+              ]
+            },
+            "action": "Kẹp phiếu vào bìa"
           },
           {
-            "text": "Bạn kẹp phiếu vào bìa 10A5. Mép sổ còn lịch gọi chiều nay với mẹ Linh, học sinh lớp 11A2.",
+            "text": "Phiếu đã nằm trong bìa 10A5. Mép sổ còn lịch gọi chiều nay với mẹ Linh, học sinh lớp 11A2.",
             "crossed": "Bà đang đợi ai?",
             "paper": "Theo em, vì sao đèn còn sáng?",
             "action": "Xem lại tin nhắn"
@@ -139,7 +147,15 @@
           {
             "speaker": "Cô Minh",
             "text": "Ừ. Để cô đọc riêng.",
-            "action": "Cất bài vào bìa 11A2"
+            "action": "Khép bìa",
+            "work": {
+              "kind": "file",
+              "title": "Giữ riêng bài của Linh",
+              "items": [
+                "Linh · Bài luyện viết",
+                "11A2"
+              ]
+            }
           }
         ],
         "task": {
@@ -160,21 +176,31 @@
         "basis": {"kind":"fact","text":"Giáo viên có thể gợi ý để học sinh tự đọc, trình bày và thảo luận cách hiểu của mình.","source_ids":["S26"],"confidence":"single_source"},
         "pages": [
           {
-            "text": "Cả nhóm đoán bà đợi cháu. Bàn cuối có tiếng cười.",
-            "paper": "Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ.\nTheo em, vì sao đèn còn sáng?"
+            "text": "Bạn đọc câu hỏi đã soạn. Một bạn đoán bà đợi cháu. Có tiếng cười ở bàn cuối.",
+            "paper": "Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ."
           },
           {
             "speaker": "Phúc · 10A5",
             "text": "Hay bà quên tắt, cô?",
-            "action": "Đưa viên phấn cho Phúc"
+            "action": "Mời Phúc giải thích"
           },
           {
             "speaker": "Cô Minh",
-            "text": "Em gạch dưới chữ nào làm em nghĩ vậy được không?"
+            "text": "Phúc thử chỉ ra chi tiết khiến em nghĩ vậy nhé."
           },
           {
             "speaker": "Phúc",
-            "text": "Ơ… em đoán thôi. Mà chữ “vẫn” nghe như bà biết đèn đang sáng."
+            "text": "Ơ… em đoán thôi. Nhưng em để ý chữ “vẫn”, rồi cả chỗ “ngoài ngõ” nữa.",
+            "work": {
+              "kind": "underline",
+              "title": "Phấn trắng · 10A5",
+              "items": [
+                "vẫn",
+                "ngoài ngõ"
+              ]
+            },
+            "paper": "Bà vẫn để đèn ngoài ngõ.",
+            "action": "Mời Mai nói tiếp"
           },
           {
             "speaker": "Mai",
@@ -219,7 +245,15 @@
           {
             "speaker": "Cô Hạnh",
             "text": "Đấy. Chị hay hỏi thêm “Đọc đến đấy, em hình dung ra gì?”. Có đứa nói ra được rồi mới viết được.",
-            "action": "Ghi câu hỏi lên mặt sau phiếu"
+            "action": "Mang phiếu đi chấm bài",
+            "work": {
+              "kind": "compose",
+              "title": "Mặt sau phiếu",
+              "items": [
+                "Em dựa vào chữ nào?",
+                "Đọc đến đấy, em hình dung ra gì?"
+              ]
+            }
           }
         ],
         "task": {
@@ -257,10 +291,18 @@
             "choices": [
               "Cô đọc rồi. Chi tiết nào khiến em nghĩ bố muốn đi theo? Gạch dưới rồi viết tiếp nhé.",
               "Cô đọc rồi. Mai trước giờ vào lớp, em kể riêng cho cô nghe lúc ấy em hình dung bố đứng đâu nhé?"
-            ]
+            ],
+            "work": {
+              "kind": "annotate",
+              "title": "Bút đỏ · Lời phê bên lề",
+              "items": [
+                "Cô đọc rồi. Chi tiết nào khiến em nghĩ bố muốn đi theo? Gạch dưới rồi viết tiếp nhé.",
+                "Cô đọc rồi. Mai trước giờ vào lớp, em kể riêng cho cô nghe lúc ấy em hình dung bố đứng đâu nhé?"
+              ]
+            }
           },
           {
-            "text": "Bạn gấp tờ giấy để mai trả tận tay Linh.",
+            "text": "Linh sẽ đọc lời nhắn này khi bạn trả bài tận tay vào ngày mai.",
             "action": "Khép bìa bài"
           }
         ],
@@ -285,6 +327,19 @@
         "narrative": "Bạn ra chỗ vắng trong phòng để nghe điện thoại. Linh chưa thấy lời phê.",
         "basis": {"kind":"fact","text":"Giáo viên chủ nhiệm có thể gọi điện trao đổi với gia đình về việc học của con.","source_ids":["S24","S28"],"confidence":"verified"},
         "pages": [
+          {
+            "text": "Điện thoại rung. Bạn khép bìa bài và đứng bên cửa sổ.",
+            "speaker": "Mẹ Linh",
+            "work": {
+              "kind": "call",
+              "title": "Cuộc gọi đến",
+              "items": [
+                "Em chào chị. Dạo này Linh viết ở nhà thế nào ạ?",
+                "Em nghe đây chị. Chị muốn trao đổi điều gì về bài của Linh?"
+              ]
+            },
+            "action": "Nghe mẹ Linh"
+          },
           {
             "speaker": "Mẹ Linh",
             "text": "Tối qua cháu cứ hỏi chị xem bài mẫu viết thế nào. Hay cô cho chị xin một đoạn để cháu nhìn vào mà học?"
@@ -353,8 +408,17 @@
         "basis": {"kind":"fact","text":"Thầy Nguyễn Cung Hoàng Nam kể có những tối thầy tiếp tục chuẩn bị bài ở nhà. Mỗi giáo viên có cách sắp xếp riêng.","source_ids":["S28"],"confidence":"single_source"},
         "pages": [
           {
-            "text": "Bạn bớt một ví dụ trong giáo án để 10A5 có thời gian viết tiếp.",
-            "action": "Lật sang trang 11A2"
+            "text": "Tiết sáng hết giờ khi lớp chưa kịp viết. Bạn sẽ dành lại phần nào cho các em?",
+            "action": "Lật sang trang 11A2",
+            "paper": "Đọc lại đoạn văn",
+            "work": {
+              "kind": "schedule",
+              "title": "Giáo án ngày mai · 10A5",
+              "items": [
+                "Viết tiếp từ chi tiết vừa gạch",
+                "Viết câu hỏi rồi đổi bài cho bạn"
+              ]
+            }
           },
           {
             "text": "Bạn xếp phiếu lên chồng bài.",

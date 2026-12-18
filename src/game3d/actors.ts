@@ -1,6 +1,8 @@
 // SPEC-031 v8 — khung MakeHuman 56 khớp của mẫu 11A2.
 import * as T from "three";
 import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
+import { poseTool } from "./poseTool";
+import type { Prop } from "../game/practice/work";
 import type { Model } from "./types";
 import { badgePath, stridePhase } from "./layout";
 
@@ -142,6 +144,28 @@ export class Person {
   readonly rest:T.Vector3;
   readonly height:number;
 
+  private prop: Prop | null = null;
+  private tools = new Map<Prop, T.Mesh>();
+
+  hold(prop: Prop | null) {
+    if (this.prop === prop) return;
+    this.prop = prop;
+    for (const tool of this.tools.values()) tool.visible = false;
+    if (!prop || prop === "off") return;
+    const existing = this.tools.get(prop);
+    if (existing) {
+      existing.visible = true;
+      return;
+    }
+    const shape = prop === "phone" ? new T.BoxGeometry(.078,.16,.014)
+      : prop === "paper" ? new T.BoxGeometry(.23,.30,.004)
+      : new T.CylinderGeometry(.006,.006,prop === "pen" ? .155 : .084,10);
+    const color = prop === "phone" ? 0x162735 : prop === "pen" ? 0xb52e27 : 0xfff8df;
+    const mesh = new T.Mesh(shape, new T.MeshStandardMaterial({color}));
+    this.bones[prop === "paper" ? 7 : 26].add(mesh);
+    this.tools.set(prop, mesh);
+  }
+
   constructor(assets:Assets,model:Model,readonly seated=false) {
     this.root=cloneSkeleton(assets.models.get(model.file)!) as T.Group;
     this.root.scale.setScalar(model.scale);
@@ -184,6 +208,9 @@ export class Person {
       b[k].rotation.set(sit?-1.47:-.386*swing-.21*fold-.042,0,-.117*s);
       b[k+1].rotation.set(sit?1.56:.076+.77*fold,0,.009*s);
       b[k+2].rotation.set(sit?-.08:.31*swing-.33*fold-.025,0,.038*s);
+    }
+    if (this.prop && this.prop !== "off") {
+      poseTool(b, this.prop, this.tools.get(this.prop)!, seconds);
     }
   }
 }

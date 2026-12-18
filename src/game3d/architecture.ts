@@ -155,7 +155,7 @@ function school(k:Kit){
     const badge=k.map.features.filter(f=>f.kind==="sign")[i].label!;
     k.sign(5.7,2.88,front+.136,4.3,.37,0,i<2?"TIÊN HỌC LỄ   •   HẬU HỌC VĂN":badge,"#a32b22");
     if(i===2)continue;
-    k.label(5.7,1.66,front+.287,4.54,1.44,0,(c,w,h)=>{
+    const texture = k.label(5.7,1.66,front+.287,4.54,1.44,0,(c,w,h)=>{
       c.fillStyle="#163c34";c.fillRect(0,0,w,h);
       for(let j=0;j<235;j++){c.fillStyle="rgba(213,230,224,0.017)";c.fillRect(k.random()*w,k.random()*h,k.random()*90,k.random()*12)}
       c.font="italic 39px serif";c.fillStyle="#e5f0de";c.fillText("Ngữ văn   ·   "+badge,66,71);
@@ -165,6 +165,7 @@ function school(k:Kit){
       c.fillText(i===0?"Đến đầu ngõ, tôi ngoái lại.":"Chuyến xe cuối đã về bến.",88,211);
       c.fillText(i===0?"Cánh cổng vẫn hé.":"Bà vẫn để đèn ngoài ngõ.",88,255);
     });
+    if (i === 1) k.group.userData.lessonBoard = texture;
   }
   for(const z of [-5.66,3.87]){
     b(k.wood,1.764,1.8,z,.075,1.08,1.32);b(0x12584c,1.71,1.8,z,.045,.999,1.25);
@@ -263,6 +264,26 @@ function shell(k:Kit){
     for(const dx of [-1,1])for(let j=0;j<7;j++)
       b(j%2?0xcebaa1:0xf6e5ca,-.6+dx*(1+j*.084),1.77,z+.17+j%2*.035,.12,1.98,.046);
   }
+}
+
+// Chỉ vẽ lại dòng câu hỏi và nét phấn khi người chơi sửa phiếu.
+export function updateBoard(group: THREE.Group, question: string, word?: string) {
+  const texture = group.userData.lessonBoard as THREE.CanvasTexture<HTMLCanvasElement> | undefined;
+  if (!texture) return;
+  const ctx = texture.image.getContext("2d")!;
+  ctx.fillStyle = "#163c34";
+  ctx.fillRect(45, 92, 950, 76);
+  ctx.fillRect(75, 260, 900, 22);
+  ctx.font = "italic 32px serif";
+  ctx.fillStyle = "#efe0aa";
+  ctx.fillText(question, 66, 138, 910);
+  const line = "Bà vẫn để đèn ngoài ngõ.";
+  if (word && line.includes(word)) {
+    ctx.font = "italic 28px serif";
+    const x = 88 + ctx.measureText(line.slice(0, line.indexOf(word))).width;
+    ctx.fillRect(x, 264, ctx.measureText(word).width, 4);
+  }
+  texture.needsUpdate = true;
 }
 
 export function room(map:Map3D,w:World3D,assets:Assets){
