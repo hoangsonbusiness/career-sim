@@ -13,7 +13,7 @@ Quy ước:
 
 [ADR-012](adr/ADR-012-nhap-vai-theo-kich-ban.md) bổ sung hướng nhập vai theo kịch bản trong SPEC-014. Tập Giáo viên THPT dùng chung luồng cho 2D và 3D. Mốc tích hợp hình ảnh 11A2 vẫn tính riêng.
 
-[ADR-011](adr/ADR-011-chuan-3d-11a2.md) ghi quyết định ngày 17/12/2026. Khi tiếp tục SIM, lấy [lớp 11A2](research/2026-12-17-lop-11a2/README.md) làm mẫu. Đối chiếu SPEC-031 v7 trước khi cập nhật hành vi camera và di chuyển. Giữ luồng kể chuyện SPEC-014, tự đi tới nhiệm vụ SPEC-037 và dự phòng 2D. Mốc tiếp theo của 3D là chơi trọn bảy phân đoạn Giáo viên THPT theo hướng mới.
+[ADR-011](adr/ADR-011-chuan-3d-11a2.md) lưu [mẫu lớp 11A2](research/2026-12-17-lop-11a2/README.md). [ADR-013](adr/ADR-013-3d-toan-bo-nghe.md) áp dụng góc nhìn sau vai, di chuyển liên tục và va chạm theo mét cho 22 nghề. Ứng dụng dùng SPEC-005 và SPEC-006 làm nền. Cột Spec dùng một mã chính để `npm run next` đọc được. SPEC-031 quản lý cảnh và điều khiển, SPEC-034 và SPEC-036 quản lý nội thất. SPEC-014 và SPEC-037 dùng chung cho cả 3D và 2D.
 
 | Mã | Hạng mục | Feature | Ưu tiên | Phụ thuộc | Spec |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Quy ước:
 | APP | Khung app: Next.js, routing, nạp content JSON, sinh type từ schema | — | P0 | — | SPEC-003 |
 | CAT | Danh mục nghề: lưới thẻ, lọc, tìm kiếm | F1 | P0 | APP | — |
 | PRO | Trang hồ sơ nghề + popover nguồn trích dẫn | F2, F5 | P0 | APP, CNT | SPEC-004 |
-| SIM | Màn chơi 3D theo mẫu 11A2 (ADR-011), kể chuyện và dự phòng 2D | F3 | P0 | APP, ENG | SPEC-005, SPEC-006, SPEC-014, SPEC-031, SPEC-037 |
+| SIM | Màn chơi 3D theo mẫu 11A2 (ADR-011), kể chuyện và dự phòng 2D | F3 | P0 | APP, ENG | SPEC-031 |
 | LAD | Lộ trình thăng tiến (đồ thị) | F4 | P0 | PRO | — |
 | REF | Tổng kết sau mô phỏng + lưu tín hiệu hành vi | F7 | P1 | SIM | — |
 | HOL | Trắc nghiệm Holland + gợi ý top 3 nghề | F6 | P1 | REF, CAT | — |

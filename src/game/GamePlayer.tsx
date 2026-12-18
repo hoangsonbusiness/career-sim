@@ -76,6 +76,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   const [story, setStory] = useState<StoryState>(storyRef.current);
   const [cursor, setCursor] = useState<PageState>({ page: 0, choice: null });
   const [loading, setLoading] = useState(false);
+  const [changing, setChanging] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [renderer, setRenderer] = useState<"three" | "phaser" | null>(null);
   const [coarse, setCoarse] = useState(false);
@@ -97,10 +98,16 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   const page = pages?.[cursor.page];
 
   const enterSegment = useCallback(async (s: StoryState) => {
-    const w = world.segments[sim.segments[s.index].id];
-    await game.current!.showMap(w.map); // SPEC-006 R-10
-    game.current!.setTarget(w.target);
-    game.current!.setWalkEnabled(true);
+    const segment = sim.segments[s.index];
+    const w = world.segments[segment.id];
+    setChanging(true);
+    try {
+      await game.current!.showMap(w.map, segment.id, segment.time);
+      game.current?.setTarget(w.target);
+      game.current?.setWalkEnabled(true);
+    } finally {
+      setChanging(false);
+    }
   }, [sim, world]);
 
   const openScene = useCallback(() => {
@@ -121,15 +128,19 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
         try {
           // SPEC-031 R-17: Three.js chỉ tải lúc này, và chỉ trên đường "three".
           const { mountGame3D } = await import("../game3d/scene3d");
-          game.current = await mountGame3D(host.current!, world, world3d!, cb);
+          if (!host.current) return;
+          const handle = await mountGame3D(host.current, world, world3d!, cb);
+          if (!host.current) { handle.destroy(); return; }
+          game.current = handle;
         } catch (e) {
-          console.error("Không mở được cảnh 3D, chuyển sang bản 2D", e); // R-16: dự phòng Phaser một lần
+          console.warn("Không mở được cảnh 3D, chuyển sang bản 2D", e);
           used = "phaser";
         }
       }
       if (used === "phaser") {
         const { mountGame } = await import("./scene"); // SPEC-006 R-16: Phaser chỉ tải lúc này
-        game.current = mountGame(host.current!, world, cb);
+        if (!host.current) return;
+        game.current = mountGame(host.current, world, cb);
       }
       setRenderer(used);
       await enterSegment(dispatch("start"));
@@ -180,11 +191,15 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   }, [mode, next, page]);
 
   const questions = sim.reflection_questions ?? [];
-  const anchor = useAnchor(game.current, ws?.npc ?? null, mode === "scene" && !page);
+  const wide = renderer === "three";
+  const place = wide && world3d && ws && seg ? world3d.maps[ws.map] : null;
+  const anchor = useAnchor(game.current, ws?.npc ?? null, mode === "scene" && !page && !wide);
   const conf = seg?.basis.confidence ? CONFIDENCE[seg.basis.confidence] : null;
 
   return (
-    <div className="relative h-[75vh] min-h-[420px] w-full overflow-hidden rounded-lg bg-[#2a1f18] select-none" style={{ fontFamily: "var(--hud-font)" }}>
+    <div data-renderer={renderer ?? "intro"} data-mode={mode}
+      className={`${wide ? "fixed inset-0 z-40 h-[100dvh]" : "relative h-[75vh] min-h-[420px] rounded-lg"} w-full overflow-hidden bg-[#2a1f18] select-none`}
+      style={{ fontFamily: "var(--hud-font)" }}>
       <div ref={host} className="absolute inset-0" />
 
       {mode === "intro" && (
@@ -205,24 +220,31 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
 
       {/* HUD (R-8): chỉ giờ minh họa và số phần, không chỉ số */}
       {seg && (
-        <div className="pointer-events-none absolute left-2 top-2">
+        <div className="game-clock pointer-events-none absolute left-2 top-2">
           <div className={`${frame} px-2 py-1 text-xs font-bold`}>~{seg.time} · Phần {story.index + 1}/{story.total}</div>
         </div>
       )}
 
       {mode === "walk" && ws && (
-        <div className="absolute left-1/2 top-12 -translate-x-1/2">
+        <div className="game-objective absolute left-1/2 top-12 -translate-x-1/2">
           <button
             type="button"
+            disabled={changing}
             onClick={() => game.current?.walkTo(ws.target)}
             className={`${frame} pointer-events-auto px-3 py-1.5 text-sm font-bold`}
           >▶ {ws.quest}</button>
         </div>
       )}
 
+      {wide && <a href={`/nghe/${professionId}/`} className="game-exit" aria-label="Rời game, về hồ sơ nghề">Thoát</a>}
+      {place && seg && mode === "walk" && <div className="game-place">
+        <strong>{place.targets[seg.id].name}</strong>
+        <span>{place.title}</span>
+      </div>}
+
       {/* SPEC-031 R-22: thanh gợi ý phím */}
       {mode === "walk" && renderer && (
-        <div className="pointer-events-none absolute bottom-2 left-2">
+        <div className="game-controls pointer-events-none absolute bottom-2 left-2">
           <div className={`${frame} flex max-w-[min(36rem,90vw)] flex-wrap items-center gap-x-4 gap-y-1 px-3 py-1.5 text-xs`}>
             {coarse ? (
               <>
@@ -234,6 +256,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
                 <span><span className="hud-key">W A S D / ←↑↓→</span>Di chuyển</span>
                 <span><span className="hud-key">E</span>Tương tác</span>
                 {renderer === "three" && <span><span className="hud-key">Kéo chuột</span>Xoay camera</span>}
+                {wide && <span><span className="hud-key">V</span>Góc máy</span>}
               </>
             )}
             {imeOn && <span className="w-full text-[var(--hud-accent)]">⚠ Bộ gõ tiếng Việt đang bật: tắt bộ gõ (thường là Ctrl + Shift) hoặc dùng phím mũi tên để giữ phím đi liên tục.</span>}
@@ -244,14 +267,18 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
       {/* Cảnh (R-4, R-5, R-6) */}
       {mode === "scene" && seg && (
         <>
-          {!page && <div
+          {!page && !wide && <div
             className="pointer-events-none absolute z-10 w-[min(22rem,80%)] -translate-x-1/2 -translate-y-full"
             style={anchor ? { left: anchor.x, top: anchor.y - 8 } : { left: "50%", top: "40%" }}
           >
             <div className={`${frame} px-3 py-2 text-sm`}>{seg.narrative}</div>
           </div>}
-          <div className="absolute inset-x-2 bottom-2 z-20 flex max-h-[calc(100%-3rem)] justify-center">
+          <div className="game-panel absolute inset-x-2 bottom-2 z-20 flex max-h-[calc(100%-3rem)] justify-center">
             <div key={cursor.page} className={`${frame} w-full max-w-xl space-y-2 overflow-y-auto p-3`}>
+              {wide && !page && <section className="space-y-2 border-b border-[var(--hud-border)] pb-3">
+                <p className="text-sm font-bold text-[var(--hud-accent)]">{seg.title}</p>
+                <p>{seg.narrative}</p>
+              </section>}
               {page && <section aria-live="polite" className="space-y-2 border-b border-[var(--hud-border)] pb-3">
                 <p className="text-sm font-bold text-[var(--hud-accent)]">{page.speaker ?? seg.title}</p>
                 {(page.paper || page.crossed) && (
@@ -306,7 +333,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
               {story.seen.map((i) => <li key={i}>{sim.segments[i].title}</li>)}
             </ol>
             <a href={`/nghe/${professionId}/`} className={`${primary} inline-block`}>Về hồ sơ nghề</a>
-            <p className="text-xs hud-muted">Hình ảnh: Kenney.nl (CC0)</p>
+            {!wide && <p className="text-xs hud-muted">Hình ảnh: Kenney.nl (CC0)</p>}
             {renderer === "three" && credits3d.length > 0 && <p className="text-xs hud-muted">Mô hình 3D: {credits3d.join(", ")}</p>}
           </div>
         </div>

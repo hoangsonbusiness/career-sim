@@ -7,9 +7,9 @@ import bpy
 OUT = os.environ.get("PILOT_OUT", "/tmp/pilot-assets")
 os.makedirs(OUT, exist_ok=True)
 
-OAK, LIGHT, EDGE, DARK = "BD7147", "E9AE69", "955538", "593B36"
-CREAM, GOLD, INK, GREEN = "FFF1CF", "F8BD56", "294253", "25756E"
-RED, BLUE, SAGE, PAPER = "E45546", "6CACC2", "96C49E", "FFF9E7"
+OAK, LIGHT, EDGE, DARK = "905630", "B67E4C", "473D34", "593B36"
+CREAM, GOLD, INK, GREEN = "E2D8C3", "B88A55", "294253", "31534B"
+RED, BLUE, SAGE, PAPER = "9F392D", "5B8796", "9BAF9A", "FFF9E7"
 BOOKS = (RED, GOLD, BLUE, GREEN, CREAM, SAGE, INK)
 
 
@@ -64,24 +64,35 @@ def notebook(z):
 
 
 def desk():
-    legs(.52, .235, .72)
-    box(OAK, 0, .25, .56, 1.02, .045, .245)
-    box(EDGE, 0, 0, .69, 1.16, .59, .07)
-    box(LIGHT, 0, 0, .757, 1.2, .64, .077, .032)
-    box(OAK, 0, 0, .51, 1.05, .51, .044)
-    box(BLUE, -.21, 0, .56, .29, .46, .052)
-    notebook(.796)
+    # Bàn gỗ, yếm sau, hộc kéo và ray kim loại.
+    for x in (-.68, .68):
+        for y in (-.31, .31):
+            box(INK, x, y, .365, .048, .048, .73, .005)
+            box(DARK, x, y, .022, .06, .06, .044, .003)
+        box(INK, x, 0, .68, .048, .64, .045)
+    box(OAK, 0, .328, .51, 1.34, .024, .39, .004)
+    box(EDGE, 0, 0, .71, 1.46, .732, .035, .005)
+    box(LIGHT, 0, 0, .744, 1.52, .78, .04, .008)
+    for z in (.4,.548):
+        box(OAK, -.418, 0, z, .43,.59,.143,.007)
+        box(GOLD, -.418,-.305,z,.155,.019,.016,.002)
+    notebook(.765)
 
 
 def chair():
-    legs(.218, .2, .41)
-    box(EDGE, 0, 0, .408, .56, .55, .08)
-    box(LIGHT, 0, 0, .46, .56, .55, .06)
-    for x in (-.22, .22):
-        box(EDGE, x, -.23, .675, .05, .06, .47)
-    box(OAK, 0, -.237, .837, .56, .075, .213, .03)
-    for x in (-.22, .22):
-        box(GOLD, x, -.279, .84, .03, .01, .03)
+    # Ghế học sinh quay về -Z trong Three.js.
+    for x in (-.184,.184):
+        for y in (-.174,.174):
+            h=.79 if y<0 else .42
+            box(GREEN,x,y,h/2,.032,.032,h,.003)
+            box(INK,x,y,.016,.04,.04,.032,.002)
+        box(GREEN,x,0,.26,.03,.35,.025,.003)
+    box(OAK,0,0,.43,.454,.42,.039,.005)
+    box(LIGHT,0,0,.452,.459,.423,.008,.002)
+    for z in (.68,.791):
+        box(LIGHT,0,-.2,z,.46,.037,.099,.008)
+        for x in (-.184,.184):
+            box(INK,x,-.221,z,.015,.007,.016,.002)
 
 
 def table():
@@ -125,30 +136,26 @@ def cabinet():
 
 
 def board():
-    for x in (-1.18, 1.18):
-        box(DARK, x, .04, .71, .065, .07, 1.42)
-    box(EDGE, 0, 0, 1.38, 2.85, .115, 1.34)
-    box("16594F", 0, -.061, 1.38, 2.71, .02, 1.20)
-    box(LIGHT, 0, -.065, .725, 2.86, .20, .067)
-    box(CREAM, 0, -.092, 2.02, 2.82, .055, .044)
-    box(PAPER, -.64, -.137, .777, .128, .037, .034)
-    box(BLUE, 1, -.117, .80, .257, .075, .077)
-    # Phấn màu, hình tam giác và hệ trục.
-    for x, z, length, angle in ((-.73, 1.45, .80, 0), (-.73, 1.45, .80, 90),
-                                 (-.54, 1.25, .7, -40), (-.84, 1.67, .45, 30)):
-        box(CREAM, x, -.078, z, length, .01, .022, 0, angle)
-    for x, z, length, angle in ((.58, 1.1, .94, 0), (.345, 1.44, .83, -55),
-                                 (.815, 1.44, .83, 55), (.58, 1.44, .47, 0)):
-        box(GOLD if angle == 0 else PAPER, x, -.078, z, length, .01, .024, 0, angle)
+    box(EDGE,0,0,.797,4.68,.102,1.56,.008)
+    box("1A443C",0,-.051,.797,4.57,.022,1.47,.003)
+    box(CREAM,0,-.084,.04,4.69,.155,.04,.004)
+    for x in (-2.3,2.3):
+        box(LIGHT,x,-.06,.798,.018,.027,1.53,.002)
+    for i, color in enumerate([PAPER,GOLD,BLUE]):
+        box(color,-1.63+i*.14,-.116,.07,.107,.013,.014,.002)
+    box("424B4C",1.46,-.099,.083,.24,.086,.046,.008)
+    box("CACCAB",1.46,-.099,.109,.24,.086,.014,.003)
 
 
 def podium():
-    box(EDGE, 0, 0, .07, .84, .58, .14)
-    box(OAK, 0, 0, .53, .69, .49, .85)
-    box(GREEN, 0, -.25, .57, .52, .025, .57)
-    box(GOLD, 0, -.27, .58, .15, .02, .15, .01, 45)
-    box(LIGHT, 0, 0, .98, .94, .63, .09)
-    notebook(1.025)
+    box(DARK,0,0,.055,1.58,.68,.11)
+    box(OAK,0,0,.478,1.64,.7,.797,.008)
+    for i in range(9):
+        box(LIGHT if i%2 else OAK,-.735+i*.184,-.355,.49,.179,.023,.734,.003)
+    box(EDGE,0,0,.87,1.72,.753,.046,.006)
+    box(LIGHT,0,0,.908,1.8,.825,.04,.007)
+    for i in range(5):
+        box(RED if i%2 else CREAM,-.44+i*.008,-.033,.936+i*.017,.30,.37,.017,.001)
 
 
 def plant():
@@ -193,6 +200,9 @@ def export(build):
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.join()
     obj = bpy.context.object
+    bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+    obj.location = (0, 0, obj.dimensions.z / 2)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     obj.name = obj.data.name = name
     material = bpy.data.materials.new(name)
     material.use_nodes = True

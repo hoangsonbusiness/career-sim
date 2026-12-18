@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPEC-036 — dựng 10 model pilot bằng Blender rồi nén bằng gltfpack, sau đó kiểm ngân sách.
+// SPEC-036 — dựng 10 model nội thất bằng Blender rồi nén bằng gltfpack, sau đó kiểm ngân sách.
 //   npm run assets:pilot                 # dựng lại toàn bộ (cần Blender + gltfpack)
 //   npm run assets:pilot -- --check      # chỉ kiểm ngân sách trên file đã có (không cần Blender)
 //   npm run assets:pilot -- --blender <file> --gltfpack <file>
@@ -11,7 +11,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT_DIR = join(root, "public/game3d/pilot");
+const OUT_DIR = join(root, "public/game3d/fittings");
 const PY_SCRIPT = join(root, "scripts/blender/build-pilot-assets.py");
 const MODELS = ["bin", "cabinet", "board", "chair", "desk", "plant", "podium", "rug", "table", "bookcase"];
 const MAX_BYTES = 61440; // R-1: 60 KB

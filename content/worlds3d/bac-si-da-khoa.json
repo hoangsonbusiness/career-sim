@@ -1,0 +1,78 @@
+{
+  "profession_id": "bac-si-da-khoa",
+  "models": {
+    "doctor": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#ffffff", "gear": "medical" },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "chair": { "file": "/game3d/fittings/chair.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "supervisor": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#ffffff", "gear": "medical" },
+    "nurse": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#419eaf", "gear": "scrubs" },
+    "elder": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#a1a6a7", "gear": "senior" },
+    "guest": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d7c9a4", "gear": "civil" }
+  },
+  "player_model": "doctor",
+  "npc_models": { "truong-khoa": "supervisor", "truong-khoa-cc": "supervisor", "dieu-duong": "nurse", "chu-tu": "elder", "nguoi-nha": "guest", "tiep-don": "nurse" },
+  "maps": {
+    "phong-kham": {
+      "style": "clinic",
+      "title": "Bệnh viện An Phú · Khu khám bệnh",
+      "accent": "#166970",
+      "spawn": [
+        0,
+        4
+      ],
+      "yaw": 0,
+      "bounds": [
+        -8,
+        -6,
+        8,
+        7
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "plant", "x": -7.35, "z": -5, "rot": 0 },
+        { "model": "cabinet", "x": -1.8, "z": -5.34, "rot": 0 },
+        { "model": "bin", "x": 7.22, "z": 5.36, "rot": 0 },
+        { "model": "chair", "x": 3.94, "z": -2.31, "rot": 180 },
+        { "model": "chair", "x": -5.4, "z": -4.4, "rot": 180 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "conference", "x": -5.31, "z": -3.31, "rot": 0 },
+        { "kind": "partition", "x": -2.43, "z": -4.12, "rot": 90 },
+        { "kind": "door", "x": -3.3, "z": -0.62, "rot": 0, "label": "Giao ban" },
+        { "kind": "desk", "x": 0.57, "z": -3.88, "rot": 0, "label": "Phòng khám nội" },
+        { "kind": "patient", "x": 4, "z": -4, "rot": 0, "label": "Khám bệnh" },
+        { "kind": "cart", "x": 5.2, "z": -4.55, "rot": 0 },
+        { "kind": "screen", "x": 2.41, "z": -3.8, "rot": 90 },
+        { "kind": "patient", "x": 5.68, "z": 3.66, "rot": 180, "label": "Cấp cứu" },
+        { "kind": "cart", "x": 4.6, "z": 4.42, "rot": 0 },
+        { "kind": "partition", "x": 3.8, "z": 1.34, "rot": 0 },
+        { "kind": "drugs", "x": 7.55, "z": 1, "rot": 90 },
+        { "kind": "counter", "x": -5.7, "z": 4.72, "rot": 180, "label": "TIẾP ĐÓN" },
+        { "kind": "bench", "x": -1.51, "z": 0.04, "rot": 0 },
+        { "kind": "bench", "x": -5.6, "z": 0.33, "rot": 0 },
+        { "kind": "sign", "x": 0.33, "z": -5.8, "rot": 0, "label": "PHÒNG KHÁM NỘI" },
+        { "kind": "sign", "x": 5.63, "z": 6.9, "rot": 180, "label": "CẤP CỨU" }
+      ],
+      "people": [
+        { "id": "truong-khoa", "x": -4.07, "z": -2.3, "yaw": 0 },
+        { "id": "truong-khoa-cc", "x": 4.61, "z": 2.75, "yaw": -60 },
+        { "id": "dieu-duong", "x": 1.36, "z": -1.95, "yaw": -15 },
+        { "id": "chu-tu", "x": 3.94, "z": -2.31, "yaw": 0, "pose": "sit" },
+        { "id": "nguoi-nha", "x": -0.68, "z": -1.44, "yaw": 90 },
+        { "id": "tiep-don", "x": -5.02, "z": 5.73, "yaw": 180 }
+      ],
+      "targets": {
+        "bs1-giao-ban": { "name": "Phòng giao ban", "at": [-4.2, -1.18], "look": [-4.07, -2.3] },
+        "bs2-phan-loai": { "name": "Bàn điều dưỡng", "at": [1.37, -1.14], "look": [1.36, -1.95] },
+        "bs3-don-thuoc": { "name": "Bàn khám bệnh", "at": [0.31, -2.77], "look": [0.57, -3.88] },
+        "bs4-dau-bung": { "name": "Giường khám", "at": [3.92, -1.28], "look": [3.94, -2.31] },
+        "bs5-chia-thoi-gian": { "name": "Bàn khám bệnh", "at": [0.71, -2.88], "look": [0.57, -3.88] },
+        "bs6-ho-so-sai": { "name": "Góc tư vấn", "at": [0.1, -1.36], "look": [-0.68, -1.44] },
+        "bs7-tro-nang": { "name": "Phòng cấp cứu", "at": [3.66, 2.64], "look": [4.61, 2.75] }
+      }
+    }
+  }
+}

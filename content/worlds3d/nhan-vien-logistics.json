@@ -1,0 +1,75 @@
+{
+  "profession_id": "nhan-vien-logistics",
+  "models": {
+    "store": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#3b8da4", "gear": "vest" },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "lead": { "file": "/game3d/people/minh.glb", "license": "/game3d/people/License.txt", "scale": 1.02, "tint": "#96bfdd", "gear": "civil" },
+    "builder": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#6594b0", "gear": "vest" },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" },
+    "worker": { "file": "/game3d/people/mechanic.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#aad6da", "gear": "civil" }
+  },
+  "player_model": "store",
+  "npc_models": { "truong-nhom": "lead", "truong-nhom-hop": "lead", "nhan-vien-kho": "builder", "khach-hang": "man", "tai-xe": "worker" },
+  "maps": {
+    "kho-van": {
+      "style": "warehouse",
+      "title": "Sao Biển · Kho vận",
+      "accent": "#206779",
+      "spawn": [
+        0.3,
+        5.62
+      ],
+      "yaw": 10,
+      "bounds": [
+        -10,
+        -7,
+        10,
+        8
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "cabinet", "x": -9.5, "z": 0.26, "rot": 270 },
+        { "model": "plant", "x": -7.75, "z": 6.53, "rot": 0 },
+        { "model": "bin", "x": -2.91, "z": 0.6, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "rack", "x": 4.8, "z": -5.78, "rot": 0 },
+        { "kind": "rack", "x": 8.24, "z": -5.78, "rot": 0 },
+        { "kind": "rack", "x": 5.6, "z": 0.07, "rot": 90 },
+        { "kind": "crates", "x": 3.05, "z": -0.25, "rot": 0 },
+        { "kind": "truck", "x": 8.36, "z": 3.76, "rot": 180 },
+        { "kind": "partition", "x": 0.61, "z": -4.88, "rot": 90 },
+        { "kind": "conference", "x": -4.83, "z": -4.32, "rot": 0 },
+        { "kind": "partition", "x": -7.77, "z": -2.35, "rot": 0 },
+        { "kind": "door", "x": -4.92, "z": -2.35, "rot": 0, "label": "Phòng họp" },
+        { "kind": "partition", "x": -2.02, "z": -2.35, "rot": 0 },
+        { "kind": "desk", "x": -4.15, "z": 0.76, "rot": 0, "label": "Vận đơn" },
+        { "kind": "ledger", "x": -7.55, "z": 1.76, "rot": 0, "label": "Chứng từ" },
+        { "kind": "sign", "x": -4.17, "z": -6.88, "rot": 0, "label": "SAO BIỂN" },
+        { "kind": "crates", "x": 2.64, "z": 5.76, "rot": 0 },
+        { "kind": "printer", "x": -6.18, "z": 1.76, "rot": 0 },
+        { "kind": "notice", "x": -8.2, "z": -6.77, "rot": 0, "label": "Lịch tàu" },
+        { "kind": "locker", "x": -9.53, "z": 4, "rot": 270 }
+      ],
+      "people": [
+        { "id": "truong-nhom", "x": -2.39, "z": 1.8, "yaw": -70 },
+        { "id": "truong-nhom-hop", "x": -2.47, "z": -4.43, "yaw": -28 },
+        { "id": "nhan-vien-kho", "x": 3.81, "z": 1.36, "yaw": 0 },
+        { "id": "khach-hang", "x": -7.19, "z": -4.21, "yaw": 60 },
+        { "id": "tai-xe", "x": 6.45, "z": 3.76, "yaw": -80 }
+      ],
+      "targets": {
+        "lg1-don-hang": { "name": "Bàn tiếp nhận", "at": [-3.13, 2.11], "look": [-2.39, 1.8] },
+        "lg2-ho-so": { "name": "Bàn chứng từ", "at": [-4.03, 1.82], "look": [-4.15, 0.76] },
+        "lg3-to-khai": { "name": "Tờ khai nháp", "at": [-4.62, 1.87], "look": [-4.15, 0.76] },
+        "lg4-hang-tre": { "name": "Phòng họp", "at": [-2.76, -3.45], "look": [-2.47, -4.43] },
+        "lg5-chia-thoi-gian": { "name": "Khu kiểm hàng", "at": [3.07, 2.01], "look": [3.81, 1.36] },
+        "lg6-khai-gia-thap": { "name": "Bàn khách hàng", "at": [-6.84, -3.32], "look": [-7.19, -4.21] },
+        "lg7-lech-so-kien": { "name": "Kho · Kiểm đếm", "at": [3.7, 2.47], "look": [3.81, 1.36] }
+      }
+    }
+  }
+}

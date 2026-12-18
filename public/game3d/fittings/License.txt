@@ -1,0 +1,14 @@
+
+	Nội thất tỉ lệ thật (CC0) — bộ nội thất dựng riêng bằng Blender
+
+	Created/distributed by dự án "Một Ngày Làm Nghề"
+	Creation date: 2026-12-18
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0, do dự án tự tạo)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	Asset do dự án tự dựng bằng script scripts/blender/build-pilot-assets.py
+	(không dùng asset của bên thứ ba), nên không có ràng buộc bản quyền bên ngoài.
+	Dựng lại bằng: npm run assets:pilot

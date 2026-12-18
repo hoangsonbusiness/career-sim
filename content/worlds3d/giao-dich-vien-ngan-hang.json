@@ -1,0 +1,73 @@
+{
+  "profession_id": "giao-dich-vien-ngan-hang",
+  "models": {
+    "teller": { "file": "/game3d/people/tailored.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#64869c", "gear": "staff" },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "manager": { "file": "/game3d/people/tailored.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#99a5ba", "gear": "civil" },
+    "director": { "file": "/game3d/people/tailored.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#6b8798", "gear": "civil" },
+    "customer": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#769bb2", "gear": "civil" },
+    "older": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d0acba", "gear": "senior" },
+    "guard": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#87aec1", "gear": "guard" }
+  },
+  "player_model": "teller",
+  "npc_models": { "truong-phong": "manager", "truong-phong-kho": "director", "khach-mo-tk": "customer", "ba-cu": "older", "bao-ve": "guard" },
+  "maps": {
+    "chi-nhanh": {
+      "style": "lobby",
+      "title": "Ngân hàng Sông Xanh",
+      "accent": "#174e7b",
+      "spawn": [
+        0.05,
+        4.33
+      ],
+      "yaw": 8,
+      "bounds": [
+        -8,
+        -6,
+        8,
+        7
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "plant", "x": -7.24, "z": 5.62, "rot": 0 },
+        { "model": "plant", "x": 7.17, "z": 5.52, "rot": 0 },
+        { "model": "bin", "x": -2.46, "z": -0.43, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "counter", "x": 0, "z": -0.24, "rot": 0, "label": "GIAO DỊCH  02" },
+        { "kind": "counter", "x": 3.58, "z": -0.24, "rot": 0, "label": "GIAO DỊCH  03" },
+        { "kind": "sign", "x": 0.28, "z": -5.87, "rot": 0, "label": "Ngân hàng Sông Xanh" },
+        { "kind": "partition", "x": -3.12, "z": -4.12, "rot": 90 },
+        { "kind": "door", "x": -4.31, "z": -1.94, "rot": 0, "label": "Kho quỹ" },
+        { "kind": "bench", "x": 6.73, "z": 2.67, "rot": 90 },
+        { "kind": "bench", "x": -6.71, "z": 3.09, "rot": 270 },
+        { "kind": "poster", "x": -7.7, "z": -0.04, "rot": 270, "label": "Sông Xanh" },
+        { "kind": "window", "x": -4.54, "z": 6.95, "rot": 180 },
+        { "kind": "vault", "x": -6.06, "z": -5.14, "rot": 0 },
+        { "kind": "atm", "x": 7.23, "z": 4.65, "rot": 90 },
+        { "kind": "desk", "x": 5.14, "z": -4.86, "rot": 0 },
+        { "kind": "partition", "x": 3.62, "z": -4.12, "rot": 90 },
+        { "kind": "notice", "x": 1.34, "z": -5.66, "rot": 0, "label": "Tỷ giá" },
+        { "kind": "locker", "x": -1.6, "z": -5.42, "rot": 0 }
+      ],
+      "people": [
+        { "id": "truong-phong", "x": 5.1, "z": -3.76, "yaw": 0 },
+        { "id": "truong-phong-kho", "x": -5.07, "z": -3.65, "yaw": 0 },
+        { "id": "khach-mo-tk", "x": -0.96, "z": 0.77, "yaw": 180 },
+        { "id": "ba-cu", "x": 1.14, "z": 0.8, "yaw": 180 },
+        { "id": "bao-ve", "x": -4.17, "z": 4.82, "yaw": 90 }
+      ],
+      "targets": {
+        "gd1-mo-quay": { "name": "Kho quỹ", "at": [-4.66, -2.76], "look": [-5.07, -3.65] },
+        "gd2-ho-so-mo-tk": { "name": "Quầy giao dịch", "at": [-0.9, -1.24], "look": [-0.96, 0.77] },
+        "gd3-dau-hieu-lua-dao": { "name": "Quầy chính", "at": [0.01, -1.27], "look": [0.01, -0.24] },
+        "gd4-khach-cao-tuoi": { "name": "Quầy tư vấn", "at": [1.17, -1.23], "look": [1.14, 0.8] },
+        "gd5-chi-tieu-bao-hiem": { "name": "Phòng trưởng nhóm", "at": [5.07, -2.75], "look": [5.1, -3.76] },
+        "gd6-chia-thoi-gian": { "name": "Quầy chính", "at": [0.16, -1.48], "look": [0, -0.24] },
+        "gd7-lech-quy": { "name": "Đối chiếu quỹ", "at": [-5.84, -3.65], "look": [-5.07, -3.65] }
+      }
+    }
+  }
+}

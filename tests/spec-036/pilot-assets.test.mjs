@@ -10,7 +10,7 @@ import { collectPlacements, groupByModel, estimateDrawCalls } from "../../src/ga
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p) => readFileSync(join(root, p), "utf8");
-const PILOT = "public/game3d/pilot";
+const PILOT = "public/game3d/fittings";
 const MODELS = ["bin", "cabinet", "board", "chair", "desk", "plant", "podium", "rug", "table", "bookcase"];
 
 /** Đọc chunk JSON của GLB + kiểm magic: trả null nếu không phải GLB hợp lệ. */
@@ -72,7 +72,7 @@ test("AC-036-04 worlds3d khai 10 model pilot, ≥ 8 ở trường và ≥ 5 ở 
   for (const m of MODELS) {
     const entry = w.models[m];
     assert.ok(entry, `thiếu model ${m} trong worlds3d`);
-    assert.equal(entry.license, "/game3d/pilot/License.txt", `${m}: license sai`);
+    assert.equal(entry.license, "/game3d/fittings/License.txt", `${m}: license sai`);
     assert.ok(existsSync(join(root, "public", entry.file)), `${m}: file ${entry.file} không tồn tại`);
   }
   const inProps = new Set(w.maps.truong.props.map((p) => p.model));
@@ -122,4 +122,20 @@ test("AC-036-07 draw call bản đồ trường sau khi thay model ≤ 60", () =
   ]));
   const calls = estimateDrawCalls(groupByModel(collectPlacements(w.maps.truong)), prims);
   assert.ok(calls <= 60, `draw call ${calls} > 60`);
+});
+
+test("AC-036-09 đồ dùng theo mét của mẫu sau vai",async()=>{
+  const {GLTFLoader}=await import("three/addons/loaders/GLTFLoader.js");
+  const {MeshoptDecoder}=await import("three/addons/libs/meshopt_decoder.module.js");
+  const {Box3,Vector3}=await import("three");
+  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const dims=async k=>{
+    const bytes=readFileSync(join(PILOT,k+".glb"));
+    const asset=await loader.parseAsync(Uint8Array.from(bytes).buffer,"");
+    return new Box3().setFromObject(asset.scene).getSize(new Vector3());
+  };
+  assert.ok((await dims("board")).x>=3);
+  assert.ok((await dims("chair")).x<.6);
+  const h=(await dims("desk")).y;
+  assert.ok(h>=.72&&h<=.9);
 });

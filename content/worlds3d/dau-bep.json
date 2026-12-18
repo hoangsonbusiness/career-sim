@@ -1,0 +1,70 @@
+{
+  "profession_id": "dau-bep",
+  "models": {
+    "chef": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#fff9ed", "gear": "chef" },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "customer": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#769bb2", "gear": "civil" },
+    "cook": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#c7633b", "gear": "apron" }
+  },
+  "player_model": "chef",
+  "npc_models": { "bep-truong": "chef", "bep-truong-kho": "chef", "phuc-vu": "customer", "phu-bep": "cook" },
+  "maps": {
+    "bep-nha-hang": {
+      "style": "kitchen",
+      "title": "Bếp Nhà · Khu món nóng",
+      "accent": "#9d3923",
+      "spawn": [
+        -0.6,
+        4.27
+      ],
+      "yaw": -8,
+      "bounds": [
+        -8,
+        -6,
+        8,
+        7
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "bin", "x": -6.25, "z": 2.64, "rot": 0 },
+        { "model": "cabinet", "x": 6.73, "z": 5.82, "rot": 0 },
+        { "model": "bin", "x": 3.53, "z": -4.12, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "stove", "x": 0.35, "z": -5.3, "rot": 0 },
+        { "kind": "stove", "x": 3, "z": -5.3, "rot": 0 },
+        { "kind": "sink", "x": -2.13, "z": -5.31, "rot": 0 },
+        { "kind": "cold", "x": -6.49, "z": -5.47, "rot": 0 },
+        { "kind": "cold", "x": -7.39, "z": -3.04, "rot": 270 },
+        { "kind": "island", "x": -0.76, "z": -1.88, "rot": 0 },
+        { "kind": "island", "x": 1.63, "z": -1.88, "rot": 0 },
+        { "kind": "plates", "x": 7.5, "z": -3.82, "rot": 90 },
+        { "kind": "counter", "x": 4.17, "z": 2.92, "rot": 180, "label": "RA MÓN" },
+        { "kind": "door", "x": -4.53, "z": -1.73, "rot": 0, "label": "Kho lạnh" },
+        { "kind": "partition", "x": -3.65, "z": -4.14, "rot": 90 },
+        { "kind": "sign", "x": 0.16, "z": -5.88, "rot": 0, "label": "BẾP NÓNG" },
+        { "kind": "plates", "x": -7.49, "z": 2.43, "rot": 270 },
+        { "kind": "island", "x": -4.23, "z": 2.55, "rot": 180 },
+        { "kind": "notice", "x": 7.74, "z": 0.78, "rot": 90, "label": "Phiếu món" },
+        { "kind": "sink", "x": -1.5, "z": 6.33, "rot": 180 }
+      ],
+      "people": [
+        { "id": "bep-truong", "x": 4.73, "z": -1.45, "yaw": 0 },
+        { "id": "bep-truong-kho", "x": -5.36, "z": -3.6, "yaw": 25 },
+        { "id": "phuc-vu", "x": 4.07, "z": 4.1, "yaw": 180 },
+        { "id": "phu-bep", "x": -2.47, "z": 2.14, "yaw": -90 }
+      ],
+      "targets": {
+        "db1-dau-ca": { "name": "Bếp trưởng", "at": [4.39, -0.38], "look": [4.73, -1.45] },
+        "db2-soat-ve-sinh": { "name": "Khu sơ chế", "at": [-0.96, -0.65], "look": [-0.76, -1.88] },
+        "db3-xep-nguyen-lieu": { "name": "Kho lạnh", "at": [-6.42, -4.14], "look": [-6.49, -5.47] },
+        "db4-khach-di-ung": { "name": "Quầy ra món", "at": [4.09, 1.94], "look": [4.07, 4.1] },
+        "db5-do-thua": { "name": "Kho lạnh", "at": [-4.93, -2.64], "look": [-5.36, -3.6] },
+        "db6-chia-thoi-gian": { "name": "Bếp nóng", "at": [0.73, -4.16], "look": [0.35, -5.3] },
+        "db7-gio-cao-diem": { "name": "Phiếu gọi món", "at": [4.99, 1.81], "look": [4.45, 2.92] }
+      }
+    }
+  }
+}

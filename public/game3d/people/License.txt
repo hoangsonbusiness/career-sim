@@ -1,0 +1,8 @@
+MakeHuman · CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+https://static.makehumancommunity.org/assets/assetpacks.html
+Geometry and UVs from the 11A2 reference and the MakeHuman data port in HumanityOS
+https://github.com/Shaostoul/Humanity/tree/main/assets/models/characters/makehuman
+Raw MakeHuman revision a8bc2d54ff0ac92e78ff71431b1023eda42bf482.
+Rigged meshes combined and trimmed for this project. See CREDITS.md for the inputs.

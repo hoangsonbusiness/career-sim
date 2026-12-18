@@ -1,0 +1,127 @@
+{
+  "profession_id": "dieu-duong",
+  "models": {
+    "nurse": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#419eaf", "gear": "scrubs" },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "chair": { "file": "/game3d/fittings/chair.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "uniform": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#68afb8", "gear": "scrubs" },
+    "elder": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#a1a6a7", "gear": "senior" },
+    "guest": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d7c9a4", "gear": "civil" },
+    "older": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d0acba", "gear": "senior" },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" },
+    "visitor": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#aa8298", "gear": "civil" },
+    "homeF": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#e79474", "gear": "civil" },
+    "desk": { "file": "/game3d/fittings/desk.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bookcase": { "file": "/game3d/fittings/bookcase.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "rug": { "file": "/game3d/fittings/rug.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "table": { "file": "/game3d/fittings/table.glb", "license": "/game3d/fittings/License.txt", "scale": 1 }
+  },
+  "player_model": "nurse",
+  "npc_models": { "dd-ca-dem": "uniform", "bn-12": "elder", "bn-3": "guest", "bn-5": "older", "bn-9": "man", "nguoi-nha": "visitor" },
+  "maps": {
+    "khoa-noi": {
+      "style": "clinic",
+      "title": "Khoa Nội · Khu điều trị",
+      "accent": "#267d78",
+      "spawn": [
+        0,
+        4
+      ],
+      "yaw": 0,
+      "bounds": [
+        -8,
+        -6,
+        8,
+        7
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "plant", "x": -7.4, "z": 6.09, "rot": 0 },
+        { "model": "bin", "x": 6.7, "z": 1.84, "rot": 0 },
+        { "model": "chair", "x": -6.53, "z": -2.54, "rot": 180 },
+        { "model": "chair", "x": -3.85, "z": -2.54, "rot": 180 },
+        { "model": "chair", "x": -0.99, "z": -2.54, "rot": 180 },
+        { "model": "chair", "x": 1.07, "z": -2.54, "rot": 180 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "counter", "x": 4.8, "z": -3.65, "rot": 0, "label": "ĐIỀU DƯỠNG" },
+        { "kind": "drugs", "x": 5.35, "z": -5.63, "rot": 0 },
+        { "kind": "cart", "x": 7.13, "z": -4.2, "rot": 0 },
+        { "kind": "partition", "x": 2.35, "z": -4.11, "rot": 90 },
+        { "kind": "sign", "x": 4.62, "z": -5.85, "rot": 0, "label": "KHOA NỘI" },
+        { "kind": "patient", "x": -6.53, "z": -4.32, "rot": 0, "label": "Giường 12" },
+        { "kind": "patient", "x": -3.85, "z": -4.32, "rot": 0, "label": "Giường 03" },
+        { "kind": "screen", "x": -5.25, "z": -4.4, "rot": 90 },
+        { "kind": "partition", "x": -2.36, "z": -4.11, "rot": 90 },
+        { "kind": "patient", "x": -0.99, "z": -4.32, "rot": 0, "label": "Giường 05" },
+        { "kind": "patient", "x": 1.07, "z": -4.32, "rot": 0, "label": "Giường 09" },
+        { "kind": "sign", "x": -5.42, "z": -5.86, "rot": 0, "label": "BUỒNG 1" },
+        { "kind": "sign", "x": 0, "z": -5.86, "rot": 0, "label": "BUỒNG 2" },
+        { "kind": "drugs", "x": -4.88, "z": 6.59, "rot": 180 },
+        { "kind": "counter", "x": -4.88, "z": 4.79, "rot": 180, "label": "QUẦY THUỐC" },
+        { "kind": "bench", "x": -7.22, "z": 1.23, "rot": 270 },
+        { "kind": "bench", "x": 4.77, "z": 3.22, "rot": 0 },
+        { "kind": "notice", "x": 7.58, "z": 1.23, "rot": 90, "label": "Giờ thăm bệnh" }
+      ],
+      "people": [
+        { "id": "dd-ca-dem", "x": 5.04, "z": -2.53, "yaw": 0 },
+        { "id": "bn-12", "x": -6.53, "z": -2.54, "yaw": 0, "pose": "sit" },
+        { "id": "bn-3", "x": -3.85, "z": -2.54, "yaw": 0, "pose": "sit" },
+        { "id": "bn-5", "x": -0.99, "z": -2.54, "yaw": 0, "pose": "sit" },
+        { "id": "bn-9", "x": 1.07, "z": -2.54, "yaw": 0, "pose": "sit" },
+        { "id": "nguoi-nha", "x": -4.18, "z": 0.14, "yaw": 55 }
+      ],
+      "targets": {
+        "d1-ban-giao": { "name": "Bàn giao ca", "at": [4.46, -1.48], "look": [5.04, -2.53] },
+        "d2-phieu-theo-doi": { "name": "Buồng 1 · Giường 12", "at": [-6.49, -1.4], "look": [-6.53, -2.54] },
+        "d3-y-lenh": { "name": "Quầy thuốc", "at": [-4.69, 3.66], "look": [-4.88, 4.79] },
+        "d4-nguoi-nha": { "name": "Hành lang khoa Nội", "at": [-3.31, 0.61], "look": [-4.18, 0.14] },
+        "d5-hai-chuong": { "name": "Buồng 2 · Giường 5", "at": [-0.89, -1.39], "look": [-0.99, -2.54] },
+        "d6-ra-vien": { "name": "Buồng 1 · Giường 3", "at": [-3.63, -1.43], "look": [-3.85, -2.54] }
+      }
+    },
+    "nha": {
+      "style": "home",
+      "title": "Góc làm việc · Ở nhà",
+      "accent": "#745749",
+      "spawn": [
+        0.6,
+        2.1
+      ],
+      "yaw": 10,
+      "bounds": [
+        -4.5,
+        -3.7,
+        4.5,
+        4.8
+      ],
+      "lighting": "evening",
+      "props": [
+        { "model": "desk", "x": -0.43, "z": -2.61, "rot": 0 },
+        { "model": "bookcase", "x": -3.85, "z": -2.14, "rot": 270 },
+        { "model": "rug", "x": -0.2, "z": 0.05, "rot": 0 },
+        { "model": "plant", "x": -2.37, "z": -2.83, "rot": 0 },
+        { "model": "cabinet", "x": 3.31, "z": -3.28, "rot": 0 },
+        { "model": "table", "x": -2.18, "z": 2.37, "rot": 0 },
+        { "model": "bin", "x": -1.65, "z": -2.52, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "sofa", "x": -3.72, "z": 0.8, "rot": 270 },
+        { "kind": "lamp", "x": -3.77, "z": -0.87, "rot": 0 },
+        { "kind": "bed", "x": 3.33, "z": 2.04, "rot": 90 },
+        { "kind": "poster", "x": 1.65, "z": -3.37, "rot": 0, "label": "Mỗi ngày một trang" },
+        { "kind": "window", "x": -0.6, "z": -3.63, "rot": 0 }
+      ],
+      "people": [],
+      "targets": {
+        "d7-sau-ca": { "name": "Bàn làm việc", "at": [0.16, -1.55], "look": [-0.43, -2.61] }
+      },
+      "return_lighting": "evening",
+      "outfit": "homeF"
+    }
+  }
+}

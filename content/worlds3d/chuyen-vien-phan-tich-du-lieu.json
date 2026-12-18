@@ -1,0 +1,90 @@
+{
+  "profession_id": "chuyen-vien-phan-tich-du-lieu",
+  "models": {
+    "analyst": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#90c6d7", "gear": "staff" },
+    "chair": { "file": "/game3d/fittings/chair.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bookcase": { "file": "/game3d/fittings/bookcase.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "rug": { "file": "/game3d/fittings/rug.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "table": { "file": "/game3d/fittings/table.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" },
+    "lead": { "file": "/game3d/people/minh.glb", "license": "/game3d/people/License.txt", "scale": 1.02, "tint": "#96bfdd", "gear": "civil" },
+    "data": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#ebebee", "gear": "staff" },
+    "visitor": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#aa8298", "gear": "civil" },
+    "guest": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d7c9a4", "gear": "civil" }
+  },
+  "player_model": "analyst",
+  "npc_models": { "truong-nhom-du-lieu": "man", "quan-ly-marketing": "lead", "truong-nhom-du-lieu-hop": "data", "ky-su-du-lieu": "visitor", "dong-nghiep": "guest" },
+  "maps": {
+    "van-phong-du-lieu": {
+      "style": "office",
+      "title": "Chợ Xanh · Dữ liệu",
+      "accent": "#11786d",
+      "spawn": [
+        -1.05,
+        3.9
+      ],
+      "yaw": -3,
+      "bounds": [
+        -8,
+        -6,
+        8,
+        7
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "chair", "x": -5.32, "z": -3.85, "rot": 180 },
+        { "model": "chair", "x": -4.29, "z": -3.85, "rot": 180 },
+        { "model": "chair", "x": -5.46, "z": -1.79, "rot": 0 },
+        { "model": "chair", "x": -4.46, "z": -1.79, "rot": 0 },
+        { "model": "plant", "x": -7.27, "z": -5.23, "rot": 0 },
+        { "model": "plant", "x": -2.7, "z": 0.32, "rot": 0 },
+        { "model": "bookcase", "x": 7.53, "z": -2.4, "rot": 90 },
+        { "model": "cabinet", "x": 7.5, "z": -0.73, "rot": 90 },
+        { "model": "rug", "x": -4.92, "z": 2.96, "rot": 0 },
+        { "model": "table", "x": -5.33, "z": 3.12, "rot": 0 },
+        { "model": "plant", "x": 6.99, "z": 5.91, "rot": 0 },
+        { "model": "bin", "x": 1.63, "z": 0.43, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "conference", "x": -5.08, "z": -2.8, "rot": 0 },
+        { "kind": "partition", "x": -2.1, "z": -4.15, "rot": 90 },
+        { "kind": "partition", "x": -5.98, "z": -0.42, "rot": 0 },
+        { "kind": "sign", "x": -5.04, "z": -5.82, "rot": 0, "label": "Phòng họp" },
+        { "kind": "chart", "x": 0.22, "z": 0.43, "rot": 0, "label": "Báo cáo vận hành" },
+        { "kind": "pinboard", "x": 0.4, "z": -5.56, "rot": 0, "label": "Báo cáo vận hành" },
+        { "kind": "window", "x": -1.12, "z": -5.89, "rot": 0 },
+        { "kind": "window", "x": 5.22, "z": -5.89, "rot": 0 },
+        { "kind": "desk", "x": 5.4, "z": -4.49, "rot": 0, "label": "Chợ Xanh · Dữ liệu" },
+        { "kind": "partition", "x": 3.27, "z": -4.09, "rot": 90 },
+        { "kind": "sign", "x": 5.38, "z": -5.81, "rot": 0, "label": "Trưởng phòng" },
+        { "kind": "sofa", "x": -7.24, "z": 3, "rot": 270 },
+        { "kind": "lamp", "x": -7.25, "z": 1.18, "rot": 0 },
+        { "kind": "poster", "x": -7.71, "z": 5.37, "rot": 270, "label": "Chợ Xanh · Dữ liệu" },
+        { "kind": "chart", "x": 5.96, "z": 3.12, "rot": 90, "label": "Báo cáo vận hành" },
+        { "kind": "sign", "x": 4.96, "z": 6.88, "rot": 180, "label": "Chợ Xanh · Dữ liệu" },
+        { "kind": "desk", "x": -3.9, "z": 5.76, "rot": 180, "label": "Báo cáo vận hành" },
+        { "kind": "printer", "x": 2.66, "z": -5.41, "rot": 0 }
+      ],
+      "people": [
+        { "id": "truong-nhom-du-lieu", "x": 1.85, "z": -1, "yaw": -45 },
+        { "id": "quan-ly-marketing", "x": -6.2, "z": -1.52, "yaw": 0 },
+        { "id": "truong-nhom-du-lieu-hop", "x": -3.35, "z": -4.48, "yaw": 180 },
+        { "id": "ky-su-du-lieu", "x": -1.41, "z": -2, "yaw": 25 },
+        { "id": "dong-nghiep", "x": -6, "z": 4.25, "yaw": 120 }
+      ],
+      "targets": {
+        "da1-ke-hoach": { "name": "Nhóm dữ liệu", "at": [1.1, -0.51], "look": [1.85, -1] },
+        "da2-du-lieu-ca-nhan": { "name": "Bàn làm việc", "at": [0.23, 1.48], "look": [0.22, 0.43] },
+        "da3-bieu-do": { "name": "Phòng họp", "at": [-6.31, -0.94], "look": [-6.2, -1.52] },
+        "da4-doanh-so-giam": { "name": "Bàn kỹ sư dữ liệu", "at": [-0.64, -1.55], "look": [-1.41, -2] },
+        "da5-chia-thoi-gian": { "name": "Hồ sơ trên bàn", "at": [-0.36, 1.53], "look": [0.28, 0.42] },
+        "da6-xin-file": { "name": "Phòng họp", "at": [-6.31, -0.94], "look": [-6.2, -1.52] },
+        "da7-so-trung": { "name": "Phòng họp", "at": [-2.91, -3.38], "look": [-3.35, -4.48] }
+      }
+    }
+  }
+}

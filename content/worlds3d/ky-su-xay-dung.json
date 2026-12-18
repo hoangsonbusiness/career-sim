@@ -1,0 +1,113 @@
+{
+  "profession_id": "ky-su-xay-dung",
+  "models": {
+    "site": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#f0aa2c", "gear": "site" },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "builder": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#6594b0", "gear": "vest" },
+    "homeM": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#709ca4", "gear": "civil" },
+    "desk": { "file": "/game3d/fittings/desk.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bookcase": { "file": "/game3d/fittings/bookcase.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "rug": { "file": "/game3d/fittings/rug.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "table": { "file": "/game3d/fittings/table.glb", "license": "/game3d/fittings/License.txt", "scale": 1 }
+  },
+  "player_model": "site",
+  "npc_models": { "cong-nhan-1": "builder", "cong-nhan-2": "builder", "chi-huy-truong": "site", "chu-dau-tu": "site", "cong-nhan-3": "site", "cong-nhan-4": "builder" },
+  "maps": {
+    "cong-truong": {
+      "style": "site",
+      "title": "Công trường · Khu nhà cao tầng",
+      "accent": "#b65e1a",
+      "spawn": [
+        0.34,
+        6.53
+      ],
+      "yaw": 4,
+      "bounds": [
+        -10,
+        -8,
+        10,
+        9
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "bin", "x": 5.49, "z": 0.24, "rot": 0 },
+        { "model": "cabinet", "x": 9.53, "z": 0.71, "rot": 90 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "barrier", "x": -1.84, "z": 3.82, "rot": 0 },
+        { "kind": "barrier", "x": 2.57, "z": 3.82, "rot": 0 },
+        { "kind": "scaffold", "x": -6.39, "z": -3.52, "rot": 0 },
+        { "kind": "scaffold", "x": -6.38, "z": -6.71, "rot": 0 },
+        { "kind": "steel", "x": -0.72, "z": -5.63, "rot": 0 },
+        { "kind": "steel", "x": -3.06, "z": -0.07, "rot": 0 },
+        { "kind": "canopy", "x": 6.78, "z": 0.86, "rot": 0 },
+        { "kind": "pinboard", "x": 6.68, "z": -0.35, "rot": 0, "label": "Bảng tiến độ" },
+        { "kind": "desk", "x": 7.14, "z": 1.42, "rot": 0, "label": "Nhật ký" },
+        { "kind": "crates", "x": 8, "z": -5.14, "rot": 0 },
+        { "kind": "tools", "x": -9.58, "z": 0.46, "rot": 270 },
+        { "kind": "fence", "x": -0.32, "z": -7.37, "rot": 0 },
+        { "kind": "locker", "x": -7.87, "z": 6.23, "rot": 180 },
+        { "kind": "truck", "x": 6.97, "z": 5.9, "rot": 180 }
+      ],
+      "people": [
+        { "id": "cong-nhan-1", "x": -0.83, "z": 4.75, "yaw": 12 },
+        { "id": "cong-nhan-2", "x": -6.19, "z": -1.94, "yaw": 24 },
+        { "id": "chi-huy-truong", "x": 1.75, "z": -3.94, "yaw": 13 },
+        { "id": "chu-dau-tu", "x": 5.53, "z": 1.32, "yaw": 3 },
+        { "id": "cong-nhan-3", "x": -8.26, "z": 1.72, "yaw": 90 },
+        { "id": "cong-nhan-4", "x": 4.14, "z": -5.49, "yaw": 32 }
+      ],
+      "targets": {
+        "x1-kiem-tra-dau-ca": { "name": "Cổng công trường", "at": [0.04, 5.14], "look": [-0.83, 4.75] },
+        "x2-gian-giao": { "name": "Khu giàn giáo", "at": [-5.59, -1.25], "look": [-6.19, -1.94] },
+        "x3-do-be-tong": { "name": "Sàn tầng 5", "at": [1.44, -2.91], "look": [1.75, -3.94] },
+        "x4-phan-loai-vi-pham": { "name": "Bảng tiến độ", "at": [6.08, 0.62], "look": [6.68, -0.35] },
+        "x5-chu-dau-tu": { "name": "Lán chỉ huy", "at": [5.34, 2.11], "look": [5.53, 1.32] },
+        "x6-mua-lon": { "name": "Sàn thi công", "at": [0.05, -3.47], "look": [-0.72, -5.63], "rain": true }
+      }
+    },
+    "nha": {
+      "style": "home",
+      "title": "Góc làm việc · Ở nhà",
+      "accent": "#455e5f",
+      "spawn": [
+        0.6,
+        2.1
+      ],
+      "yaw": 10,
+      "bounds": [
+        -4.5,
+        -3.7,
+        4.5,
+        4.8
+      ],
+      "lighting": "evening",
+      "props": [
+        { "model": "desk", "x": -0.43, "z": -2.61, "rot": 0 },
+        { "model": "bookcase", "x": -3.85, "z": -2.14, "rot": 270 },
+        { "model": "rug", "x": -0.2, "z": 0.05, "rot": 0 },
+        { "model": "plant", "x": -2.37, "z": -2.83, "rot": 0 },
+        { "model": "cabinet", "x": 3.31, "z": -3.28, "rot": 0 },
+        { "model": "table", "x": -2.18, "z": 2.37, "rot": 0 },
+        { "model": "bin", "x": -1.65, "z": -2.52, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "sofa", "x": -3.72, "z": 0.8, "rot": 270 },
+        { "kind": "lamp", "x": -3.77, "z": -0.87, "rot": 0 },
+        { "kind": "bed", "x": 3.33, "z": 2.04, "rot": 90 },
+        { "kind": "poster", "x": 1.65, "z": -3.37, "rot": 0, "label": "Mỗi ngày một trang" },
+        { "kind": "window", "x": -0.6, "z": -3.63, "rot": 0 }
+      ],
+      "people": [],
+      "targets": {
+        "x7-buoi-toi": { "name": "Bàn làm việc", "at": [0.16, -1.55], "look": [-0.43, -2.61] }
+      },
+      "return_lighting": "evening",
+      "outfit": "homeM"
+    }
+  }
+}

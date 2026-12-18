@@ -61,7 +61,7 @@ Anh Son duyệt [hướng nhập vai theo kịch bản](specs/adr/ADR-012-nhap-v
 
 Anh Son chọn [mẫu lớp 11A2](specs/research/2026-12-17-lop-11a2/README.md) làm chuẩn hình ảnh cho các cảnh 3D. Theo [ADR-011](specs/adr/ADR-011-chuan-3d-11a2.md), dùng tỷ lệ cơ thể tự nhiên, góc nhìn thứ ba sau vai, bước đi liên tục và chất liệu, ánh sáng sát môi trường nghề ở Việt Nam.
 
-Mẫu chỉ cho thử tuyến hành lang vào lớp. Ứng dụng chính tại thời điểm duyệt còn dùng cảnh thu nhỏ. Mục tiêu tiếp theo của phần 3D là tích hợp đủ bảy phân đoạn Giáo viên THPT, bao gồm nhà buổi sáng, trường và nhà buổi tối. Giữ chế độ 2D cho nghề chưa có 3D hoặc thiết bị không tương thích.
+Ngày 18/12/2026, [ADR-013](specs/adr/ADR-013-3d-toan-bo-nghe.md) mở rộng mẫu 11A2 cho cả 22 nghề. Ứng dụng chính có 154 phân đoạn 3D, gồm trọn ngày của cô Minh ở nhà, lớp 11A2, lớp 10A5 và phòng giáo viên. Người chơi bấm nhiệm vụ để tự đi, dùng phím hoặc chạm sàn và kéo để xoay góc nhìn. Khi thiếu cảnh 3D, thiếu WebGL2 hoặc không tải được tài nguyên, game dùng Phaser 2D.
 
 ### 6.3 Thiết kế nhiệm vụ ban đầu
 

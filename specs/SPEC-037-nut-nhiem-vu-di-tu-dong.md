@@ -1,15 +1,15 @@
 ---
 id: SPEC-037
-title: Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D
-version: 1
+title: Bấm nhiệm vụ để đi tới sự kiện trong cả 2D và 3D
+version: 2
 status: implemented
 features: [F3]
 owns: [src/game/grid.ts, src/game/scene.ts, src/game/GamePlayer.tsx, src/game3d/scene3d.ts, tests/spec-037/**]
 owner: agent
 created: 2026-11-08
-approved_hash: a685b5a7257327bb
+approved_hash: b3482ce40c7ae50a
 approved_by: agent
-approved_at: 2026-11-09
+approved_at: 2026-12-18
 ---
 
 # SPEC-037 — Bấm dòng nhiệm vụ để tự đi tới chỗ sự kiện
@@ -29,6 +29,9 @@ Người chơi thấy dòng nhiệm vụ `▶ Ngồi vào bàn, xem lại giáo 
 ## 3. Thiết kế
 
 ### 3.1 Thuật ngữ
+
+Từ v2, các quy định về ô, BFS, hướng đứng và hợp đồng grid.ts bên dưới chỉ áp dụng cho Phaser. Cả hai đường hiển thị dùng chung GameHandle.
+
 - **Điểm việc (target)**: ô của sự kiện, do `setTarget` đặt; có mũi tên nhấp nháy.
 - **Chỗ đứng (stand spot)**: ô đi được, kề target; đứng đó và quay mặt vào target thì mở được việc.
 
@@ -66,6 +69,8 @@ walkTo: (target: Pos | null) => void;
 - **R-7**: Nút nhiệm vụ PHẢI giữ nội dung chữ hiện tại (`▶ {quest}`), giữ vị trí, và không được chặn thao tác kéo xoay camera ở phần còn lại của màn hình. *Lý do: không đổi giao diện đã chốt ở SPEC-031 R-21/R-22.*
 - **R-8**: Hành vi cũ PHẢI giữ nguyên: bấm vào ô đi được thì đi tới đó (không tự tương tác), bấm vào ô target thì đi tới chỗ đứng và tự tương tác. *Lý do: không phá hành vi đang dùng.*
 
+- R-9. Bản 3D PHẢI dùng routeToTarget theo SPEC-031 R-5. showMap nhận thêm mã phân đoạn và giờ. walkTo của nút và thao tác chạm PHẢI dùng at, look của cùng phân đoạn, ngay cả khi trùng tọa độ 2D. Không có đường giữ nguyên trạng thái. Đã đứng tại điểm thì tự mở việc sau khi dừng. Lý do: giữ động tác tới nơi trong không gian mét.
+
 ### 3.4 Bảng chuyển trạng thái của `walkTo`
 
 | `walkEnabled` | `target` | `routeToTarget` | Kết quả |
@@ -89,12 +94,16 @@ Không thêm mã lỗi. Mọi trường hợp không đi được đều trả `
 | AC-037-04 | `src/game/scene.ts` và `src/game3d/scene3d.ts` | Đọc mã | Cả hai có `walkTo(` và đều gọi `routeToTarget(`; không còn `for (const s of standSpots(` |
 | AC-037-05 | `src/game/scene.ts`, `src/game3d/scene3d.ts` | Tìm chuỗi | `walkTo` có kiểm `walkEnabled` trước khi đổi `route` (R-3) |
 
+| AC-037-06 | Hai nhiệm vụ cùng target 2D | Liên kết id phân đoạn | Lấy đúng 2 vị trí theo mét và tự tương tác kể cả đường rỗng |
+
 ## 5. Ghi chú kiểm thử
 - `node:test`, `tests/spec-037/nhiem-vu.test.mjs`: AC-037-01..02 là unit test hàm thuần (dựng lưới trong test, không cần ba cảnh); AC-037-03..05 là test tĩnh trên mã nguồn.
 - Kiểm bằng mắt sau khi sửa: dùng Chrome headless qua CDP bấm vào nút nhiệm vụ rồi đọc `window.__world3d.pos` (bản dev) — phải thấy `pos` đổi về phía target và `autoInteract` khác `null`.
 - Test đỏ trước khi implement: `routeToTarget` chưa tồn tại (AC-037-01/02 đỏ); chip nhiệm vụ còn là `div` (AC-037-03 đỏ); hai cảnh chưa có `walkTo` (AC-037-04/05 đỏ).
 
 ## 6. Câu hỏi mở
+Giả định của agent — giữ hợp đồng tương tác chung khi chuyển sang chuẩn 11A2.
+
 Giả định của agent (chế độ tự chủ):
 - [x] **Chỉ dòng nhiệm vụ thành nút**, không biến cả HUD thành nút: các khung khác vẫn `pointer-events-none` để không chặn kéo xoay camera.
 - [x] **Không thêm phản hồi khi bấm vào vùng không có sàn** (ví dụ rung hay thông báo): ngoài phạm vi bug này; nếu anh muốn thì làm ở spec khác.
@@ -104,3 +113,4 @@ Giả định của agent (chế độ tự chủ):
 | Version | Ngày | Thay đổi | Lý do (BUG/ADR nếu có) |
 |---|---|---|---|
 | 1 | 2026-11-08 | Bản đầu: `routeToTarget` + `walkTo` + nút nhiệm vụ | BUG-007: bấm dòng nhiệm vụ không di chuyển; đo bằng CDP thấy lỗi ở logic, không riêng Firefox |
+| 2 | 2026-12-18 | Bổ sung đường theo mét, 2D giữ thứ tự BFS. Chỗ đứng 3D theo từng phân đoạn dù cùng ô. | ADR-013 |

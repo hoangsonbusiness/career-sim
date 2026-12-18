@@ -2,20 +2,19 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-test("BUG-008 AC-031-24 dừng Walk trước khi mở hội thoại và khi khóa phím", () => {
+test("BUG-008 AC-031-24 khóa điều khiển và dừng chân trước callback", () => {
   const src = readFileSync("src/game3d/scene3d.ts", "utf8");
-  const branch = src.split("if (this.autoInteract) {")[1].split("return;")[0];
-  assert.match(branch, /this\.play\(this\.player, "Idle"\)[\s\S]*this\.tryInteract\(\)/);
-  assert.match(src.split("setWalkEnabled(on: boolean)")[1].split("focusOn(")[0], /this\.play\(this\.player, "Idle"\)/);
+  assert.match(src,/this\.setWalkEnabled\(false\);\s*this\.cb\.onInteract\(\)/);
+  assert.match(src.split("setWalkEnabled(on: boolean)")[1].split("focusOn(")[0],/this\.speed = 0/);
 });
-
-test("BUG-008 AC-031-25 bàn, bục, ghế và lối vào trường theo lưới thật", () => {
+test("BUG-008 AC-031-25 hai phòng học đủ bảng, bục, ghế, lối vào và bàn nhà", () => {
   const { nha, truong } = JSON.parse(readFileSync("content/worlds3d/giao-vien-thpt.json")).maps;
-  const at = (map, model) => map.props.filter(p => p.model === model).map(p => [p.x,p.y]);
-  assert.deepEqual(at(nha,"desk"), [[3,2]]);
-  assert.deepEqual(at(truong,"board"), [[4,1],[13,1]]);
-  assert.deepEqual(at(truong,"podium"), [[3,1],[12,1]]);
-  assert.equal(truong.seating.model,"chair");
-  assert.equal(truong.seating.npcs.length,5);
-  assert.ok(!truong.scenery.some(p => p.x === 20 && p.y === 17));
+  const at = (m,k) => m.props.filter(p=>p.model===k);
+  assert.equal(at(nha,"desk").length,1);
+  assert.equal(at(truong,"board").length,2);
+  assert.equal(at(truong,"podium").length,2);
+  const seated=truong.people.filter(p=>p.pose==="sit" && p.id.startsWith("hs-"));
+  assert.equal(seated.length,5);
+  assert.ok(seated.every(p=>at(truong,"chair").some(c=>p.x===c.x&&p.z===c.z)));
+  assert.ok(truong.scenery.every(p=>Math.hypot(p.x-truong.spawn[0],p.z-truong.spawn[1])>1));
 });

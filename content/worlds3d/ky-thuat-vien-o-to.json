@@ -1,0 +1,72 @@
+{
+  "profession_id": "ky-thuat-vien-o-to",
+  "models": {
+    "mechanic": { "file": "/game3d/people/mechanic.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#719db6", "gear": "mechanic" },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "worker": { "file": "/game3d/people/mechanic.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#aad6da", "gear": "civil" },
+    "data": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#ebebee", "gear": "staff" },
+    "customer": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#769bb2", "gear": "civil" },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" }
+  },
+  "player_model": "mechanic",
+  "npc_models": { "ktv-chinh": "worker", "ktv-chinh-bai": "worker", "co-van": "data", "khach-hang": "customer", "thu-kho": "man" },
+  "maps": {
+    "xuong-dich-vu": {
+      "style": "workshop",
+      "title": "Phú Thịnh · Xưởng dịch vụ",
+      "accent": "#315b7e",
+      "spawn": [
+        0.32,
+        5.75
+      ],
+      "yaw": 5,
+      "bounds": [
+        -10,
+        -7,
+        10,
+        8
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "bin", "x": 1.64, "z": -4.7, "rot": 0 },
+        { "model": "cabinet", "x": -9.53, "z": -1.76, "rot": 270 },
+        { "model": "plant", "x": -7.55, "z": 6.65, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "lift", "x": -1.13, "z": -3.83, "rot": 0 },
+        { "kind": "car", "x": 3.64, "z": -3.81, "rot": 0 },
+        { "kind": "tools", "x": 7.45, "z": -6.53, "rot": 0 },
+        { "kind": "locker", "x": 9.53, "z": -3.04, "rot": 90 },
+        { "kind": "ledger", "x": -7.63, "z": 0.73, "rot": 0, "label": "Phiếu sửa chữa" },
+        { "kind": "partition", "x": -5.95, "z": -1.56, "rot": 90 },
+        { "kind": "notice", "x": -7.94, "z": -6.6, "rot": 0, "label": "Lịch hẹn" },
+        { "kind": "tools", "x": -8.89, "z": -4.2, "rot": 270 },
+        { "kind": "car", "x": 7.23, "z": 4.67, "rot": 180 },
+        { "kind": "barrier", "x": 3.37, "z": 6.42, "rot": 0 },
+        { "kind": "sign", "x": -1.72, "z": -6.86, "rot": 0, "label": "KHU BẢO DƯỠNG" },
+        { "kind": "sign", "x": -7.93, "z": -3.74, "rot": 0, "label": "Cố vấn dịch vụ" },
+        { "kind": "bench", "x": -8.9, "z": 4.17, "rot": 270 },
+        { "kind": "rack", "x": -4.19, "z": -5.12, "rot": 90 }
+      ],
+      "people": [
+        { "id": "ktv-chinh", "x": -1.34, "z": -0.77, "yaw": 0 },
+        { "id": "ktv-chinh-bai", "x": 5.13, "z": 3.12, "yaw": -69 },
+        { "id": "co-van", "x": -6.15, "z": 1.56, "yaw": 20 },
+        { "id": "khach-hang", "x": 2.86, "z": 0.22, "yaw": -24 },
+        { "id": "thu-kho", "x": 8.09, "z": -4.55, "yaw": -30 }
+      ],
+      "targets": {
+        "kt1-cau-nang": { "name": "Cầu nâng", "at": [-0.64, 0.12], "look": [-1.34, -0.77] },
+        "kt2-bao-ho": { "name": "Tủ dụng cụ", "at": [7.31, -5.32], "look": [7.45, -6.53] },
+        "kt3-phieu-sua-chua": { "name": "Quầy dịch vụ", "at": [-5.57, 2.29], "look": [-6.15, 1.56] },
+        "kt4-chan-doan": { "name": "Khu nhận xe", "at": [2.31, 1.22], "look": [2.86, 0.22] },
+        "kt5-chia-thoi-gian": { "name": "Cầu nâng", "at": [0.08, -0.79], "look": [-1.13, -3.83] },
+        "kt6-ban-them": { "name": "Góc cố vấn", "at": [-5.12, 1.45], "look": [-6.15, 1.56] },
+        "kt7-giao-xe": { "name": "Bãi thử xe", "at": [4.11, 3.3], "look": [5.13, 3.12] }
+      }
+    }
+  }
+}

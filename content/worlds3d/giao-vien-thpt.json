@@ -1,1423 +1,157 @@
 {
   "profession_id": "giao-vien-thpt",
   "models": {
-    "table": {
-      "file": "/game3d/pilot/table.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "desk": {
-      "file": "/game3d/pilot/desk.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "potted-plant": {
-      "file": "/game3d/kenney-furniture/pottedPlant.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
-    },
-    "trashcan": {
-      "file": "/game3d/kenney-furniture/trashcan.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
-    },
-    "bookcase-wide": {
-      "file": "/game3d/kenney-furniture/bookcaseClosedWide.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
-    },
-    "bookcase-open": {
-      "file": "/game3d/kenney-furniture/bookcaseOpen.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
-    },
-    "side-table": {
-      "file": "/game3d/kenney-furniture/sideTable.glb",
-      "scale": 1.3,
-      "license": "/game3d/kenney-furniture/License.txt"
-    },
-    "bed": {
-      "file": "/game3d/kenney-furniture/bedSingle.glb",
-      "scale": 1.68,
-      "license": "/game3d/kenney-furniture/License.txt"
-    },
-    "bed-drawer": {
-      "file": "/game3d/kenney-furniture/cabinetBedDrawer.glb",
-      "scale": 2.12,
-      "license": "/game3d/kenney-furniture/License.txt"
-    },
-    "rug": {
-      "file": "/game3d/pilot/rug.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "char-female-b": {
-      "file": "/game3d/kenney-mini/female-b.glb",
-      "scale": 2.06,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "char-male-a": {
-      "file": "/game3d/kenney-mini/male-a.glb",
-      "scale": 1.6,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "char-female-c": {
-      "file": "/game3d/kenney-mini/female-c.glb",
-      "scale": 1.6,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "char-male-b": {
-      "file": "/game3d/kenney-mini/male-b.glb",
-      "scale": 1.6,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "char-female-d": {
-      "file": "/game3d/kenney-mini/female-d.glb",
-      "scale": 1.6,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "char-male-c": {
-      "file": "/game3d/kenney-mini/male-c.glb",
-      "scale": 1.6,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "char-female-e": {
-      "file": "/game3d/kenney-mini/female-e.glb",
-      "scale": 2,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "char-male-d": {
-      "file": "/game3d/kenney-mini/male-d.glb",
-      "scale": 2,
-      "license": "/game3d/kenney-mini/License.txt"
-    },
-    "tree-round": {
-      "file": "/game3d/kenney-nature/tree_default.glb",
-      "scale": 2.2,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "tree-oak": {
-      "file": "/game3d/kenney-nature/tree_oak.glb",
-      "scale": 2.6,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "tree-detailed": {
-      "file": "/game3d/kenney-nature/tree_detailed.glb",
-      "scale": 2.4,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "tree-thin": {
-      "file": "/game3d/kenney-nature/tree_thin.glb",
-      "scale": 2.3,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "bush": {
-      "file": "/game3d/kenney-nature/plant_bushDetailed.glb",
-      "scale": 2,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "bush-small": {
-      "file": "/game3d/kenney-nature/plant_bush.glb",
-      "scale": 2,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "flower-red": {
-      "file": "/game3d/kenney-nature/flower_redA.glb",
-      "scale": 2,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "flower-yellow": {
-      "file": "/game3d/kenney-nature/flower_yellowA.glb",
-      "scale": 2,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "flower-purple": {
-      "file": "/game3d/kenney-nature/flower_purpleA.glb",
-      "scale": 2,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "grass-tuft": {
-      "file": "/game3d/kenney-nature/grass_large.glb",
-      "scale": 1.8,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "rock": {
-      "file": "/game3d/kenney-nature/rock_smallA.glb",
-      "scale": 1.6,
-      "license": "/game3d/kenney-nature/License.txt"
-    },
-    "bin": {
-      "file": "/game3d/pilot/bin.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "cabinet": {
-      "file": "/game3d/pilot/cabinet.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "board": {
-      "file": "/game3d/pilot/board.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "chair": {
-      "file": "/game3d/pilot/chair.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "plant": {
-      "file": "/game3d/pilot/plant.glb",
-      "scale": 1.18,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "podium": {
-      "file": "/game3d/pilot/podium.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    },
-    "bookcase": {
-      "file": "/game3d/pilot/bookcase.glb",
-      "scale": 1,
-      "license": "/game3d/pilot/License.txt"
-    }
+    "teacher": { "file": "/game3d/people/minh.glb", "license": "/game3d/people/License.txt", "scale": 1.06, "tint": "#ffffff", "gear": "civil" },
+    "desk": { "file": "/game3d/fittings/desk.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bookcase": { "file": "/game3d/fittings/bookcase.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "rug": { "file": "/game3d/fittings/rug.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "table": { "file": "/game3d/fittings/table.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "board": { "file": "/game3d/fittings/board.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "podium": { "file": "/game3d/fittings/podium.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "chair": { "file": "/game3d/fittings/chair.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "pupil": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 0.965, "tint": "#f7f7ea", "gear": "student" },
+    "boy": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 0.94, "tint": "#f3f9ff", "gear": "student" },
+    "lead": { "file": "/game3d/people/minh.glb", "license": "/game3d/people/License.txt", "scale": 1.02, "tint": "#96bfdd", "gear": "civil" },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" }
   },
-  "player_model": "char-female-b",
-  "npc_models": {
-    "hs-11a2": "char-female-c",
-    "hs-11a2-b": "char-female-c",
-    "hs-11a2-c": "char-male-b",
-    "hs-10a5": "char-female-d",
-    "hs-10a5-b": "char-male-b",
-    "to-truong": "char-female-e",
-    "dong-nghiep": "char-male-d"
-  },
+  "player_model": "teacher",
+  "npc_models": { "hs-11a2": "pupil", "hs-11a2-b": "boy", "hs-11a2-c": "pupil", "hs-10a5": "boy", "hs-10a5-b": "pupil", "to-truong": "lead", "dong-nghiep": "man" },
   "maps": {
-    "truong": {
-      "lighting": "day",
-      "floor": {
-        "default": "grass",
-        "regions": [
-          {
-            "x": 0,
-            "y": 0,
-            "w": 30,
-            "h": 10,
-            "material": "tile"
-          },
-          {
-            "x": 0,
-            "y": 7,
-            "w": 30,
-            "h": 2,
-            "material": "concrete"
-          },
-          {
-            "x": 0,
-            "y": 10,
-            "w": 10,
-            "h": 5,
-            "material": "tile"
-          },
-          {
-            "x": 20,
-            "y": 9,
-            "w": 1,
-            "h": 7,
-            "material": "brick"
-          }
-        ]
-      },
-      "wall": {
-        "material": "plaster",
-        "height": 2.55
-      },
+    "nha": {
+      "style": "home",
+      "title": "Góc làm việc · Ở nhà",
+      "accent": "#476e6b",
+      "spawn": [
+        0.6,
+        2.1
+      ],
+      "yaw": 10,
+      "bounds": [
+        -4.5,
+        -3.7,
+        4.5,
+        4.8
+      ],
+      "lighting": "indoor",
       "props": [
-        {
-          "model": "plant",
-          "x": 1,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "bin",
-          "x": 8,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "plant",
-          "x": 17,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "bookcase",
-          "x": 19,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "cabinet",
-          "x": 20,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "plant",
-          "x": 28,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 2,
-          "y": 3,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 4,
-          "y": 3,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 6,
-          "y": 3,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 11,
-          "y": 3,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 13,
-          "y": 3,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 15,
-          "y": 3,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "table",
-          "x": 21,
-          "y": 3,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "table",
-          "x": 22,
-          "y": 3,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "table",
-          "x": 23,
-          "y": 3,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "table",
-          "x": 24,
-          "y": 3,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 2,
-          "y": 5,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 6,
-          "y": 5,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 11,
-          "y": 5,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 13,
-          "y": 5,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "bin",
-          "x": 19,
-          "y": 5,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "chair",
-          "x": 27,
-          "y": 5,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "bookcase",
-          "x": 1,
-          "y": 10,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "plant",
-          "x": 8,
-          "y": 10,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "table",
-          "x": 3,
-          "y": 11,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "table",
-          "x": 4,
-          "y": 11,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "table",
-          "x": 5,
-          "y": 11,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "tree-round",
-          "x": 29,
-          "y": 10,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "tree-oak",
-          "x": 29,
-          "y": 11,
-          "rot": 90,
-          "blocks": true
-        },
-        {
-          "model": "tree-detailed",
-          "x": 29,
-          "y": 12,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "tree-thin",
-          "x": 29,
-          "y": 13,
-          "rot": 270,
-          "blocks": true
-        },
-        {
-          "model": "tree-round",
-          "x": 29,
-          "y": 14,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "flower-yellow",
-          "x": 19,
-          "y": 10,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "flower-purple",
-          "x": 21,
-          "y": 10,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "flower-purple",
-          "x": 19,
-          "y": 11,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "flower-red",
-          "x": 21,
-          "y": 11,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "flower-red",
-          "x": 19,
-          "y": 12,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "flower-yellow",
-          "x": 21,
-          "y": 12,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "flower-yellow",
-          "x": 19,
-          "y": 13,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "flower-purple",
-          "x": 21,
-          "y": 13,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "flower-purple",
-          "x": 19,
-          "y": 14,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "flower-red",
-          "x": 21,
-          "y": 14,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "bush",
-          "x": 10,
-          "y": 10,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "bush",
-          "x": 10,
-          "y": 14,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "bush-small",
-          "x": 28,
-          "y": 10,
-          "rot": 180,
-          "blocks": false
-        },
-        {
-          "model": "bush",
-          "x": 28,
-          "y": 14,
-          "rot": 270,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 14,
-          "y": 12,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 16,
-          "y": 10,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 24,
-          "y": 12,
-          "rot": 180,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 26,
-          "y": 14,
-          "rot": 270,
-          "blocks": false
-        },
-        {
-          "model": "rock",
-          "x": 12,
-          "y": 13,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "rock",
-          "x": 25,
-          "y": 10,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "bush-small",
-          "x": 3,
-          "y": 15,
-          "rot": 180,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 7,
-          "y": 15,
-          "rot": 270,
-          "blocks": false
-        },
-        {
-          "model": "bush",
-          "x": 0,
-          "y": 15,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "bush",
-          "x": 11,
-          "y": 10,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "bush-small",
-          "x": 14,
-          "y": 10,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 17,
-          "y": 10,
-          "rot": 180,
-          "blocks": false
-        },
-        {
-          "model": "flower-red",
-          "x": 23,
-          "y": 10,
-          "rot": 270,
-          "blocks": false
-        },
-        {
-          "model": "flower-yellow",
-          "x": 26,
-          "y": 10,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 12,
-          "y": 12,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "flower-purple",
-          "x": 15,
-          "y": 12,
-          "rot": 180,
-          "blocks": false
-        },
-        {
-          "model": "bush",
-          "x": 18,
-          "y": 12,
-          "rot": 270,
-          "blocks": false
-        },
-        {
-          "model": "bush",
-          "x": 27,
-          "y": 12,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "bush-small",
-          "x": 11,
-          "y": 14,
-          "rot": 90,
-          "blocks": false
-        },
-        {
-          "model": "grass-tuft",
-          "x": 14,
-          "y": 14,
-          "rot": 180,
-          "blocks": false
-        },
-        {
-          "model": "flower-red",
-          "x": 17,
-          "y": 14,
-          "rot": 270,
-          "blocks": false
-        },
-        {
-          "model": "flower-yellow",
-          "x": 23,
-          "y": 14,
-          "rot": 0,
-          "blocks": false
-        },
-        {
-          "model": "board",
-          "x": 4,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "podium",
-          "x": 3,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "plant",
-          "x": 5,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "board",
-          "x": 13,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "podium",
-          "x": 12,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "plant",
-          "x": 14,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        }
+        { "model": "desk", "x": -0.43, "z": -2.61, "rot": 0 },
+        { "model": "bookcase", "x": -3.85, "z": -2.14, "rot": 270 },
+        { "model": "rug", "x": -0.2, "z": 0.05, "rot": 0 },
+        { "model": "plant", "x": -2.37, "z": -2.83, "rot": 0 },
+        { "model": "cabinet", "x": 3.31, "z": -3.28, "rot": 0 },
+        { "model": "table", "x": -2.18, "z": 2.37, "rot": 0 },
+        { "model": "bin", "x": -1.65, "z": -2.52, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "sofa", "x": -3.72, "z": 0.8, "rot": 270 },
+        { "kind": "lamp", "x": -3.77, "z": -0.87, "rot": 0 },
+        { "kind": "bed", "x": 3.33, "z": 2.04, "rot": 90 },
+        { "kind": "poster", "x": 1.65, "z": -3.37, "rot": 0, "label": "Mỗi ngày một trang" },
+        { "kind": "window", "x": -0.6, "z": -3.63, "rot": 0 }
+      ],
+      "people": [],
+      "targets": {
+        "s1-soan-bai": { "name": "Bàn soạn bài", "at": [-0.44, -1.52], "look": [-0.43, -2.61] },
+        "s7-buoi-toi": { "name": "Bàn làm việc", "at": [0.16, -1.55], "look": [-0.43, -2.61] }
+      },
+      "return_lighting": "evening"
+    },
+    "truong": {
+      "style": "school",
+      "title": "Khu A · Hành lang tầng 2",
+      "accent": "#397475",
+      "spawn": [
+        -0.48,
+        5.7
+      ],
+      "yaw": -3.72,
+      "bounds": [
+        -1.72,
+        -14.34,
+        9.43,
+        14.34
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "board", "x": 5.7, "z": -9.78, "rot": 0 },
+        { "model": "podium", "x": 8.05, "z": -9, "rot": 0 },
+        { "model": "bin", "x": 2.54, "z": -9.21, "rot": 0 },
+        { "model": "chair", "x": 3.136, "z": -2.06, "rot": 0 },
+        { "model": "chair", "x": 3.864, "z": -2.06, "rot": 0 },
+        { "model": "chair", "x": 3.136, "z": -5.11, "rot": 0 },
+        { "model": "chair", "x": 3.864, "z": -5.11, "rot": 0 },
+        { "model": "chair", "x": 3.136, "z": -6.81, "rot": 0 },
+        { "model": "chair", "x": 3.864, "z": -6.81, "rot": 0 },
+        { "model": "chair", "x": 5.286, "z": -2.06, "rot": 0 },
+        { "model": "chair", "x": 6.014, "z": -2.06, "rot": 0 },
+        { "model": "chair", "x": 5.286, "z": -5.11, "rot": 0 },
+        { "model": "chair", "x": 6.014, "z": -5.11, "rot": 0 },
+        { "model": "chair", "x": 5.286, "z": -6.81, "rot": 0 },
+        { "model": "chair", "x": 6.014, "z": -6.81, "rot": 0 },
+        { "model": "chair", "x": 7.436, "z": -2.06, "rot": 0 },
+        { "model": "chair", "x": 8.164, "z": -2.06, "rot": 0 },
+        { "model": "chair", "x": 7.436, "z": -5.11, "rot": 0 },
+        { "model": "chair", "x": 8.164, "z": -5.11, "rot": 0 },
+        { "model": "chair", "x": 7.436, "z": -6.81, "rot": 0 },
+        { "model": "chair", "x": 8.164, "z": -6.81, "rot": 0 },
+        { "model": "board", "x": 5.7, "z": -0.879999999999999, "rot": 0 },
+        { "model": "podium", "x": 8.05, "z": -0.09999999999999964, "rot": 0 },
+        { "model": "bin", "x": 2.54, "z": -0.3100000000000005, "rot": 0 },
+        { "model": "chair", "x": 3.136, "z": 6.84, "rot": 0 },
+        { "model": "chair", "x": 3.864, "z": 6.84, "rot": 0 },
+        { "model": "chair", "x": 3.136, "z": 3.79, "rot": 0 },
+        { "model": "chair", "x": 3.864, "z": 3.79, "rot": 0 },
+        { "model": "chair", "x": 3.136, "z": 2.09, "rot": 0 },
+        { "model": "chair", "x": 3.864, "z": 2.09, "rot": 0 },
+        { "model": "chair", "x": 5.286, "z": 6.84, "rot": 0 },
+        { "model": "chair", "x": 6.014, "z": 6.84, "rot": 0 },
+        { "model": "chair", "x": 5.286, "z": 3.79, "rot": 0 },
+        { "model": "chair", "x": 6.014, "z": 3.79, "rot": 0 },
+        { "model": "chair", "x": 5.286, "z": 2.09, "rot": 0 },
+        { "model": "chair", "x": 6.014, "z": 2.09, "rot": 0 },
+        { "model": "chair", "x": 7.436, "z": 6.84, "rot": 0 },
+        { "model": "chair", "x": 8.164, "z": 6.84, "rot": 0 },
+        { "model": "chair", "x": 7.436, "z": 3.79, "rot": 0 },
+        { "model": "chair", "x": 8.164, "z": 3.79, "rot": 0 },
+        { "model": "chair", "x": 7.436, "z": 2.09, "rot": 0 },
+        { "model": "chair", "x": 8.164, "z": 2.09, "rot": 0 },
+        { "model": "desk", "x": 4.6, "z": 8.63, "rot": 0 },
+        { "model": "desk", "x": 7.66, "z": 8.63, "rot": 0 },
+        { "model": "bookcase", "x": 8.89, "z": 10.57, "rot": 90 },
+        { "model": "cabinet", "x": 8.79, "z": 12.36, "rot": 90 },
+        { "model": "rug", "x": 5.9, "z": 11, "rot": 0 },
+        { "model": "table", "x": 4.27, "z": 12.94, "rot": 0 },
+        { "model": "plant", "x": 2.72, "z": 13.45, "rot": 0 }
       ],
       "scenery": [
-        {
-          "model": "tree-detailed",
-          "x": -4,
-          "y": -6,
-          "rot": 180
-        },
-        {
-          "model": "tree-thin",
-          "x": -3,
-          "y": -6,
-          "rot": 270
-        },
-        {
-          "model": "tree-round",
-          "x": -2,
-          "y": -6,
-          "rot": 0
-        },
-        {
-          "model": "tree-round",
-          "x": 2,
-          "y": -6,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": 4,
-          "y": -6,
-          "rot": 180
-        },
-        {
-          "model": "tree-round",
-          "x": 10,
-          "y": -6,
-          "rot": 0
-        },
-        {
-          "model": "tree-round",
-          "x": 14,
-          "y": -6,
-          "rot": 0
-        },
-        {
-          "model": "tree-oak",
-          "x": 15,
-          "y": -6,
-          "rot": 90
-        },
-        {
-          "model": "tree-oak",
-          "x": 35,
-          "y": -6,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": -6,
-          "y": -5,
-          "rot": 270
-        },
-        {
-          "model": "tree-detailed",
-          "x": -1,
-          "y": -5,
-          "rot": 180
-        },
-        {
-          "model": "tree-round",
-          "x": 17,
-          "y": -5,
-          "rot": 0
-        },
-        {
-          "model": "tree-thin",
-          "x": 22,
-          "y": -5,
-          "rot": 270
-        },
-        {
-          "model": "tree-detailed",
-          "x": 35,
-          "y": -5,
-          "rot": 180
-        },
-        {
-          "model": "tree-detailed",
-          "x": -2,
-          "y": -4,
-          "rot": 180
-        },
-        {
-          "model": "tree-thin",
-          "x": 3,
-          "y": -4,
-          "rot": 270
-        },
-        {
-          "model": "tree-round",
-          "x": 4,
-          "y": -4,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": 10,
-          "y": -4,
-          "rot": 180
-        },
-        {
-          "model": "tree-oak",
-          "x": 25,
-          "y": -4,
-          "rot": 90
-        },
-        {
-          "model": "tree-round",
-          "x": 28,
-          "y": -4,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": 30,
-          "y": -4,
-          "rot": 180
-        },
-        {
-          "model": "tree-round",
-          "x": -5,
-          "y": -3,
-          "rot": 0
-        },
-        {
-          "model": "tree-oak",
-          "x": -2,
-          "y": -3,
-          "rot": 90
-        },
-        {
-          "model": "tree-round",
-          "x": -1,
-          "y": -3,
-          "rot": 0
-        },
-        {
-          "model": "tree-oak",
-          "x": 6,
-          "y": -3,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": 8,
-          "y": -3,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": 14,
-          "y": -3,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": 16,
-          "y": -3,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": 26,
-          "y": -3,
-          "rot": 90
-        },
-        {
-          "model": "tree-round",
-          "x": 27,
-          "y": -3,
-          "rot": 0
-        },
-        {
-          "model": "tree-thin",
-          "x": 28,
-          "y": -3,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": -1,
-          "y": -2,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": 9,
-          "y": -2,
-          "rot": 270
-        },
-        {
-          "model": "tree-round",
-          "x": 10,
-          "y": -2,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": 12,
-          "y": -2,
-          "rot": 180
-        },
-        {
-          "model": "tree-oak",
-          "x": 23,
-          "y": -2,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": 29,
-          "y": -2,
-          "rot": 270
-        },
-        {
-          "model": "tree-detailed",
-          "x": -5,
-          "y": -1,
-          "rot": 180
-        },
-        {
-          "model": "tree-detailed",
-          "x": -6,
-          "y": 0,
-          "rot": 180
-        },
-        {
-          "model": "tree-thin",
-          "x": 35,
-          "y": 0,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": -6,
-          "y": 1,
-          "rot": 90
-        },
-        {
-          "model": "tree-detailed",
-          "x": -3,
-          "y": 1,
-          "rot": 180
-        },
-        {
-          "model": "tree-oak",
-          "x": -5,
-          "y": 2,
-          "rot": 90
-        },
-        {
-          "model": "tree-oak",
-          "x": 35,
-          "y": 2,
-          "rot": 90
-        },
-        {
-          "model": "tree-round",
-          "x": -4,
-          "y": 4,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": -2,
-          "y": 4,
-          "rot": 180
-        },
-        {
-          "model": "tree-thin",
-          "x": 31,
-          "y": 4,
-          "rot": 270
-        },
-        {
-          "model": "tree-round",
-          "x": 31,
-          "y": 5,
-          "rot": 0
-        },
-        {
-          "model": "tree-thin",
-          "x": 32,
-          "y": 5,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": 34,
-          "y": 5,
-          "rot": 90
-        },
-        {
-          "model": "tree-round",
-          "x": -2,
-          "y": 6,
-          "rot": 0
-        },
-        {
-          "model": "tree-round",
-          "x": 33,
-          "y": 7,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": -6,
-          "y": 8,
-          "rot": 180
-        },
-        {
-          "model": "tree-thin",
-          "x": -5,
-          "y": 8,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": 33,
-          "y": 8,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": -4,
-          "y": 9,
-          "rot": 270
-        },
-        {
-          "model": "tree-round",
-          "x": -2,
-          "y": 10,
-          "rot": 0
-        },
-        {
-          "model": "tree-oak",
-          "x": 31,
-          "y": 10,
-          "rot": 90
-        },
-        {
-          "model": "tree-oak",
-          "x": -3,
-          "y": 12,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": -4,
-          "y": 13,
-          "rot": 270
-        },
-        {
-          "model": "tree-round",
-          "x": -6,
-          "y": 14,
-          "rot": 0
-        },
-        {
-          "model": "tree-thin",
-          "x": -2,
-          "y": 15,
-          "rot": 270
-        },
-        {
-          "model": "tree-detailed",
-          "x": 31,
-          "y": 15,
-          "rot": 180
-        },
-        {
-          "model": "tree-thin",
-          "x": -5,
-          "y": 16,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": 33,
-          "y": 16,
-          "rot": 90
-        },
-        {
-          "model": "tree-detailed",
-          "x": -3,
-          "y": 17,
-          "rot": 180
-        },
-        {
-          "model": "tree-detailed",
-          "x": 9,
-          "y": 17,
-          "rot": 180
-        },
-        {
-          "model": "tree-round",
-          "x": 15,
-          "y": 17,
-          "rot": 0
-        },
-        {
-          "model": "tree-thin",
-          "x": 16,
-          "y": 17,
-          "rot": 270
-        },
-        {
-          "model": "tree-detailed",
-          "x": 25,
-          "y": 17,
-          "rot": 180
-        },
-        {
-          "model": "tree-round",
-          "x": 31,
-          "y": 17,
-          "rot": 0
-        },
-        {
-          "model": "tree-round",
-          "x": -2,
-          "y": 18,
-          "rot": 0
-        },
-        {
-          "model": "tree-round",
-          "x": 2,
-          "y": 18,
-          "rot": 0
-        },
-        {
-          "model": "tree-round",
-          "x": 22,
-          "y": 18,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": 32,
-          "y": 18,
-          "rot": 180
-        },
-        {
-          "model": "tree-round",
-          "x": -3,
-          "y": 19,
-          "rot": 0
-        },
-        {
-          "model": "tree-thin",
-          "x": 10,
-          "y": 19,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": 24,
-          "y": 19,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": 30,
-          "y": 19,
-          "rot": 270
-        },
-        {
-          "model": "tree-detailed",
-          "x": -6,
-          "y": 20,
-          "rot": 180
-        },
-        {
-          "model": "tree-round",
-          "x": 4,
-          "y": 20,
-          "rot": 0
-        },
-        {
-          "model": "tree-thin",
-          "x": 7,
-          "y": 20,
-          "rot": 270
-        },
-        {
-          "model": "tree-thin",
-          "x": 11,
-          "y": 20,
-          "rot": 270
-        },
-        {
-          "model": "tree-detailed",
-          "x": 14,
-          "y": 20,
-          "rot": 180
-        },
-        {
-          "model": "tree-thin",
-          "x": 23,
-          "y": 20,
-          "rot": 270
-        },
-        {
-          "model": "tree-oak",
-          "x": 25,
-          "y": 20,
-          "rot": 90
-        },
-        {
-          "model": "tree-thin",
-          "x": 0,
-          "y": 21,
-          "rot": 270
-        },
-        {
-          "model": "tree-round",
-          "x": 23,
-          "y": 21,
-          "rot": 0
-        },
-        {
-          "model": "tree-round",
-          "x": 31,
-          "y": 21,
-          "rot": 0
-        },
-        {
-          "model": "tree-detailed",
-          "x": 33,
-          "y": 21,
-          "rot": 180
-        },
-        {
-          "model": "bush",
-          "x": 30,
-          "y": 12,
-          "rot": 0
-        },
-        {
-          "model": "flower-red",
-          "x": 30,
-          "y": 15,
-          "rot": 0
-        },
-        {
-          "model": "bush-small",
-          "x": -1,
-          "y": 15,
-          "rot": 0
-        },
-        {
-          "model": "flower-yellow",
-          "x": 12,
-          "y": 16,
-          "rot": 0
-        },
-        {
-          "model": "bush",
-          "x": 25,
-          "y": 16,
-          "rot": 0
-        }
+        { "model": "plant", "x": -4, "z": 6, "rot": 0 }
       ],
-      "seating": {
-        "model": "chair",
-        "npcs": [
-          "hs-11a2",
-          "hs-11a2-b",
-          "hs-11a2-c",
-          "hs-10a5",
-          "hs-10a5-b"
-        ]
+      "features": [
+        { "kind": "notice", "x": 6.4, "z": 14.02, "rot": 180, "label": "Tổ Ngữ văn" },
+        { "kind": "sign", "x": 5.7, "z": -9.81, "rot": 0, "label": "11A2" },
+        { "kind": "sign", "x": 5.7, "z": -0.89, "rot": 0, "label": "10A5" },
+        { "kind": "sign", "x": 6.1, "z": 8.01, "rot": 0, "label": "Phòng giáo viên" }
+      ],
+      "people": [
+        { "id": "hs-11a2", "x": 5.286, "z": -5.11, "yaw": 180, "pose": "sit" },
+        { "id": "hs-11a2-b", "x": 8.164, "z": -6.81, "yaw": 180, "pose": "sit" },
+        { "id": "hs-11a2-c", "x": 3.864, "z": -2.06, "yaw": 180, "pose": "sit" },
+        { "id": "hs-10a5", "x": 5.286, "z": 3.79, "yaw": 180, "pose": "sit" },
+        { "id": "hs-10a5-b", "x": 7.436, "z": 6.84, "yaw": 180, "pose": "sit" },
+        { "id": "to-truong", "x": 5.56, "z": 11.87, "yaw": -30 },
+        { "id": "dong-nghiep", "x": 7.63, "z": 9.65, "yaw": 180 }
+      ],
+      "targets": {
+        "s2-chao-co": { "name": "Lớp chủ nhiệm 11A2", "at": [4.6, -8.53], "look": [5.7, -9.78] },
+        "s3-len-lop": { "name": "Lớp 10A5", "at": [4.6, 0.34], "look": [5.7, -0.88] },
+        "s4-to-chuyen-mon": { "name": "Tổ Ngữ văn", "at": [4.58, 11.12], "look": [5.56, 11.87] },
+        "s5-cham-bai": { "name": "Bàn chấm bài", "at": [4.61, 9.62], "look": [4.6, 8.63] },
+        "s6-phu-huynh": { "name": "Cửa sổ phòng giáo viên", "at": [2.85, 12.35], "look": [1.92, 12.4] }
       }
-    },
-    "nha": {
-      "lighting": "indoor",
-      "floor": {
-        "default": "wood",
-        "regions": []
-      },
-      "wall": {
-        "material": "plaster",
-        "height": 2.64
-      },
-      "props": [
-        {
-          "model": "plant",
-          "x": 1,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "bookcase",
-          "x": 5,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "cabinet",
-          "x": 6,
-          "y": 1,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "bed",
-          "x": 9,
-          "y": 1,
-          "rot": 90,
-          "blocks": true
-        },
-        {
-          "model": "bed-drawer",
-          "x": 2,
-          "y": 2,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "desk",
-          "x": 3,
-          "y": 2,
-          "rot": 180,
-          "blocks": true
-        },
-        {
-          "model": "bed-drawer",
-          "x": 9,
-          "y": 2,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "chair",
-          "x": 8,
-          "y": 5,
-          "rot": 90,
-          "blocks": true
-        },
-        {
-          "model": "bin",
-          "x": 10,
-          "y": 6,
-          "rot": 0,
-          "blocks": true
-        },
-        {
-          "model": "rug",
-          "x": 6,
-          "y": 4,
-          "rot": 0,
-          "blocks": false
-        }
-      ],
-      "return_lighting": "evening"
     }
   }
 }

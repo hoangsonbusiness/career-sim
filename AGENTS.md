@@ -6,7 +6,7 @@
 
 Sau khi đọc PRD và chạy `npm run next`, mở [ADR-011](specs/adr/ADR-011-chuan-3d-11a2.md) và [mẫu lớp 11A2](specs/research/2026-12-17-lop-11a2/README.md) trước khi đề xuất hoặc sửa cảnh 3D. Anh Son đã duyệt mẫu này ngày 17/12/2026. Giữ tỷ lệ người tự nhiên, camera sau vai, chuyển động liên tục và bối cảnh nghề nghiệp Việt Nam. Không quay lại kiểu chibi, Kenney Mini hay sa bàn nhìn từ trên cao.
 
-Mẫu độc lập chỉ có hành lang và lớp 11A2. Khi tiếp tục phần 3D, kiểm tra mức tích hợp trong ứng dụng chính trước. Đích tiếp theo là cả bảy phân đoạn Giáo viên THPT ở nhà và trường. `SPEC-031` v7 mô tả bản thu nhỏ đã triển khai. Nếu thay hành vi, cập nhật spec và viết test theo D1–D6. Trạng thái `implemented` của bản cũ không xác nhận việc tích hợp mẫu mới.
+Mẫu độc lập chỉ có hành lang và lớp 11A2. Theo [ADR-013](specs/adr/ADR-013-3d-toan-bo-nghe.md), ứng dụng chính đã tích hợp 3D cho 22 nghề. Đọc [SPEC-031](specs/SPEC-031-world-3d.md) và kiểm tra trực tiếp bản xuất tĩnh. Khi sửa camera, thử cửa 11A2, bàn khám ở phần 5 của Bác sĩ đa khoa và phòng phỏng vấn ở phần 4 của Chuyên viên nhân sự. Giữ luồng bảy phân đoạn, thẻ nguồn, hai nhánh lời phê và dự phòng 2D. Nếu thay hành vi, cập nhật spec và viết test theo D1–D6.
 
 ## Mục tiêu tối thượng
 App hướng nghiệp cho học sinh/sinh viên Việt Nam. **Sai một con số là mất niềm tin của người dùng.** Khi phải chọn giữa "đủ nội dung" và "đúng nội dung", luôn chọn đúng.

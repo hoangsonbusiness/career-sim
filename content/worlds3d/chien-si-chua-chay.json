@@ -1,0 +1,77 @@
+{
+  "profession_id": "chien-si-chua-chay",
+  "models": {
+    "fire": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#223452", "gear": "fire" },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "chief": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1.04, "tint": "#183046", "gear": "fire" },
+    "guest": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d7c9a4", "gear": "civil" },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" }
+  },
+  "player_model": "fire",
+  "npc_models": { "doi-truong": "chief", "doi-truong-truc": "chief", "doi-truong-ht": "chief", "to-truong": "fire", "to-truong-san": "fire", "chu-co-so": "guest", "nguoi-dan": "man" },
+  "maps": {
+    "doi-chua-chay": {
+      "style": "yard",
+      "title": "Đội chữa cháy Bình Minh",
+      "accent": "#972d27",
+      "spawn": [
+        0.12,
+        4.61
+      ],
+      "yaw": 0,
+      "bounds": [
+        -12,
+        -9,
+        12,
+        11
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "cabinet", "x": -11.41, "z": -5.34, "rot": 270 },
+        { "model": "plant", "x": -11.14, "z": -0.24, "rot": 0 },
+        { "model": "bin", "x": -4.53, "z": -1.18, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "engine", "x": 0.12, "z": -4, "rot": 0 },
+        { "kind": "engine", "x": 3.74, "z": -4, "rot": 0 },
+        { "kind": "hose", "x": -2.53, "z": -3.2, "rot": 0 },
+        { "kind": "locker", "x": -2.63, "z": -6.62, "rot": 0 },
+        { "kind": "desk", "x": -9.39, "z": -5.89, "rot": 0, "label": "Trực ban" },
+        { "kind": "code", "x": -6.43, "z": -5.89, "rot": 0, "label": "Tiếp nhận tin" },
+        { "kind": "partition", "x": -4.32, "z": -5.14, "rot": 90 },
+        { "kind": "canopy", "x": -7.81, "z": -5.58, "rot": 0 },
+        { "kind": "sewing", "x": -8.68, "z": 4.18, "rot": 0 },
+        { "kind": "canopy", "x": -7.96, "z": 4.03, "rot": 0 },
+        { "kind": "crates", "x": -5.09, "z": 7.77, "rot": 0 },
+        { "kind": "fence", "x": -8.51, "z": 7.77, "rot": 0 },
+        { "kind": "scaffold", "x": 9.51, "z": -5.42, "rot": 0 },
+        { "kind": "hose", "x": 9.15, "z": -1.35, "rot": 0 },
+        { "kind": "barrier", "x": 8.13, "z": 6.71, "rot": 0 },
+        { "kind": "crates", "x": 9.83, "z": 8.81, "rot": 0 },
+        { "kind": "sign", "x": 0.12, "z": -7.39, "rot": 0, "label": "ĐỘI CHỮA CHÁY BÌNH MINH" },
+        { "kind": "fence", "x": 4.4, "z": 8.56, "rot": 0 }
+      ],
+      "people": [
+        { "id": "doi-truong", "x": -1.55, "z": -0.66, "yaw": 0 },
+        { "id": "doi-truong-truc", "x": -5.14, "z": -4.53, "yaw": -45 },
+        { "id": "doi-truong-ht", "x": 6.36, "z": 5.69, "yaw": -85 },
+        { "id": "to-truong", "x": -8.18, "z": -4.56, "yaw": 30 },
+        { "id": "to-truong-san", "x": 7.5, "z": -2.52, "yaw": -5 },
+        { "id": "chu-co-so", "x": -7.31, "z": 4.67, "yaw": 70 },
+        { "id": "nguoi-dan", "x": 4.68, "z": 6.48, "yaw": 30 }
+      ],
+      "targets": {
+        "cc1-giao-ca": { "name": "Nhà xe", "at": [-0.81, 0.05], "look": [-1.55, -0.66] },
+        "cc2-kiem-tra-co-so": { "name": "Xưởng may", "at": [-6.38, 4.13], "look": [-7.31, 4.67] },
+        "cc3-bien-ban": { "name": "Phòng trực ban", "at": [-8.65, -3.58], "look": [-8.18, -4.56] },
+        "cc4-tin-bao": { "name": "Bàn tiếp nhận tin", "at": [-6, -4.32], "look": [-5.14, -4.53] },
+        "cc5-chia-thoi-gian": { "name": "Sân tập", "at": [6.95, -1.62], "look": [7.5, -2.52] },
+        "cc6-bo-qua": { "name": "Xưởng may", "at": [-6.45, 5.16], "look": [-7.31, 4.67] },
+        "cc7-hien-truong": { "name": "Hiện trường", "at": [5.54, 5.12], "look": [6.36, 5.69] }
+      }
+    }
+  }
+}

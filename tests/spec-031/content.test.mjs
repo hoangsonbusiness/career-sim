@@ -5,15 +5,10 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { findPath, standSpots, step } from "../../src/game/grid.ts";
-import { canInteract } from "../../src/game/quest.ts";
-import { createStory, reduce } from "../../src/game/story.ts";
-import { rotateDir } from "../../src/game3d/layout.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const json = (p) => JSON.parse(read(p));
-const DIRS = ["up", "right", "down", "left"];
 
 test("AC-031-11 thế giới 3D giáo viên THPT hợp lệ, phủ đủ map và NPC", () => {
   const r = spawnSync(process.execPath, [join(root, "scripts/validate-world3d.mjs")], { cwd: root, encoding: "utf8" });
@@ -62,34 +57,30 @@ test("AC-031-18 mountGame3D trả về Promise<GameHandle> import từ src/game/
   assert.equal(r.status, 0, (r.stdout + r.stderr).slice(-2000));
 });
 
-test("AC-031-19 chơi hết ngày giáo viên với camera q = 0..3, phím đổi theo rotateDir", () => {
-  const prof = json("content/professions/giao-vien-thpt.json");
-  const world = json("content/worlds/giao-vien-thpt.json");
-  const maps = Object.fromEntries(world.maps.map((m) => [m.id, m]));
-  const segs = prof.day_simulation.segments;
-  for (const q of [0, 1, 2, 3]) {
-    let s = reduce(createStory(segs.length, (prof.day_simulation.reflection_questions ?? []).length), "start");
-    let mapId = null, pos = null;
-    for (const seg of segs) {
-      assert.equal(s.mode, "walk", `q=${q} ${seg.id}`);
-      const ws = world.segments[seg.id];
-      const map = maps[ws.map];
-      if (mapId !== ws.map) { mapId = ws.map; pos = { ...map.spawn }; }
-      const npcs = world.npcs.filter((n) => n.map === mapId).map((n) => ({ x: n.x, y: n.y }));
-      const spot = standSpots(map, ws.target, npcs).find((x) => findPath(map, pos, x.pos, npcs) !== null);
-      assert.ok(spot, `q=${q} ${seg.id}`);
-      for (const next of findPath(map, pos, spot.pos, npcs)) {
-        const want = next.x > pos.x ? "right" : next.x < pos.x ? "left" : next.y > pos.y ? "down" : "up";
-        // Người chơi bấm phím k sao cho rotateDir(k, q) đúng hướng cần đi trên lưới.
-        const key = DIRS.find((k) => rotateDir(k, q) === want);
-        pos = step(map, pos, rotateDir(key, q), npcs);
-        assert.deepEqual(pos, next, `q=${q} ${seg.id}: bước bị chặn`);
+test("AC-031-19 đi liên tục qua mọi điểm của mọi nghề theo thứ tự câu chuyện", async () => {
+  const { buildPlan, clearLine, routeToTarget, canStand } = await import("../../src/game3d/navigation.ts");
+  let count = 0;
+  for(const file of readdirSync("content/worlds").filter(f=>f.endsWith(".json"))) {
+    const sim=json("content/professions/"+file).day_simulation;
+    const world=json("content/worlds/"+file), w=json("content/worlds3d/"+file);
+    let map,plan,pos;
+    for(const {id} of sim.segments){
+      const level=w.maps[world.segments[id].map];
+      if(map!==level){
+        map=level;
+        plan=buildPlan(map);
+        pos={x:map.spawn[0],z:map.spawn[1]};
       }
-      assert.equal(canInteract(pos, spot.face, ws.target), true);
-      s = reduce(s, "interact");
-      s = reduce(s, "continue");
+      const [x,z]=map.targets[id].at;
+      const path=routeToTarget(plan,pos,{x,z});
+      assert.ok(path,file+" "+id);
+      for(const to of path){
+        assert.ok(canStand(plan,to) && clearLine(plan,pos,to),file+" "+id);
+        pos=to;
+      }
+      assert.deepEqual(pos,{x,z});
+      count++;
     }
-    while (s.mode === "reflection") s = reduce(s, "continue");
-    assert.equal(s.mode, "done", `q=${q}`);
   }
+  assert.ok(count>=154);
 });

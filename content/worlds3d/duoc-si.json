@@ -1,0 +1,75 @@
+{
+  "profession_id": "duoc-si",
+  "models": {
+    "pharmacist": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#fffefa", "gear": "medical" },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "supervisor": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#ffffff", "gear": "medical" },
+    "customer": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#769bb2", "gear": "civil" },
+    "guest": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d7c9a4", "gear": "civil" },
+    "visitor": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#aa8298", "gear": "civil" },
+    "elder": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#a1a6a7", "gear": "senior" }
+  },
+  "player_model": "pharmacist",
+  "npc_models": { "duoc-si-phu-trach": "supervisor", "me-be": "customer", "khach-quen": "guest", "khach-quay-lai": "visitor", "khach-mua-do": "elder" },
+  "maps": {
+    "nha-thuoc": {
+      "style": "lobby",
+      "title": "Nhà thuốc An Tâm",
+      "accent": "#007761",
+      "spawn": [
+        0.05,
+        4.33
+      ],
+      "yaw": 8,
+      "bounds": [
+        -8,
+        -6,
+        8,
+        7
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "plant", "x": -7.24, "z": 5.62, "rot": 0 },
+        { "model": "plant", "x": 7.17, "z": 5.52, "rot": 0 },
+        { "model": "bin", "x": -2.46, "z": -0.43, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "counter", "x": 0, "z": -0.24, "rot": 0, "label": "QUẦY TƯ VẤN" },
+        { "kind": "counter", "x": 3.58, "z": -0.24, "rot": 0, "label": "NHẬN THUỐC" },
+        { "kind": "sign", "x": 0.28, "z": -5.87, "rot": 0, "label": "Nhà thuốc An Tâm" },
+        { "kind": "partition", "x": -3.12, "z": -4.12, "rot": 90 },
+        { "kind": "door", "x": -4.31, "z": -1.94, "rot": 0, "label": "Kho thuốc" },
+        { "kind": "bench", "x": 6.73, "z": 2.67, "rot": 90 },
+        { "kind": "bench", "x": -6.71, "z": 3.09, "rot": 270 },
+        { "kind": "poster", "x": -7.7, "z": -0.04, "rot": 270, "label": "An Tâm" },
+        { "kind": "window", "x": -4.54, "z": 6.95, "rot": 180 },
+        { "kind": "drugs", "x": -6.37, "z": -5.66, "rot": 0 },
+        { "kind": "cold", "x": -7.35, "z": -3.42, "rot": 270 },
+        { "kind": "drugs", "x": -1.55, "z": -5.6, "rot": 0 },
+        { "kind": "drugs", "x": 1.21, "z": -5.6, "rot": 0 },
+        { "kind": "drugs", "x": 3.94, "z": -5.6, "rot": 0 },
+        { "kind": "drugs", "x": 7.52, "z": -3.66, "rot": 90 },
+        { "kind": "drugs", "x": 7.52, "z": -0.75, "rot": 90 },
+        { "kind": "cart", "x": -4.27, "z": -5.26, "rot": 0 }
+      ],
+      "people": [
+        { "id": "duoc-si-phu-trach", "x": -5.07, "z": -3.65, "yaw": 0 },
+        { "id": "me-be", "x": -0.96, "z": 0.77, "yaw": 180 },
+        { "id": "khach-quen", "x": 1.14, "z": 0.8, "yaw": 180 },
+        { "id": "khach-quay-lai", "x": -2.04, "z": 1.31, "yaw": 180 },
+        { "id": "khach-mua-do", "x": 5.14, "z": 2.6, "yaw": 150 }
+      ],
+      "targets": {
+        "d1-mo-cua": { "name": "Kho bảo quản", "at": [-4.66, -2.76], "look": [-5.07, -3.65] },
+        "d2-soat-don": { "name": "Quầy giao dịch", "at": [-0.9, -1.24], "look": [-0.96, 0.77] },
+        "d3-xep-yeu-cau": { "name": "Quầy chính", "at": [0.01, -1.27], "look": [0.01, -0.24] },
+        "d4-khach-doi-mua": { "name": "Quầy tư vấn", "at": [1.17, -1.23], "look": [1.14, 0.8] },
+        "d5-thuoc-het-han": { "name": "Kho thuốc", "at": [-4.61, -2.74], "look": [-5.07, -3.65] },
+        "d6-chia-thoi-gian": { "name": "Quầy chính", "at": [0.16, -1.48], "look": [0, -0.24] },
+        "d7-khach-quay-lai": { "name": "Quầy tư vấn", "at": [-2.54, 0.69], "look": [-2.04, 1.31] }
+      }
+    }
+  }
+}

@@ -57,3 +57,50 @@
   font-size: 0.7rem;
   line-height: 1.3rem;
 }
+
+/* SPEC-031 v8, màn chơi sau vai. */
+body:has([data-renderer="three"]) { overflow: hidden; }
+[data-renderer="three"] {
+  --hud-bg: rgba(13, 30, 34, .91);
+  --hud-border: rgba(214, 231, 215, .3);
+  --hud-text: #fffdf4;
+  --hud-muted: #c4d8d9;
+  --hud-accent: #ffcd72;
+  --hud-font: Arial,sans-serif;
+  --inset: clamp(12px, 3vw, 40px);
+  --top: max(var(--inset), env(safe-area-inset-top));
+  --bottom: max(var(--inset), env(safe-area-inset-bottom));
+}
+[data-renderer="three"] .hud {backdrop-filter: blur(9px);font-family:Arial,sans-serif;}
+[data-renderer="three"] .hud-btn {font-family:Arial,sans-serif; padding:.6rem 1.2rem; cursor:pointer}
+[data-renderer="three"] .game-clock {left:var(--inset);top:var(--top);}
+[data-renderer="three"] .game-clock .hud {color:var(--hud-accent);font-size:13px;letter-spacing:.055em;padding:.51rem .85rem;}
+[data-renderer="three"] .game-objective {
+  left:var(--inset);top:calc(var(--top) + 47px);translate:none;max-width:min(31rem,72vw)
+}
+[data-renderer="three"] .game-objective button {cursor:pointer;text-align:left;padding:.68rem 1rem;line-height:1.45;font-size:clamp(14px,1.6vw,17px);font-variant-emoji:text;font-weight:550;}
+[data-renderer="three"] .game-objective button:hover,.game-exit:hover {background:#163d41;border-color:var(--hud-accent);}
+.game-exit {position:absolute;z-index:24;right:var(--inset);top:var(--top);border:1px solid var(--hud-border);background:var(--hud-bg);color:var(--hud-text);border-radius:8px;padding:.56rem 1rem;font-size:14px;}
+[data-renderer="three"] .game-controls {bottom:var(--bottom);left:var(--inset)}
+[data-renderer="three"] .game-controls .hud {padding:.7rem 1rem;max-width:min(56vw,39rem);background:#0e1b20bf}
+.game-place {pointer-events:none;position:absolute;right:var(--inset);bottom:var(--bottom);max-width:36vw;font:14px/1.55 Arial,sans-serif;color:white;text-align:right;text-shadow:0 1px 5px #000,0 1px 18px #000;}
+.game-place strong {display:block;font-size:18px}
+[data-renderer="three"] .game-panel {bottom:var(--bottom);max-height:calc(100% - var(--top) - 64px - var(--bottom))}
+[data-renderer="three"] .game-panel .hud {padding:clamp(14px,2.4vw,22px);max-width:42rem; border-top:3px solid var(--hud-accent)}
+[data-renderer="three"] .game-panel section {font:17px/1.55 "Lora",serif;}
+.waypoint {position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:4px 7px;border-radius:24px;font:600 12px/1 Arial,sans-serif;color:#fff8e5;text-shadow:0 1px 3px #000;background:#15272dbf;border:1px solid #ffcc62;cursor:pointer;}
+.waypoint::before {content:"";display:block;width:11px;height:12px;margin:0 auto 4px;background:#ffd16c;clip-path:polygon(50% 0,100% 100%,50% 80%,0 100%);transform:rotate(var(--angle))}
+.game-rain {position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(108deg,transparent 0 18px,#b7cee826 19px,transparent 20px 53px);opacity:.45;animation:showers .52s linear infinite;}
+@keyframes showers {to {background-position:-54px 170px}}
+@media(max-width:740px) {
+  [data-renderer="three"] .game-controls .hud {max-width:92vw;padding:.48rem .6rem;font-size:11px;gap:.2rem .55rem}
+  .game-place {bottom:calc(var(--bottom) + 75px);font-size:12px;max-width:60vw}
+  .game-place strong {font-size:15px}
+}
+@media(max-height:480px){
+  .game-place {display:none}
+  [data-renderer="three"] {--inset:8px}
+  [data-renderer="three"] .game-controls .hud {padding:.3rem .5rem;max-width:92vw}
+  [data-renderer="three"] .game-objective {top:var(--top);left:155px;max-width:calc(100vw - 250px)}
+  [data-renderer="three"] .game-objective button {padding:.34rem .57rem;font-size:13px}
+}

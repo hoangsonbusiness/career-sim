@@ -6,7 +6,7 @@ import type { Map3D } from "./types";
 export interface Placement {
   model: string;
   x: number;
-  y: number;
+  z: number;
   rot: number;
 }
 
@@ -23,8 +23,8 @@ export interface Vec3 {
 
 /** R-1: props trước, cảnh trí sau; giữ nguyên thứ tự trong file, không bỏ sót hay nhân đôi. */
 export function collectPlacements(map: Pick<Map3D, "props" | "scenery">): Placement[] {
-  const take = (list: { model: string; x: number; y: number; rot: number }[] | undefined): Placement[] =>
-    (list ?? []).map((p) => ({ model: p.model, x: p.x, y: p.y, rot: p.rot }));
+  const take = (list: { model: string; x: number; z: number; rot: number }[] | undefined): Placement[] =>
+    (list ?? []).map((p) => ({ model: p.model, x: p.x, z: p.z, rot: p.rot }));
   return [...take(map.props), ...take(map.scenery)];
 }
 
@@ -43,22 +43,18 @@ export function groupByModel(placements: Placement[]): PlacementGroup[] {
 }
 
 /**
- * R-3: cột-major 4×4 = T(tâm ô + offset) · Ry(-rot) · S(scale).
- * Bằng đúng hierarchy cũ của `instance()`: root(T tâm ô) → inner(identity) → obj(T offset · Ry · S).
+ * R-3: cột-major 4×4 = T(tâm vật theo mét + offset) · Ry(-rot) · S(scale).
+ * Bằng đúng hierarchy cũ của `instance()`: root(T tâm vật theo mét) → inner(identity) → obj(T offset · Ry · S).
  */
 export function placementMatrix(p: Placement, scale: number, offset: Vec3): number[] {
   const a = -Math.PI / 180 * p.rot;
   const c = Math.cos(a);
   const s = Math.sin(a);
-  // Cùng quy ước với `tileToWorld` của layout.ts (R-4b: 1 ô = 1 m, tâm ô). Viết inline để module này
-  // không import giá trị nào — nhờ vậy test chạy được bằng Node mà không cần cấu hình resolve.
-  const wx = p.x + 0.5;
-  const wz = p.y + 0.5;
   return [
     c * scale, 0, -s * scale, 0,
     0, scale, 0, 0,
     s * scale, 0, c * scale, 0,
-    wx + offset.x, offset.y, wz + offset.z, 1,
+    p.x + offset.x, offset.y, p.z + offset.z, 1,
   ];
 }
 

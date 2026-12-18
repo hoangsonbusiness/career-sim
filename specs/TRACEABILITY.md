@@ -34,13 +34,13 @@
 | [SPEC-028](SPEC-028-nhan-vien-logistics.md) Gói nghề Nhân viên logistics (nội dung + bản đồ văn phòng và kho vận) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-029](SPEC-029-chuyen-vien-phan-tich-du-lieu.md) Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D stylized và HUD mới cho game một ngày làm nghề | 7 | implemented | ✓ agent 2026-12-17 | [F3] | 30/30 |
+| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề | 10 | implemented | ✓ agent 2026-12-18 | [F3] | 37/37 |
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 2 | implemented | ✓ agent 2026-12-17 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
-| [SPEC-034](SPEC-034-instancing-3d.md) Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33 | 3 | implemented | ✓ agent 2026-11-08 | [F3] | 6/6 |
+| [SPEC-034](SPEC-034-instancing-3d.md) Gom vật dụng theo mét bằng InstancedMesh | 4 | implemented | ✓ agent 2026-12-18 | [F3] | 7/7 |
 | [SPEC-035](SPEC-035-harness-do-fps.md) Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009 | 2 | implemented | ✓ agent 2026-11-08 | [F3] | 7/7 |
-| [SPEC-036](SPEC-036-pilot-model-blender.md) Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên | 4 | implemented | ✓ agent 2026-12-16 | [F3] | 8/8 |
-| [SPEC-037](SPEC-037-nut-nhiem-vu-di-tu-dong.md) Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D | 1 | implemented | ✓ agent 2026-11-09 | [F3] | 5/5 |
+| [SPEC-036](SPEC-036-pilot-model-blender.md) Nội thất Blender theo tỷ lệ người thật, nén gltfpack | 5 | implemented | ✓ agent 2026-12-18 | [F3] | 9/9 |
+| [SPEC-037](SPEC-037-nut-nhiem-vu-di-tu-dong.md) Bấm nhiệm vụ để đi tới sự kiện trong cả 2D và 3D | 2 | implemented | ✓ agent 2026-12-18 | [F3] | 6/6 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
@@ -469,20 +469,20 @@
 | AC-030-06 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-06 phần 5 chia đúng 180 phút bằng time_budget" |
 | AC-030-07 | tests/spec-030/chien-si-chua-chay.test.mjs — "AC-030-07 bản build có trang hồ sơ và trang màn chơi" |
 
-## SPEC-031 — Thế giới 3D stylized và HUD mới cho game một ngày làm nghề
+## SPEC-031 — Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề
 
 | AC | Test |
 |---|---|
 | AC-031-01 | tests/spec-031/layout.test.mjs — "AC-031-01 toàn bộ conformance vectors đạt" |
-| AC-031-02 | tests/spec-031/layout.test.mjs — "AC-031-02 worldToTile ở biên lưới" |
-| AC-031-03 | tests/spec-031/layout.test.mjs — "AC-031-03 camera q=2 đảo phím up/right" |
-| AC-031-04 | tests/spec-031/layout.test.mjs — "AC-031-04 pickTile trả null khi tia không chạm đất hoặc chạm" |
+| AC-031-02 | tests/spec-031/layout.test.mjs — "AC-031-02 kiểm biên theo bán kính người" |
+| AC-031-03 | tests/spec-031/layout.test.mjs — "AC-031-03 đổi hướng theo góc tự do, giữ tốc độ khi đi chéo" |
+| AC-031-04 | tests/spec-031/layout.test.mjs — "AC-031-04 tia hướng lên hoặc song song không có điểm sàn" |
 | AC-031-05 | tests/spec-031/layout.test.mjs — "AC-031-05 chooseQuality theo trung vị 120 khung cuối" |
 | AC-031-06 | tests/spec-031/layout.test.mjs — "AC-031-06 chooseRenderer chỉ chọn three khi có file 3D và We" |
 | AC-031-07 | tests/spec-031/layout.test.mjs — "AC-031-07 isTap phân biệt chạm và kéo" |
-| AC-031-08 | tests/spec-031/world3d.test.mjs — "AC-031-08 thế giới 3D mẫu hợp lệ → exit 0" |
-| AC-031-09 | tests/spec-031/world3d.test.mjs — "AC-031-09 các lỗi dữ liệu 3D → exit 1, có tên file" |
-| AC-031-10 | tests/spec-031/world3d.test.mjs — "AC-031-10 thiếu hoạt cảnh Walk hoặc GLB quá 2 MB → exit 1" |
+| AC-031-08 | tests/spec-031/world3d.test.mjs — "AC-031-08 bản đồ mẫu hợp lệ" |
+| AC-031-09 | tests/spec-031/world3d.test.mjs — "AC-031-09 lỗi mã, map, model, vị trí và hướng nhìn được báo " |
+| AC-031-10 | tests/spec-031/world3d.test.mjs — "AC-031-10 từ chối sai khung xương và model quá 2 MiB" |
 | AC-031-11 | tests/spec-031/content.test.mjs — "AC-031-11 thế giới 3D giáo viên THPT hợp lệ, phủ đủ map và N" |
 | AC-031-12 | tests/spec-031/world3d.test.mjs — "AC-031-12 check chạy validate:world3d ngay sau check:pack; t" |
 | AC-031-13 | tests/spec-031/build.test.mjs — "AC-031-13 HTML trang một ngày và script ban đầu không chứa T" |
@@ -491,18 +491,25 @@
 | AC-031-16 | tests/spec-031/content.test.mjs — "AC-031-16 theme HUD: 7 biến, font Lora tự host" |
 | AC-031-17 | tests/spec-031/content.test.mjs — "AC-031-17 mọi model và license tồn tại; mỗi bộ asset có Lice" |
 | AC-031-18 | tests/spec-031/content.test.mjs — "AC-031-18 mountGame3D trả về Promise<GameHandle> import từ s" |
-| AC-031-19 | tests/spec-031/content.test.mjs — "AC-031-19 chơi hết ngày giáo viên với camera q = 0..3, phím " |
-| AC-031-20 | tests/spec-031/scenery.test.mjs — "AC-031-20 scenery hợp lệ ở viền; trong lưới, quá viền, model" |
+| AC-031-19 | tests/spec-031/content.test.mjs — "AC-031-19 đi liên tục qua mọi điểm của mọi nghề theo thứ tự " |
+| AC-031-20 | tests/spec-031/scenery.test.mjs — "AC-031-20 cảnh trí bên ngoài đúng viền, từ chối model lạ" |
 | AC-031-21 | tests/spec-031/bug-005.test.mjs — "BUG-005 AC-031-21 keyAction theo code, không phụ thuộc bộ gõ"<br>tests/spec-031/bug-005.test.mjs — "BUG-005 AC-031-21 hai cảnh không còn tra phím bằng e.key" |
 | AC-031-22 | tests/spec-031/bug-005b.test.mjs — "BUG-005 AC-031-22 tracker khớp vector ghi thật từ Unikey" |
 | AC-031-23 | tests/spec-031/bug-005b.test.mjs — "BUG-005 AC-031-23 hai cảnh dùng tracker; GamePlayer có gợi ý" |
-| AC-031-24 | tests/spec-031/bug-008.test.mjs — "BUG-008 AC-031-24 dừng Walk trước khi mở hội thoại và khi kh" |
-| AC-031-25 | tests/spec-031/bug-008.test.mjs — "BUG-008 AC-031-25 bàn, bục, ghế và lối vào trường theo lưới " |
-| AC-031-26 | tests/spec-031/diorama.test.mjs — "AC-031-26 xoay theo cung ngắn, bám và bước theo vectors-moti" |
-| AC-031-27 | tests/spec-031/diorama.test.mjs — "AC-031-27 nạp theo nhu cầu, chỉ xuất 3 clip" |
-| AC-031-28 | tests/spec-031/diorama.test.mjs — "AC-031-28 ánh sáng, tường mỏng, vật chắn giữa người chơi và " |
-| AC-031-29 | tests/spec-031/diorama.test.mjs — "AC-031-29 từ chối ghế hoặc NPC không thuộc bản đồ" |
+| AC-031-24 | tests/spec-031/bug-008.test.mjs — "BUG-008 AC-031-24 khóa điều khiển và dừng chân trước callbac" |
+| AC-031-25 | tests/spec-031/bug-008.test.mjs — "BUG-008 AC-031-25 hai phòng học đủ bảng, bục, ghế, lối vào v" |
+| AC-031-26 | tests/spec-031/shoulder.test.mjs — "AC-031-26 xoay theo cung ngắn, bám và bước theo vectors-moti" |
+| AC-031-27 | tests/spec-031/shoulder.test.mjs — "AC-031-27 chỉ nạp model trong cảnh, khớp khung MakeHuman" |
+| AC-031-28 | tests/spec-031/shoulder.test.mjs — "AC-031-28 ánh sáng khi quay lại nhà, camera không xuyên tườn" |
+| AC-031-29 | tests/spec-031/shoulder.test.mjs — "AC-031-29 không nhận tư thế sai hoặc NPC sai map" |
 | AC-031-30 | tests/spec-031/dialogue.test.mjs — "AC-031-30 góc hội thoại chỉ thay đổi khi NPC và người chơi c" |
+| AC-031-31 | tests/spec-031/places.test.mjs — "AC-031-31 toàn bộ nghề có cảnh sau vai, không còn tài nguyên" |
+| AC-031-32 | tests/spec-031/places.test.mjs — "AC-031-32 khung nhìn tự do, phím, giảm chuyển động, dự phòng" |
+| AC-031-33 | tests/spec-031/places.test.mjs — "AC-031-33 qua cửa 11A2, trượt dọc tường và tránh bàn cả khi " |
+| AC-031-34 | tests/spec-031/places.test.mjs — "AC-031-34 tích hợp kịch bản và khung rộng" |
+| AC-031-35 | tests/spec-031/bug-009.test.mjs — "BUG-009 AC-031-35 bàn khám và tất cả điểm làm việc đủ chỗ lù"<br>tests/spec-031/bug-009.test.mjs — "BUG-009 AC-031-35 chọn góc và vai theo thứ tự trong vectors-" |
+| AC-031-36 | tests/spec-031/bug-009.test.mjs — "BUG-009 AC-031-36 tia từ vai thông nhưng mép cửa chắn đoạn t"<br>tests/spec-031/bug-011.test.mjs — "BUG-011 AC-031-36 cột cửa chắn tia máy và bước chân, phần gi" |
+| AC-031-37 | tests/spec-031/bug-010.test.mjs — "BUG-010 AC-031-37 hai đầu dây theo vectors-badge và mặt thẻ " |
 
 ## SPEC-032 — Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu
 
@@ -540,7 +547,7 @@
 | AC-033-13 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-13 ADR-008 được giữ và ghi việc thi hành bằng SPEC-03" |
 | AC-033-14 | tests/spec-033/bo-cong-nguoi.test.mjs — "AC-033-14 ADR-006 không còn trạng thái chờ anh Son" |
 
-## SPEC-034 — Gom prop và cảnh trí cảnh 3D bằng InstancedMesh — hạ draw call bản đồ trường từ 332 xuống 33
+## SPEC-034 — Gom vật dụng theo mét bằng InstancedMesh
 
 | AC | Test |
 |---|---|
@@ -550,6 +557,7 @@
 | AC-034-04 | tests/spec-034/instancing.test.mjs — "AC-034-04 mỗi bản đồ ≤ 100 draw call sau khi gom" |
 | AC-034-05 | tests/spec-034/instancing.test.mjs — "AC-034-05 scene3d dùng InstancedMesh cho prop, có cầu bao và" |
 | AC-034-06 | tests/spec-034/instancing.test.mjs — "AC-034-06 model có animation không bị instance, nhân vật vẫn" |
+| AC-034-07 | tests/spec-034/instancing.test.mjs — "AC-034-07 không cộng nửa ô vào tọa độ mét" |
 
 ## SPEC-035 — Harness đo FPS cảnh 3D trên máy local — bước B0 của ADR-009
 
@@ -563,7 +571,7 @@
 | AC-035-06 | tests/spec-035/fps-stats.test.mjs — "AC-035-06 harness có đủ mã lỗi, mốc thời gian và đường dẫn g" |
 | AC-035-07 | tests/spec-035/fps-stats.test.mjs — "AC-035-07 --help exit 0 và in đường dẫn trang mặc định" |
 
-## SPEC-036 — Pilot B2 — 10 model nội thất dựng bằng Blender, nén gltfpack, thay bộ Kenney cho nghề giáo viên
+## SPEC-036 — Nội thất Blender theo tỷ lệ người thật, nén gltfpack
 
 | AC | Test |
 |---|---|
@@ -575,8 +583,9 @@
 | AC-036-06 | tests/spec-036/pilot-assets.test.mjs — "AC-036-06 assets:pilot tất định, báo lỗi rõ, không nằm trong" |
 | AC-036-07 | tests/spec-036/pilot-assets.test.mjs — "AC-036-07 draw call bản đồ trường sau khi thay model ≤ 60" |
 | AC-036-08 | tests/spec-036/colors.test.mjs — "AC-036-08 mỗi mẫu một primitive có nhiều màu đỉnh thật" |
+| AC-036-09 | tests/spec-036/pilot-assets.test.mjs — "AC-036-09 đồ dùng theo mét của mẫu sau vai" |
 
-## SPEC-037 — Bấm dòng nhiệm vụ để nhân vật tự đi tới chỗ sự kiện — API walkTo dùng chung cho 2D và 3D
+## SPEC-037 — Bấm nhiệm vụ để đi tới sự kiện trong cả 2D và 3D
 
 | AC | Test |
 |---|---|
@@ -585,3 +594,4 @@
 | AC-037-03 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-03 dòng nhiệm vụ là nút gọi walkTo, không bị pointer-" |
 | AC-037-04 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-04 cả hai cảnh có walkTo và dùng chung routeToTarget," |
 | AC-037-05 | tests/spec-037/nhiem-vu.test.mjs — "AC-037-05 walkTo kiểm walkEnabled trước khi đổi route" |
+| AC-037-06 | tests/spec-037/continuous.test.mjs — "AC-037-06 hai việc trùng ô vẫn dùng hai điểm 3D, kể cả khi đ" |

@@ -1,0 +1,88 @@
+{
+  "profession_id": "luat-su",
+  "models": {
+    "lawyer": { "file": "/game3d/people/tailored.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#808592", "gear": "staff" },
+    "chair": { "file": "/game3d/fittings/chair.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bookcase": { "file": "/game3d/fittings/bookcase.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "rug": { "file": "/game3d/fittings/rug.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "table": { "file": "/game3d/fittings/table.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "manager": { "file": "/game3d/people/tailored.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#99a5ba", "gear": "civil" },
+    "guest": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d7c9a4", "gear": "civil" },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" },
+    "accountant": { "file": "/game3d/people/minh.glb", "license": "/game3d/people/License.txt", "scale": 1.05, "tint": "#97b9e6", "gear": "staff" }
+  },
+  "player_model": "lawyer",
+  "npc_models": { "luat-su-dieu-hanh": "manager", "khach-hang": "guest", "nguoi-ben-kia": "man", "thu-ky": "accountant" },
+  "maps": {
+    "van-phong-luat": {
+      "style": "office",
+      "title": "Văn phòng luật Bình An",
+      "accent": "#785036",
+      "spawn": [
+        -0.65,
+        3.9
+      ],
+      "yaw": 2,
+      "bounds": [
+        -8,
+        -6,
+        8,
+        7
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "chair", "x": -5.32, "z": -3.85, "rot": 180 },
+        { "model": "chair", "x": -4.29, "z": -3.85, "rot": 180 },
+        { "model": "chair", "x": -5.46, "z": -1.79, "rot": 0 },
+        { "model": "chair", "x": -4.46, "z": -1.79, "rot": 0 },
+        { "model": "plant", "x": -7.27, "z": -5.23, "rot": 0 },
+        { "model": "plant", "x": -2.7, "z": 0.32, "rot": 0 },
+        { "model": "bookcase", "x": 7.53, "z": -2.4, "rot": 90 },
+        { "model": "cabinet", "x": 7.5, "z": -0.73, "rot": 90 },
+        { "model": "rug", "x": -4.92, "z": 2.96, "rot": 0 },
+        { "model": "table", "x": -5.33, "z": 3.12, "rot": 0 },
+        { "model": "plant", "x": 6.99, "z": 5.91, "rot": 0 },
+        { "model": "bin", "x": 1.63, "z": 0.43, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "conference", "x": -5.08, "z": -2.8, "rot": 0 },
+        { "kind": "partition", "x": -2.1, "z": -4.15, "rot": 90 },
+        { "kind": "partition", "x": -5.98, "z": -0.42, "rot": 0 },
+        { "kind": "sign", "x": -5.04, "z": -5.82, "rot": 0, "label": "Phòng họp" },
+        { "kind": "ledger", "x": 0.22, "z": 0.43, "rot": 0, "label": "Hồ sơ vụ việc" },
+        { "kind": "pinboard", "x": 0.4, "z": -5.56, "rot": 0, "label": "Hồ sơ vụ việc" },
+        { "kind": "window", "x": -1.12, "z": -5.89, "rot": 0 },
+        { "kind": "window", "x": 5.22, "z": -5.89, "rot": 0 },
+        { "kind": "desk", "x": 5.4, "z": -4.49, "rot": 0, "label": "Văn phòng luật Bình An" },
+        { "kind": "partition", "x": 3.27, "z": -4.09, "rot": 90 },
+        { "kind": "sign", "x": 5.38, "z": -5.81, "rot": 0, "label": "Trưởng phòng" },
+        { "kind": "sofa", "x": -7.24, "z": 3, "rot": 270 },
+        { "kind": "lamp", "x": -7.25, "z": 1.18, "rot": 0 },
+        { "kind": "poster", "x": -7.71, "z": 5.37, "rot": 270, "label": "Văn phòng luật Bình An" },
+        { "kind": "library", "x": 5.96, "z": 3.12, "rot": 90, "label": "Hồ sơ vụ việc" },
+        { "kind": "sign", "x": 4.96, "z": 6.88, "rot": 180, "label": "Văn phòng luật Bình An" },
+        { "kind": "library", "x": -3.42, "z": 5.94, "rot": 180 },
+        { "kind": "printer", "x": 2.79, "z": 3.65, "rot": 90 }
+      ],
+      "people": [
+        { "id": "luat-su-dieu-hanh", "x": 5.18, "z": -3.14, "yaw": 0 },
+        { "id": "khach-hang", "x": -6.2, "z": -1.52, "yaw": 0 },
+        { "id": "nguoi-ben-kia", "x": -3.35, "z": -4.48, "yaw": 0 },
+        { "id": "thu-ky", "x": 1.78, "z": -1.32, "yaw": -90 }
+      ],
+      "targets": {
+        "ls1-chuan-bi-ho-so": { "name": "Bàn trưởng nhóm", "at": [4.65, -2.2], "look": [5.18, -3.14] },
+        "ls2-ra-hop-dong": { "name": "Bàn làm việc", "at": [0.23, 1.48], "look": [0.22, 0.43] },
+        "ls3-xep-tai-lieu": { "name": "Tủ hồ sơ", "at": [4.95, 3.24], "look": [5.95, 3.12] },
+        "ls4-khach-noi-sai": { "name": "Phòng họp", "at": [-6.31, -0.94], "look": [-6.2, -1.52] },
+        "ls5-sap-het-han": { "name": "Hồ sơ trên bàn", "at": [-0.36, 1.53], "look": [0.28, 0.42] },
+        "ls6-chia-thoi-gian": { "name": "Lịch công tác", "at": [0.79, 1.42], "look": [0.3, 0.42] },
+        "ls7-xung-dot-loi-ich": { "name": "Phòng họp", "at": [-2.91, -3.38], "look": [-3.35, -4.48] }
+      }
+    }
+  }
+}

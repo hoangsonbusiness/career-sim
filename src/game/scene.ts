@@ -14,7 +14,7 @@ export interface GameCallbacks {
 
 export interface GameHandle {
   /** Chuyển bản đồ (mờ dần 300 ms, R-10) và đặt người chơi ở spawn. */
-  showMap: (mapId: string) => Promise<void>;
+  showMap: (mapId: string, segmentId?: string, time?: string) => Promise<void>;
   /** Đặt điểm việc hiện tại (mũi tên nhấp nháy); null = ẩn. */
   setTarget: (target: Pos | null) => void;
   /** Bật/tắt nhận lệnh di chuyển (R-8: chỉ khi mode = walk). */

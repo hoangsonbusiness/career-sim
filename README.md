@@ -6,7 +6,7 @@ Phát triển theo **SDD + TDD**, chế độ **tự chủ**: PRD → ROADMAP �
 
 Anh Son đã duyệt [mẫu lớp 11A2](specs/research/2026-12-17-lop-11a2/README.md) ngày 17/12/2026. Đọc [ADR-011](specs/adr/ADR-011-chuan-3d-11a2.md) để đối chiếu nhân vật, góc máy sau vai, cách di chuyển và bối cảnh Việt Nam. Thư mục mẫu có ảnh, mã nguồn, tài nguyên và hướng dẫn chạy độc lập.
 
-Ứng dụng chính dùng đường dẫn `/nghe/giao-vien-thpt/mot-ngay/`. Đợt tích hợp tiếp theo cần bao phủ cả bảy phân đoạn ở nhà và trường. Mẫu lớp 11A2 chỉ minh họa một tuyến đi.
+Ứng dụng chính đã tích hợp 3D cho 22 nghề theo [ADR-013](specs/adr/ADR-013-3d-toan-bo-nghe.md). Mở `/nghe/giao-vien-thpt/mot-ngay/` để chơi đủ bảy phân đoạn. Bấm nhiệm vụ để tự đi hoặc dùng WASD, kéo để xoay, V để đổi góc máy, R để về điểm đầu của bản đồ. Máy thiếu WebGL2 hoặc không tải được mô hình sẽ chuyển sang 2D.
 
 ## Bắt đầu
 1. `npm i && npm run check`: validate ✓, spec lint ✓, test pass, truy vết OK.

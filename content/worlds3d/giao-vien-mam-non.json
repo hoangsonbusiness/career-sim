@@ -1,0 +1,84 @@
+{
+  "profession_id": "giao-vien-mam-non",
+  "models": {
+    "school": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#f48670", "gear": "apron" },
+    "desk": { "file": "/game3d/fittings/desk.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "rug": { "file": "/game3d/fittings/rug.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "visitor": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#aa8298", "gear": "civil" },
+    "lead": { "file": "/game3d/people/minh.glb", "license": "/game3d/people/License.txt", "scale": 1.02, "tint": "#96bfdd", "gear": "civil" },
+    "cook": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#c7633b", "gear": "apron" },
+    "customer": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#769bb2", "gear": "civil" },
+    "child": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 0.65, "tint": "#ed6f48", "gear": "child" },
+    "little": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 0.61, "tint": "#e9ad46", "gear": "child" }
+  },
+  "player_model": "school",
+  "npc_models": { "co-lan": "visitor", "hieu-pho-lop": "lead", "hieu-pho-san": "lead", "cap-duong": "cook", "me-be-su": "customer", "tre-1": "child", "tre-2": "little" },
+  "maps": {
+    "truong-mam-non": {
+      "style": "nursery",
+      "title": "Sơn Ca · Lớp Hoa Sen",
+      "accent": "#d66b55",
+      "spawn": [
+        0.4,
+        5.68
+      ],
+      "yaw": -5,
+      "bounds": [
+        -9,
+        -6,
+        9,
+        8
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "desk", "x": -4.63, "z": -1.28, "rot": 0 },
+        { "model": "rug", "x": -0.66, "z": -2.36, "rot": 0 },
+        { "model": "cabinet", "x": 8.43, "z": -3.59, "rot": 90 },
+        { "model": "plant", "x": -7.34, "z": 2.32, "rot": 0 },
+        { "model": "bin", "x": 8.12, "z": 0.51, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "door", "x": 0, "z": 1.34, "rot": 0, "label": "Lớp Hoa Sen" },
+        { "kind": "partition", "x": 2.81, "z": 1.34, "rot": 0 },
+        { "kind": "partition", "x": -2.81, "z": 1.34, "rot": 0 },
+        { "kind": "partition", "x": -6.51, "z": 1.34, "rot": 0 },
+        { "kind": "partition", "x": 6.51, "z": 1.34, "rot": 0 },
+        { "kind": "toys", "x": 0.1, "z": -5.45, "rot": 0 },
+        { "kind": "toys", "x": 2.58, "z": -5.45, "rot": 0 },
+        { "kind": "toys", "x": -1.99, "z": -5.45, "rot": 0 },
+        { "kind": "poster", "x": -3.98, "z": -5.73, "rot": 0, "label": "Hôm nay bé học gì?" },
+        { "kind": "notice", "x": 5.17, "z": -5.66, "rot": 0, "label": "Thực đơn hôm nay" },
+        { "kind": "kids", "x": 5.34, "z": -2.31, "rot": 0 },
+        { "kind": "kids", "x": 2.47, "z": -2.78, "rot": 0 },
+        { "kind": "slide", "x": 3.69, "z": 4.98, "rot": 0 },
+        { "kind": "bench", "x": -5, "z": 6.9, "rot": 180 },
+        { "kind": "bamboo", "x": 7.7, "z": 5.9, "rot": 0 },
+        { "kind": "cot", "x": -7.82, "z": -4.16, "rot": 0 },
+        { "kind": "cot", "x": -6.54, "z": -4.16, "rot": 0 },
+        { "kind": "cot", "x": -5.28, "z": -4.16, "rot": 0 }
+      ],
+      "people": [
+        { "id": "co-lan", "x": 1.31, "z": 2.38, "yaw": -45 },
+        { "id": "hieu-pho-lop", "x": -3.49, "z": -1.87, "yaw": 20 },
+        { "id": "hieu-pho-san", "x": 1.94, "z": 4.18, "yaw": -55 },
+        { "id": "cap-duong", "x": 6.85, "z": -2.26, "yaw": -45 },
+        { "id": "me-be-su", "x": -1.58, "z": 2.74, "yaw": 25 },
+        { "id": "tre-1", "x": 0.51, "z": -2.42, "yaw": 129 },
+        { "id": "tre-2", "x": 3.15, "z": 3.39, "yaw": -120 }
+      ],
+      "targets": {
+        "mn1-don-tre": { "name": "Cửa lớp Hoa Sen", "at": [0.35, 2.68], "look": [1.31, 2.38] },
+        "mn2-ke-hoach": { "name": "Bàn giáo viên", "at": [-3.11, -1], "look": [-3.49, -1.87] },
+        "mn3-goc-choi": { "name": "Góc đồ chơi", "at": [0.17, -4.34], "look": [0.1, -5.45] },
+        "mn4-gio-an": { "name": "Khu ăn trưa", "at": [6.38, -1.32], "look": [6.85, -2.26] },
+        "mn5-chia-thoi-gian": { "name": "Bàn giáo viên", "at": [-4.61, -0.33], "look": [-4.63, -1.28] },
+        "mn6-va-cham": { "name": "Sân chơi", "at": [1.16, 4.47], "look": [1.94, 4.18] },
+        "mn7-tra-tre": { "name": "Cổng đón trẻ", "at": [-1.03, 3.67], "look": [-1.58, 2.74] }
+      }
+    }
+  }
+}

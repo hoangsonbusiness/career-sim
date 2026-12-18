@@ -1,61 +1,7 @@
-// SPEC-031 — hàm thuần của cảnh 3D: toạ độ, camera, ánh xạ phím, chọn ô bằng tia, chất lượng, renderer.
-// Không phụ thuộc Three.js để test được không cần trình duyệt. Chỉ import kiểu (Node chạy .ts cần đuôi file).
-import type { Dir, Pos } from "../game/grid";
+// SPEC-031 — chọn renderer, điều khiển, tư thế và ánh sáng.
+import type { Dir } from "../game/grid";
 import type { WorldData } from "../game/types";
 import type { Map3D, World3D } from "./types";
-
-export type Quarter = 0 | 1 | 2 | 3;
-export interface Vec3 { x: number; y: number; z: number }
-
-const DIRS: Dir[] = ["up", "right", "down", "left"];
-const YAW: Record<Dir, number> = { up: 0, right: 90, down: 180, left: 270 };
-
-/** R-4b: 1 ô = 1 m; tâm ô. */
-export function tileToWorld(p: Pos): { x: number; z: number } {
-  return { x: p.x + 0.5, z: p.y + 0.5 };
-}
-
-/** R-4b */
-export function worldToTile(x: number, z: number, width: number, height: number): Pos | null {
-  const tx = Math.floor(x);
-  const ty = Math.floor(z);
-  if (tx < 0 || ty < 0 || tx >= width || ty >= height) return null;
-  return { x: tx, y: ty };
-}
-
-/** R-6: "lên" luôn là đi xa khỏi camera. */
-export function rotateDir(d: Dir, q: Quarter): Dir {
-  return DIRS[(DIRS.indexOf(d) + q) % 4];
-}
-
-/** R-7 */
-export function snapQuarter(yawDeg: number): Quarter {
-  return ((((Math.round(yawDeg / 90) % 4) + 4) % 4) as Quarter);
-}
-
-/** R-8: giao tia với mặt đất y = 0. */
-export function pickTile(origin: Vec3, dir: Vec3, width: number, height: number): Pos | null {
-  if (dir.y >= 0) return null;
-  const s = -origin.y / dir.y;
-  return worldToTile(origin.x + s * dir.x, origin.z + s * dir.z, width, height);
-}
-
-function dirBetween(from: Pos, to: Pos): Dir | null {
-  if (to.x > from.x) return "right";
-  if (to.x < from.x) return "left";
-  if (to.y < from.y) return "up";
-  if (to.y > from.y) return "down";
-  return null;
-}
-
-/** R-5: chặn t vào [0,1] rồi nội suy tuyến tính; from = to → yaw 180. */
-export function stepPose(from: Pos, to: Pos, t: number): { x: number; z: number; yawDeg: number } {
-  const k = Math.min(1, Math.max(0, t));
-  const a = tileToWorld(from);
-  const b = tileToWorld(to);
-  const d = dirBetween(from, to);
-  return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, yawDeg: d === null ? 180 : YAW[d] };
-}
 
 /** R-14: trung vị 120 khung cuối; đã "low" thì giữ "low". */
 export function chooseQuality(fps: number[], current: "high" | "low"): "high" | "low" {
@@ -128,18 +74,17 @@ export function turnAngle(from: number, to: number, ms: number, reduced: boolean
 }
 
 export function stridePhase(meters: number) {
-  return (Math.max(0, meters) / 2) % 1;
+  return (Math.max(0, meters) / 1.27) % 1;
 }
 
 export function modelKeys(world: WorldData, d: World3D, id: string): string[] {
   const m = d.maps[id];
   if (!m) return [];
   return [...new Set([
-    d.player_model,
+    m.outfit ?? d.player_model,
     ...world.npcs.filter(n => n.map === id).map(n => d.npc_models[n.id]),
     ...m.props.map(p => p.model),
     ...(m.scenery ?? []).map(p => p.model),
-    ...(m.seating?.npcs.length ? [m.seating.model] : []),
   ])];
 }
 
@@ -147,16 +92,22 @@ export function lightingFor(m: Map3D, returning: boolean) {
   return returning && m.return_lighting ? m.return_lighting : m.lighting;
 }
 
-// Khoảng cách ngang tới đoạn nối ngực nhân vật với camera và độ cao tại điểm chiếu.
-export function obstructs(px: number, pz: number, cx: number, cz: number, cy: number,
-  x: number, z: number, height: number, radius: number) {
-  const dx = cx - px, dz = cz - pz;
-  const t = ((x - px) * dx + (z - pz) * dz) / (dx * dx + dz * dz);
-  return t > 0 && t < 1 && height > 0.75 + t * (cy - 0.75)
-    && (x - px - t * dx) ** 2 + (z - pz - t * dz) ** 2 < radius ** 2;
-}
-
 // R-10a. Khoảng cách chiếu ngang của hai người trên trục phải camera.
 export function dialogueOffset(dx: number, dz: number, yawRad: number, hasNpc: boolean): number {
   return hasNpc && Math.abs(dx * Math.cos(yawRad) + dz * Math.sin(yawRad)) < .75 ? 65 : 0;
+}
+
+// Các mốc vải theo hệ tọa độ xương spine01, từ vai phải xuống giữa thẻ.
+export function badgePath(file: string): [number, number, number][] {
+  const depths: Record<string, number[]> = {
+    "minh.glb":     [.025, .077, .122, .147, .153, .149],
+    "blouse.glb":   [.012, .078, .117, .145, .154, .145],
+    "shirt.glb":    [.149, .187, .210, .217, .221, .222],
+    "tailored.glb": [.147, .185, .208, .220, .227, .228],
+  };
+  const z = depths[file.slice(file.lastIndexOf("/") + 1)] ?? depths["shirt.glb"];
+  return [
+    [.10, .15, z[0]], [.10, .10, z[1]], [.075, .05, z[2]],
+    [.05, 0, z[3]], [.025, -.07, z[4]], [0, -.157, z[5]],
+  ];
 }

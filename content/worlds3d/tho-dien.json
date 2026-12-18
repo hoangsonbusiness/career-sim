@@ -1,0 +1,71 @@
+{
+  "profession_id": "tho-dien",
+  "models": {
+    "electric": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#27558a", "gear": "site" },
+    "cabinet": { "file": "/game3d/fittings/cabinet.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "site": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#f0aa2c", "gear": "site" },
+    "builder": { "file": "/game3d/people/field.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#6594b0", "gear": "vest" },
+    "guard": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#87aec1", "gear": "guard" }
+  },
+  "player_model": "electric",
+  "npc_models": { "doi-truong": "site", "doi-truong-san": "site", "giam-sat": "builder", "giam-sat-san": "builder", "tho-phu": "electric", "bao-ve": "guard" },
+  "maps": {
+    "toa-nha": {
+      "style": "site",
+      "title": "Cơ điện Hòa Bình · Tầng thi công",
+      "accent": "#225887",
+      "spawn": [
+        -1.42,
+        5.15
+      ],
+      "yaw": 18,
+      "bounds": [
+        -10,
+        -7,
+        10,
+        8
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "cabinet", "x": -9.38, "z": -4.18, "rot": 270 },
+        { "model": "bin", "x": -5.03, "z": -5.64, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "power", "x": -6.81, "z": 1.11, "rot": 0 },
+        { "kind": "power", "x": -4.85, "z": 1.11, "rot": 0 },
+        { "kind": "power", "x": 7.55, "z": 4.76, "rot": 90 },
+        { "kind": "tools", "x": 6.37, "z": -6.44, "rot": 0 },
+        { "kind": "crates", "x": 8.4, "z": -4.32, "rot": 0 },
+        { "kind": "desk", "x": -6.29, "z": -5.67, "rot": 0, "label": "Nhật ký thi công" },
+        { "kind": "canopy", "x": -6.38, "z": -4.84, "rot": 0 },
+        { "kind": "scaffold", "x": 3.91, "z": -3.58, "rot": 0 },
+        { "kind": "steel", "x": 2.43, "z": 0.03, "rot": 0 },
+        { "kind": "barrier", "x": 0.19, "z": -4.28, "rot": 0 },
+        { "kind": "power", "x": 6.54, "z": 0.35, "rot": 90 },
+        { "kind": "pinboard", "x": -2.17, "z": -6.44, "rot": 0, "label": "Sơ đồ điện" },
+        { "kind": "locker", "x": 9.48, "z": -1.22, "rot": 90 },
+        { "kind": "fence", "x": 3.4, "z": 6.91, "rot": 0 },
+        { "kind": "barrier", "x": -4, "z": 6.78, "rot": 0 }
+      ],
+      "people": [
+        { "id": "doi-truong", "x": -5.17, "z": 2.51, "yaw": 0 },
+        { "id": "doi-truong-san", "x": 4.42, "z": 3.14, "yaw": -16 },
+        { "id": "giam-sat", "x": -5.43, "z": -4.16, "yaw": 18 },
+        { "id": "giam-sat-san", "x": 6.43, "z": 4.56, "yaw": -45 },
+        { "id": "tho-phu", "x": 0.81, "z": 1.07, "yaw": 25 },
+        { "id": "bao-ve", "x": -7.91, "z": 6.31, "yaw": 180 }
+      ],
+      "targets": {
+        "td1-truoc-khi-lam": { "name": "Tủ điện tầng", "at": [-4.28, 2.51], "look": [-5.17, 2.51] },
+        "td2-kho-vat-tu": { "name": "Kho vật tư", "at": [6.44, -5.31], "look": [6.37, -6.44] },
+        "td3-phieu-cong-tac": { "name": "Bàn chỉ huy", "at": [-5.85, -3.25], "look": [-5.43, -4.16] },
+        "td4-mat-dien": { "name": "Tủ điện", "at": [-6.69, 2.25], "look": [-6.81, 1.11] },
+        "td5-chia-thoi-gian": { "name": "Sàn thi công", "at": [0.61, 2.08], "look": [0.81, 1.07] },
+        "td6-bo-buoc": { "name": "Góc sàn", "at": [3.52, 3.64], "look": [4.42, 3.14] },
+        "td7-do-kiem": { "name": "Khu đo kiểm", "at": [5.53, 4.78], "look": [6.43, 4.56] }
+      }
+    }
+  }
+}

@@ -1,114 +1,65 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "world3d.schema.json",
-  "title": "SPEC-031 — dữ liệu thế giới 3D của một nghề",
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["profession_id", "models", "player_model", "npc_models", "maps"],
-  "$defs": {
-    "floor": { "enum": ["grass", "brick", "tile", "wood", "concrete", "sand"] },
-    "int0": { "type": "integer", "minimum": 0 }
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["profession_id","models","player_model","npc_models","maps"],
+  "properties":{
+    "profession_id":{"$ref":"#/$defs/Name"},
+    "models":{"type":"object","additionalProperties":{"$ref":"#/$defs/Model"}},
+    "player_model":{"$ref":"#/$defs/Name"},
+    "npc_models":{"type":"object","additionalProperties":{"$ref":"#/$defs/Name"}},
+    "maps":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/Level"}}
   },
-  "properties": {
-    "profession_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "models": {
-      "type": "object",
-      "minProperties": 1,
-      "propertyNames": { "pattern": "^[a-z0-9-]+$" },
-      "additionalProperties": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["file", "scale", "license"],
-        "properties": {
-          "file": { "type": "string", "pattern": "^/game3d/.+\\.glb$" },
-          "scale": { "type": "number", "exclusiveMinimum": 0 },
-          "license": { "type": "string", "pattern": "^/game3d/.+" }
-        }
+  "$defs":{
+    "Name":{"type":"string","pattern":"\\S"},
+    "Coord":{"type":"number","minimum":-100,"maximum":100},
+    "Point":{"type":"array","items":{"$ref":"#/$defs/Coord"},"minItems":2,"maxItems":2},
+    "Model":{
+      "type":"object","additionalProperties":false,"required":["file","license","scale"],
+      "properties":{
+        "file":{"type":"string","pattern":"^/game3d/(people|fittings)/[a-z0-9-]+\\.glb$"},
+        "license":{"type":"string","pattern":"^/game3d/(people|fittings)/License\\.txt$"},
+        "scale":{"type":"number","minimum":0.45,"maximum":1.35},
+        "tint":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},
+        "gear":{"enum":["civil","medical","scrubs","vest","site","fire","chef","apron","staff","student","child","press","guide","guard","senior","mechanic"]}
       }
     },
-    "player_model": { "type": "string" },
-    "npc_models": { "type": "object", "additionalProperties": { "type": "string" } },
-    "maps": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["lighting", "floor", "wall", "props"],
-        "properties": {
-          "lighting": { "enum": ["day", "evening", "indoor"] },
-          "return_lighting": { "const": "evening" },
-          "seating": {
-            "type": "object",
-            "required": ["model", "npcs"],
-            "additionalProperties": false,
-            "properties": {
-              "model": { "type": "string" },
-              "npcs": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
-            }
-          },
-          "floor": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["default", "regions"],
-            "properties": {
-              "default": { "$ref": "#/$defs/floor" },
-              "regions": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["x", "y", "w", "h", "material"],
-                  "properties": {
-                    "x": { "$ref": "#/$defs/int0" },
-                    "y": { "$ref": "#/$defs/int0" },
-                    "w": { "type": "integer", "minimum": 1 },
-                    "h": { "type": "integer", "minimum": 1 },
-                    "material": { "$ref": "#/$defs/floor" }
-                  }
-                }
-              }
-            }
-          },
-          "wall": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["material", "height"],
-            "properties": {
-              "material": { "enum": ["plaster", "brick", "hedge"] },
-              "height": { "type": "number", "minimum": 0.5, "maximum": 4 }
-            }
-          },
-          "scenery": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["model", "x", "y", "rot"],
-              "properties": {
-                "model": { "type": "string" },
-                "x": { "type": "integer" },
-                "y": { "type": "integer" },
-                "rot": { "enum": [0, 90, 180, 270] }
-              }
-            }
-          },
-          "props": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["model", "x", "y", "rot", "blocks"],
-              "properties": {
-                "model": { "type": "string" },
-                "x": { "$ref": "#/$defs/int0" },
-                "y": { "$ref": "#/$defs/int0" },
-                "rot": { "enum": [0, 90, 180, 270] },
-                "blocks": { "type": "boolean" }
-              }
-            }
-          }
-        }
+    "Level":{
+      "type":"object","additionalProperties":false,
+      "required":["style","title","accent","spawn","yaw","bounds","lighting","props","scenery","features","people","targets"],
+      "properties":{
+        "style":{"enum":["home","school","office","clinic","kitchen","lobby","yard","workshop","warehouse","heritage","site","nursery"]},
+        "title":{"$ref":"#/$defs/Name"},
+        "accent":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},
+        "spawn":{"$ref":"#/$defs/Point"},"yaw":{"type":"number"},
+        "bounds":{"type":"array","items":{"$ref":"#/$defs/Coord"},"minItems":4,"maxItems":4},
+        "lighting":{"enum":["day","indoor","evening"]},
+        "return_lighting":{"const":"evening"},
+        "props":{"type":"array","items":{"$ref":"#/$defs/Placement"}},
+        "scenery":{"type":"array","items":{"$ref":"#/$defs/Placement"}},
+        "features":{"type":"array","items":{"$ref":"#/$defs/Feature"}},
+        "people":{"type":"array","items":{"$ref":"#/$defs/Actor"}},
+        "targets":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/Target"}},
+        "outfit":{"$ref":"#/$defs/Name"}
       }
+    },
+    "Placement":{
+      "type":"object","additionalProperties":false,"required":["model","x","z","rot"],
+      "properties":{"model":{"$ref":"#/$defs/Name"},"x":{"$ref":"#/$defs/Coord"},"z":{"$ref":"#/$defs/Coord"},"rot":{"enum":[0,90,180,270]}}
+    },
+    "Feature":{
+      "type":"object","additionalProperties":false,"required":["kind","x","z","rot"],
+      "properties":{
+        "kind":{"enum":["window","partition","door","sign","sofa","bed","lamp","stove","island","cold","plates","counter","drugs","vault","atm","bench","patient","cart","screen","rack","desk","code","chart","press","ledger","design","drawing","library","conference","mates","pinboard","poster","model","server","printer","truck","engine","car","lift","crates","locker","power","scaffold","steel","barrier","tools","hose","gate","bus","stall","lantern","slide","toys","kids","cot","notice","canopy","sink","tripod","sewing","bamboo","fence"]},
+        "x":{"$ref":"#/$defs/Coord"},"z":{"$ref":"#/$defs/Coord"},"rot":{"enum":[0,90,180,270]},"label":{"$ref":"#/$defs/Name"}
+      }
+    },
+    "Actor":{
+      "type":"object","additionalProperties":false,"required":["id","x","z","yaw"],
+      "properties":{"id":{"$ref":"#/$defs/Name"},"x":{"$ref":"#/$defs/Coord"},"z":{"$ref":"#/$defs/Coord"},"yaw":{"type":"number"},"pose":{"enum":["sit","stand"]}}
+    },
+    "Target":{
+      "type":"object","additionalProperties":false,"required":["at","look","name"],
+      "properties":{"at":{"$ref":"#/$defs/Point"},"look":{"$ref":"#/$defs/Point"},"name":{"$ref":"#/$defs/Name"},"rain":{"type":"boolean"}}
     }
   }
 }

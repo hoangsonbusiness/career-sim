@@ -1,0 +1,79 @@
+{
+  "profession_id": "huong-dan-vien-du-lich",
+  "models": {
+    "host": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#f7b347", "gear": "guide" },
+    "table": { "file": "/game3d/fittings/table.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "chair": { "file": "/game3d/fittings/chair.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "bin": { "file": "/game3d/fittings/bin.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "plant": { "file": "/game3d/fittings/plant.glb", "license": "/game3d/fittings/License.txt", "scale": 1 },
+    "man": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#999da2", "gear": "civil" },
+    "elder": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#a1a6a7", "gear": "senior" },
+    "guard": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#87aec1", "gear": "guard" },
+    "guest": { "file": "/game3d/people/shirt.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#d7c9a4", "gear": "civil" },
+    "visitor": { "file": "/game3d/people/blouse.glb", "license": "/game3d/people/License.txt", "scale": 1, "tint": "#aa8298", "gear": "civil" }
+  },
+  "player_model": "host",
+  "npc_models": { "tai-xe": "man", "truong-doan": "elder", "truong-doan-san": "elder", "bao-ve": "guard", "bac-tu": "guest", "chu-cua-hang": "visitor" },
+  "maps": {
+    "diem-tham-quan": {
+      "style": "heritage",
+      "title": "Khu di tích Vạn Lâm",
+      "accent": "#8e3024",
+      "spawn": [
+        -0.43,
+        7.34
+      ],
+      "yaw": -9,
+      "bounds": [
+        -12,
+        -11,
+        12,
+        11
+      ],
+      "lighting": "day",
+      "props": [
+        { "model": "table", "x": -8.12, "z": -4.39, "rot": 0 },
+        { "model": "chair", "x": -8.12, "z": -5.22, "rot": 180 },
+        { "model": "chair", "x": -8.12, "z": -3.54, "rot": 0 },
+        { "model": "bin", "x": -5.62, "z": 6.53, "rot": 0 },
+        { "model": "plant", "x": -6.84, "z": -6.5, "rot": 0 }
+      ],
+      "scenery": [],
+      "features": [
+        { "kind": "gate", "x": 0, "z": 0.26, "rot": 0, "label": "VẠN LÂM" },
+        { "kind": "bus", "x": 5.31, "z": 5.92, "rot": 180 },
+        { "kind": "canopy", "x": -7.83, "z": -4.68, "rot": 0 },
+        { "kind": "stall", "x": 8.36, "z": -4.82, "rot": 0, "label": "Lưu niệm" },
+        { "kind": "bamboo", "x": -5.21, "z": 0.12, "rot": 0 },
+        { "kind": "bamboo", "x": 5.15, "z": 0.15, "rot": 0 },
+        { "kind": "lantern", "x": -3.01, "z": 2, "rot": 0 },
+        { "kind": "lantern", "x": 3.01, "z": 2, "rot": 0 },
+        { "kind": "lantern", "x": -3.01, "z": -3, "rot": 0 },
+        { "kind": "lantern", "x": 3.01, "z": -3, "rot": 0 },
+        { "kind": "gate", "x": -0.27, "z": -9.21, "rot": 0, "label": "ĐẠI ĐIỆN" },
+        { "kind": "bench", "x": -6.28, "z": 4.72, "rot": 270 },
+        { "kind": "bench", "x": 8.04, "z": -0.63, "rot": 0 },
+        { "kind": "notice", "x": -3.9, "z": 6.55, "rot": 270, "label": "Sơ đồ tham quan" },
+        { "kind": "bamboo", "x": -9.36, "z": 2.64, "rot": 0 },
+        { "kind": "bamboo", "x": 9.03, "z": 3.84, "rot": 0 }
+      ],
+      "people": [
+        { "id": "tai-xe", "x": 3.32, "z": 5.81, "yaw": -68 },
+        { "id": "truong-doan", "x": -2.45, "z": 6.24, "yaw": 90 },
+        { "id": "truong-doan-san", "x": -2.32, "z": -4.7, "yaw": 17 },
+        { "id": "bao-ve", "x": 1.69, "z": -0.89, "yaw": -120 },
+        { "id": "bac-tu", "x": 3.54, "z": -6.39, "yaw": 5 },
+        { "id": "chu-cua-hang", "x": 7.25, "z": -3.67, "yaw": -40 }
+      ],
+      "targets": {
+        "hd1-xuat-phat": { "name": "Bãi đỗ xe", "at": [2.45, 6.05], "look": [3.32, 5.81] },
+        "hd2-soat-chuong-trinh": { "name": "Điểm hẹn", "at": [-1.55, 6.42], "look": [-2.45, 6.24] },
+        "hd3-yeu-cau-khach": { "name": "Cổng di tích", "at": [0.62, -0.57], "look": [1.69, -0.89] },
+        "hd4-lac-doan": { "name": "Sân chính", "at": [2.89, -5.58], "look": [3.54, -6.39] },
+        "hd5-chia-thoi-gian": { "name": "Nhà hàng", "at": [-7.08, -4.17], "look": [-8.12, -4.39] },
+        "hd6-hoa-hong": { "name": "Cửa hàng lưu niệm", "at": [6.38, -3.02], "look": [7.25, -3.67] },
+        "hd7-mua-lon": { "name": "Sân trước", "at": [-1.42, -4.2], "look": [-2.32, -4.7], "rain": true }
+      }
+    }
+  }
+}
