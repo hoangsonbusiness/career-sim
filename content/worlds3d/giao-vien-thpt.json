@@ -38,6 +38,7 @@
       "lighting": "indoor",
       "props": [
         { "model": "desk", "x": -0.43, "z": -2.61, "rot": 0 },
+        { "model": "chair", "x": -0.43, "z": -1.97, "rot": 0 },
         { "model": "bookcase", "x": -3.85, "z": -2.14, "rot": 270 },
         { "model": "rug", "x": -0.2, "z": 0.05, "rot": 0 },
         { "model": "plant", "x": -2.37, "z": -2.83, "rot": 0 },
@@ -55,8 +56,8 @@
       ],
       "people": [],
       "targets": {
-        "s1-soan-bai": { "name": "Bàn soạn bài", "at": [-0.44, -1.52], "look": [-0.43, -2.61] },
-        "s7-buoi-toi": { "name": "Bàn làm việc", "at": [0.16, -1.55], "look": [-0.43, -2.61] }
+        "s1-soan-bai": { "name": "Bàn soạn bài", "at": [0.12, -1.82], "look": [-0.43, -2.61] },
+        "s7-buoi-toi": { "name": "Bàn làm việc", "at": [0.12, -1.82], "look": [-0.43, -2.61] }
       },
       "return_lighting": "evening"
     },
@@ -120,6 +121,7 @@
         { "model": "chair", "x": 7.436, "z": 2.09, "rot": 0 },
         { "model": "chair", "x": 8.164, "z": 2.09, "rot": 0 },
         { "model": "desk", "x": 4.6, "z": 8.63, "rot": 0 },
+        { "model": "chair", "x": 4.6, "z": 9.27, "rot": 0 },
         { "model": "desk", "x": 7.66, "z": 8.63, "rot": 0 },
         { "model": "bookcase", "x": 8.89, "z": 10.57, "rot": 90 },
         { "model": "cabinet", "x": 8.79, "z": 12.36, "rot": 90 },
@@ -131,25 +133,27 @@
         { "model": "plant", "x": -4, "z": 6, "rot": 0 }
       ],
       "features": [
+        { "kind": "poster", "x": 9.29, "z": 2.58, "rot": 270, "label": "Đọc chậm · Nghĩ sâu" },
+        { "kind": "poster", "x": 9.29, "z": -6.48, "rot": 270, "label": "Góc sáng tác" },
         { "kind": "notice", "x": 6.4, "z": 14.02, "rot": 180, "label": "Tổ Ngữ văn" },
         { "kind": "sign", "x": 5.7, "z": -9.81, "rot": 0, "label": "11A2" },
         { "kind": "sign", "x": 5.7, "z": -0.89, "rot": 0, "label": "10A5" },
         { "kind": "sign", "x": 6.1, "z": 8.01, "rot": 0, "label": "Phòng giáo viên" }
       ],
       "people": [
-        { "id": "hs-11a2", "x": 5.286, "z": -5.11, "yaw": 180, "pose": "sit" },
+        { "id": "hs-11a2", "x": 5.286, "z": -6.81, "yaw": 180, "pose": "sit" },
         { "id": "hs-11a2-b", "x": 8.164, "z": -6.81, "yaw": 180, "pose": "sit" },
         { "id": "hs-11a2-c", "x": 3.864, "z": -2.06, "yaw": 180, "pose": "sit" },
-        { "id": "hs-10a5", "x": 5.286, "z": 3.79, "yaw": 180, "pose": "sit" },
-        { "id": "hs-10a5-b", "x": 7.436, "z": 6.84, "yaw": 180, "pose": "sit" },
-        { "id": "to-truong", "x": 5.56, "z": 11.87, "yaw": -30 },
+        { "id": "hs-10a5", "x": 5.286, "z": 2.09, "yaw": 180, "pose": "sit" },
+        { "id": "hs-10a5-b", "x": 7.436, "z": 3.79, "yaw": 180, "pose": "sit" },
+        { "id": "to-truong", "x": 5.56, "z": 11.87, "yaw": -128 },
         { "id": "dong-nghiep", "x": 7.63, "z": 9.65, "yaw": 180 }
       ],
       "targets": {
-        "s2-chao-co": { "name": "Lớp chủ nhiệm 11A2", "at": [4.6, -8.53], "look": [5.7, -9.78] },
-        "s3-len-lop": { "name": "Lớp 10A5", "at": [4.6, 0.34], "look": [5.7, -0.88] },
+        "s2-chao-co": { "name": "Bàn đầu · 11A2", "at": [4.83, -8.28], "look": [5.286, -6.81] },
+        "s3-len-lop": { "name": "Tiết đọc hiểu · 10A5", "at": [4.96, 0.18], "look": [5.8, 2.09] },
         "s4-to-chuyen-mon": { "name": "Tổ Ngữ văn", "at": [4.58, 11.12], "look": [5.56, 11.87] },
-        "s5-cham-bai": { "name": "Bàn chấm bài", "at": [4.61, 9.62], "look": [4.6, 8.63] },
+        "s5-cham-bai": { "name": "Bàn chấm Ngữ văn", "at": [5.16, 9.43], "look": [4.6, 8.63] },
         "s6-phu-huynh": { "name": "Cửa sổ phòng giáo viên", "at": [2.85, 12.35], "look": [1.92, 12.4] }
       }
     }

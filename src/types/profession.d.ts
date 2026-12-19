@@ -185,6 +185,7 @@ export interface Segment {
 }
 export interface Page {
   text: Line;
+  beat?: Beat;
   speaker?: Line;
   paper?: Line;
   crossed?: Line;
@@ -192,6 +193,10 @@ export interface Page {
   work?: Work;
   choices?: Pair;
   variants?: Pair;
+}
+export interface Beat {
+  kind: "speak" | "ask" | "answer" | "phone" | "desk" | "grade" | "board" | "work" | "read";
+  npc?: Line;
 }
 export interface Work {
   kind: "revise" | "file" | "underline" | "compose" | "annotate" | "call" | "schedule";

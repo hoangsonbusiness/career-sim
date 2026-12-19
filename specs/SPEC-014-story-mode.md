@@ -1,15 +1,15 @@
 ---
 id: SPEC-014
 title: Kể chuyện và nhập vai có lựa chọn, không chấm điểm
-version: 6
+version: 7
 status: implemented
 features: [F3]
 owns: [src/game/story.ts, src/game/GamePlayer.tsx, src/game/scene.ts, src/game/types.ts, src/game/episode.ts, content/professions/giao-vien-thpt.json]
 owner: anh Son
 created: 2026-11-03
-approved_hash: e093b4a69100e088
+approved_hash: 3f17e4fc9cb4eda8
 approved_by: agent
-approved_at: 2026-12-18
+approved_at: 2026-12-19
 ---
 
 # SPEC-014 — Kể chuyện và nhập vai có lựa chọn
@@ -132,6 +132,8 @@ Với trang chọn cuối cảnh, UI PHẢI ghi lại lựa chọn khi chuyển 
 
 - R-17. Trang có work PHẢI dùng SPEC-038 để thực hành trước khi tiến bằng R-14. Thay nút R-7, R-13 bằng xác nhận sau thao tác, chặn phím tắt R-15 trên toàn trang work, giữ thẻ R-5. PHẢI xóa nháp theo trang và giữ kết quả trong lượt. Dùng kết quả soạn câu hỏi khi dạy và khi khép sổ. Màn kết bổ sung sản phẩm đã làm theo R-4 của SPEC-038.
 
+- R-18. Trang có beat PHẢI theo SPEC-039, hiển thị lời thoại tại người nói, thẻ R-5 mở được ở dưới, được thu gọn để không che hành động. PHẢI khóa R-7 trong thời gian chấm bài, giữ advancePage và kết quả của SPEC-038.
+
 ## 4. Tiêu chí chấp nhận
 
 | ID | Given | When | Then |
@@ -173,3 +175,4 @@ Em đã chốt theo đề xuất dưới đây. Anh đồng ý thì đánh `[x]`
 | 4 | 2026-11-08 | Bỏ AC-014-11 (kiểm hash test đã khóa); còn 10 AC | SPEC-032 bỏ hẳn cơ chế khóa test — AC này định nghĩa đúng cơ chế đó (ADR-007) |
 | 5 | 2026-12-17 | Bổ sung tập Câu em gạch đi và lựa chọn không điểm | ADR-012 |
 | 6 | 2026-12-18 | Thêm thao tác tự chọn theo trang của SPEC-038 | ADR-014 |
+| 7 | 2026-12-19 | Hỗ trợ diễn xuất theo SPEC-039 | ADR-016 |

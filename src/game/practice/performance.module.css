@@ -1,0 +1,62 @@
+.bubble {
+  --width: min(25rem, calc(100% - 2rem));
+  --left: clamp(1rem, calc(var(--x) - var(--width)/2), calc(100% - var(--width) - 1rem));
+  position:absolute;
+  left:var(--left);
+  width:var(--width);
+  bottom:clamp(35%, calc(100% - var(--y) + 22px), 71%);
+  z-index:10;
+  border-radius:18px;
+  background:#fffcef;
+  box-shadow:0 6px 22px #07181c45;
+  color:#182e33;
+  font: 18px/1.42 Lora,Georgia,serif;
+  padding:15px 21px;
+  pointer-events:none;
+  overflow-wrap:anywhere;
+}
+.bubble::after {
+  content:"";
+  position:absolute;
+  width:22px;
+  height:17px;
+  bottom:-16px;
+  left:50%;
+  transform:translateX(-50%);
+  background:inherit;
+  clip-path:polygon(0 0,100% 0,42% 100%);
+}
+.bubble strong {
+  display:block;
+  color:#116652;
+  margin-bottom:4px;
+  font:700 15px/1.4 Arial,sans-serif;
+}
+.bubble[data-speaker="player"] strong {color:#994312}
+.actions {display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.actions > div > button {max-width:56%;line-height:1.35}
+.source {min-width:0;overflow-wrap:anywhere}
+.source > summary {cursor:pointer;line-height:1.55;letter-spacing:.025em}
+.source > p {margin:.55rem 0}
+.actions:has(.source[open]) {flex-wrap:wrap}
+.grading {font:16px/1.45 Arial,sans-serif}
+.grading > div {display:flex;justify-content:space-between;color:var(--hud-accent);font-variant-numeric:tabular-nums}
+.grading progress::-webkit-progress-bar {background:#586765;border-radius:5px}
+.grading progress::-webkit-progress-value {background:#ffcb72;border-radius:5px}
+.grading progress {appearance:none;display:block;width:100%;height:8px;accent-color:#ffcb72;margin:9px 0}
+.grading blockquote {font:italic 16px/1.45 Lora,Georgia,serif}
+@media(min-width:1000px){
+  [data-renderer="three"] [data-beat="desk"]:has(.actions) {justify-content:flex-end;padding-right:1.5vw}
+  [data-renderer="three"] [data-beat="desk"] > div:has(.actions) {max-width:min(47vw,610px)}
+}
+@media(max-width:740px),(max-height:580px){
+  .bubble {font-size:16px;padding:12px 16px;bottom:65%}
+  .actions {gap:.6rem;flex-wrap:wrap}
+  .actions > div > button {max-width:100%}
+  .grading {font-size:14px}
+  .grading blockquote {font-size:14px}
+  .source > summary {font-size:11px}
+}
+@media(max-height:500px){
+  .bubble {bottom:auto;top:48px;max-height:42%;overflow:auto;pointer-events:auto;font-size:14px}
+}

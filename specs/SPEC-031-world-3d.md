@@ -1,15 +1,15 @@
 ---
 id: SPEC-031
 title: Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề
-version: 11
+version: 12
 status: implemented
 features: [F3]
 owns: [src/game3d/**, content/worlds3d/**, schema/world3d.schema.json, scripts/validate-world3d.mjs, public/game3d/**, public/fonts/**, scripts/build-actors.mjs, tests/spec-031/**, src/game/GamePlayer.tsx, src/game/scene.ts, src/app/globals.css, src/app/icon.svg, src/types/world3d.d.ts, specs/research/2026-12-18-3d/**]
 owner: anh Son
 created: 2026-11-05
-approved_hash: f5fd7dd6e9ba2e7b
+approved_hash: 3e21c75bf6fdfe3a
 approved_by: agent
-approved_at: 2026-12-18
+approved_at: 2026-12-19
 ---
 
 # SPEC-031 — Thế giới 3D sau vai và giao diện chơi
@@ -95,6 +95,8 @@ cameraBack(plan:Plan,look:V,yaw:number,pitch:number,zoom:number,lift:number):num
 
 validate:world3d báo tên tệp kèm lỗi, exit 1 nếu có lỗi, 0 nếu sạch. Mount lỗi trả reject code RENDER_3D_FAILED sau dọn dẹp. Đường bị chặn trả null, cùng điểm trả mảng rỗng, không đổi đầu vào. Các vector trong tests/spec-031 là mốc cho phép tính thuần, sai số tối đa 1e-6.
 
+- R-16. Sau khi khóa đi và chọn góc theo R-9, trang có beat PHẢI chuyển sang diễn xuất theo SPEC-039 và góc cận của người đang hành động. Tư thế đứng ở R-5 và góc R-14 áp dụng lại khi rời diễn xuất. Giữ va chạm khi đi.
+
 ## 4. Tiêu chí chấp nhận
 
 | ID | Given | When | Then |
@@ -160,3 +162,4 @@ Giả định của agent — chỉ đổi 3D. Các nghề chưa có dữ liệu
 | 9 | 2026-12-18 | Chọn góc còn chỗ lùi khi mở lời kể và kiểm tia từ tâm qua mép cửa. Thêm AC-031-35, 36. AC-031-32 kiểm qua shoulderView và focusView vì tia cameraBack nay nằm trong navigation.ts. | BUG-009, ADR-013 |
 | 10 | 2026-12-18 | Khớp dây đeo và thẻ với bề mặt áo ở góc ngang. | BUG-010 |
 | 11 | 2026-12-18 | Giữ độ phân giải theo màn hình và renderer khi giảm hiệu ứng. | BUG-013, ADR-015 |
+| 12 | 2026-12-19 | Hỗ trợ diễn xuất theo SPEC-039 | ADR-016 |

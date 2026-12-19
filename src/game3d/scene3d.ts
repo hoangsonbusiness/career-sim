@@ -1,4 +1,8 @@
 // SPEC-031 v8 · Three.js. Nạp động khi bắt đầu chơi.
+import type { Beat } from "../types/profession";
+import { gradeState } from "../game/practice/performance";
+import { shotAngle } from "./performancePose";
+import { MarkingSheet } from "./markingSheet";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -214,6 +218,7 @@ class Scene implements GameHandle {
     const m=this.data.maps[mapId];
     const changed=this.mapId!==mapId;
     const fade=changed&&this.mapId&&!this.reduced;
+    this.setBeat(null,0,"");
     this.level?.hero.hold(null);
     this.setWalkEnabled(false);
     if(fade){
@@ -332,6 +337,96 @@ class Scene implements GameHandle {
     this.cb.onInteract();
   }
 
+  private beat: Beat | null = null;
+  private elapsed = 0;
+  private seat: V | null = null;
+  private sheet?: MarkingSheet;
+
+  setBeat(beat:Beat | null, elapsed:number, writing:string) {
+    if (this.killed) return;
+    this.elapsed = elapsed;
+    if (this.beat === beat) return;
+    this.beat = beat;
+    if (this.sheet) this.sheet.mesh.visible = false;
+    this.seat = null;
+    if (!beat) {
+      this.camera.updateProjectionMatrix();
+      return;
+    }
+    if (beat.kind === "desk" || beat.kind === "grade") {
+      const [x,z] = this.job.look;
+      const chair = this.data.maps[this.mapId].props.find(p =>
+        p.model==="chair" && Math.abs(p.x-x)<.2 && p.z-z>.55 && p.z-z<.8);
+      if (!chair) return;
+      this.seat = chair;
+      if (beat.kind === "grade") {
+        this.level.hero.hold("pen");
+        this.sheet ??= new MarkingSheet();
+        this.level.group.add(this.sheet.mesh);
+        this.sheet.place(chair.x,chair.z,writing);
+      }
+    }
+  }
+
+  // Chỉ khi đang diễn. Góc cận giữ người nói ở giữa và chừa chỗ cho lời thoại.
+  private perform(dt:number, seconds:number) {
+    const {hero,npcs}=this.level;
+    const beat=this.beat!;
+    const {kind}=beat;
+    const speaker=beat.npc ? npcs.get(beat.npc) : hero;
+    const {x,z}=this.seat ?? this.pos;
+    const [tx,tz]=this.job.look;
+    const grading=kind==="grade";
+    const board=kind==="board";
+    const talking=kind==="speak" || kind==="ask";
+    const direction=this.seat||board ? PI : atan2(tx-x,tz-z);
+    this.face=turnAngle(this.face,direction,dt*850,this.reduced);
+    hero.root.rotation.y=this.face;
+    hero.root.visible=true;
+    // Dịch sang ghế trước khi hạ người. Các trang liên tiếp tại bàn giữ tư thế.
+    const ease=(value:number,goal:number) => this.reduced ? goal :
+      value + clamp(-dt*1.85,dt*1.85,goal-value);
+    const seat=ease(hero.seat,Number(!!this.seat));
+    const slide=min(1,seat*2.5);
+    hero.root.position.set(this.pos.x+(x-this.pos.x)*slide,.022,this.pos.z+(z-this.pos.z)*slide);
+    const progress=gradeState(this.elapsed).fraction;
+    const pen=grading ? progress : this.seat && seat===1 ? .3+.08*sin(seconds*2) : undefined;
+    hero.pose(this.meters,0,seconds,seat,Number(talking&&speaker===hero),
+      this.reduced && pen!==undefined ? .5 : pen);
+    if (grading) this.sheet?.draw(progress);
+    for (const person of npcs.values()) {
+      person.root.visible=true;
+      const reply=person===speaker && kind==="answer";
+      const seated=ease(person.seat,Number(person.seated&&!reply));
+      person.pose(0,0,seconds,seated,Number(person===speaker && (talking||reply)));
+    }
+
+    const camera=this.camera;
+    const portrait=camera.aspect<.93;
+    const sidePanel=this.host.clientWidth>=1000 && (["desk","work","board"].includes(kind) || (kind==="phone" && !hero.isCalling()));
+    const shift=sidePanel ? .49 : 0;
+    if (this.seat) {
+      const distance=grading ? (portrait ? 1.23 : .87) : 1.34;
+      camera.position.set(x+distance,grading ? 1.62 : 1.42,z+(grading ? .1 : -.46));
+      camera.lookAt(x,portrait ? .73 : grading ? .91 : .88,z-.25);
+    } else if(board) {
+      camera.position.set(x+1.22,1.62,z+1.83);
+      camera.lookAt(x+.28,1.31,z-.55);
+    } else {
+      const actor=speaker ?? hero;
+      const pos=actor.root.position;
+      const face=actor===hero ? direction : actor.root.rotation.y;
+      const angle = shotAngle(face,kind);
+      const distance=portrait ? 2.38 : 1.96;
+      camera.position.set(pos.x+distance*sin(angle),1.54,pos.z+distance*cos(angle));
+      camera.lookAt(pos.x,kind==="work" ? 1.05 : 1.41,pos.z);
+    }
+    // Dành chỗ cho phiếu bên phải mà không dịch máy xuyên tường.
+    camera.projectionMatrix.elements[8]=shift;
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    camera.updateMatrixWorld();
+  }
+
   setWork(prop: import("../game/practice/work").Prop | null, question?: string, word?: string) {
     if (this.killed || !this.level) return;
     this.level.hero.hold(prop);
@@ -357,7 +452,13 @@ class Scene implements GameHandle {
     this.level?.hero.pose(this.meters,0,0);
   }
   focusOn(target:Pos|null){
-    if(!target){this.focus=null;return}
+    if(!target){
+      this.focus=null;
+      if (this.beat) {
+        for (const person of this.level.npcs.values()) person.pose(0,0,0);
+      }
+      return;
+    }
     const [tx,tz]=this.job.look,dx=tx-this.pos.x,dz=tz-this.pos.z;
     const angle=atan2(-dx,-dz);
     const npc=!!this.world.segments[this.segmentId].npc;
@@ -368,8 +469,8 @@ class Scene implements GameHandle {
   anchorOf(id:string|null){
     const actor=id?this.level.npcs.get(id):this.level.hero;
     if(!actor)return null;
-    const p=actor.root.position.clone();
-    p.y+=actor.height+.09;
+    const p=actor.bones[44].getWorldPosition(new T.Vector3());
+    p.y+=.21;
     p.project(this.camera);
     if(Math.abs(p.z)>1||Math.abs(p.x)>1||Math.abs(p.y)>1)return null;
     return {x:(p.x+1)*this.host.clientWidth/2,y:(1-p.y)*this.host.clientHeight/2};
@@ -442,6 +543,16 @@ class Scene implements GameHandle {
     const tick=(now-this.last)*.001,dt=clamp(0,.12,tick);
     this.last=now;
     if(this.walkEnabled)this.travel(dt);
+    if (this.beat) {
+      this.perform(dt,this.reduced?0:now*.001);
+    } else {
+      this.walkFrame(dt,now);
+    }
+    this.renderer.render(this.scene,this.camera);
+    this.monitorQuality(tick);
+  };
+
+  private walkFrame(dt:number,now:number) {
     const hero=this.level.hero;
     hero.root.position.set(this.pos.x,.022,this.pos.z);
     hero.root.rotation.y=this.face;
@@ -454,7 +565,9 @@ class Scene implements GameHandle {
       person.root.visible=visible;
       if(visible&&!this.reduced)person.pose(0,0,now*.001+person.root.position.x);
     }
-    this.renderer.render(this.scene,this.camera);
+  }
+
+  private monitorQuality(tick:number) {
     if(this.quality==="high"&&tick>0){
       this.fps.push(1/tick);
       if(this.fps.length===120){
@@ -466,7 +579,7 @@ class Scene implements GameHandle {
         this.fps=[];
       }
     }
-  };
+  }
 
   destroy(){
     this.killed=true;

@@ -11,7 +11,7 @@ Quy ước:
 
 ### SIM · F3 · Chuẩn hình ảnh 3D
 
-[ADR-012](adr/ADR-012-nhap-vai-theo-kich-ban.md) bổ sung hướng nhập vai theo kịch bản trong SPEC-014. Tập Giáo viên THPT dùng chung luồng cho 2D và 3D. Mốc tích hợp hình ảnh 11A2 vẫn tính riêng.
+[ADR-012](adr/ADR-012-nhap-vai-theo-kich-ban.md) bổ sung hướng nhập vai theo kịch bản trong SPEC-014. Tập Giáo viên THPT dùng chung luồng cho 2D và 3D. Theo [SPEC-039](SPEC-039-dien-xuat.md), cô Minh và học sinh diễn từng lượt ngay trong cảnh. [Xem bản chơi thử](research/2026-12-19-dien-xuat/README.md).
 
 [ADR-011](adr/ADR-011-chuan-3d-11a2.md) lưu [mẫu lớp 11A2](research/2026-12-17-lop-11a2/README.md). [ADR-013](adr/ADR-013-3d-toan-bo-nghe.md) áp dụng góc nhìn sau vai, di chuyển liên tục và va chạm theo mét cho 22 nghề. Ứng dụng dùng SPEC-005 và SPEC-006 làm nền. Cột Spec dùng một mã chính để `npm run next` đọc được. SPEC-031 quản lý cảnh và điều khiển, SPEC-034 và SPEC-036 quản lý nội thất. SPEC-014 và SPEC-037 dùng chung cho cả 3D và 2D.
 

@@ -75,7 +75,7 @@
   },
   "day_simulation": {
     "episode": "Câu em gạch đi",
-    "persona": "Cô Minh — giáo viên Ngữ văn, chủ nhiệm 11A2 và dạy cả lớp 10A5",
+    "persona": "Bạn là cô Minh, giáo viên Ngữ văn. Sáng nay, Linh lớp 11A2 nhờ bạn đọc một câu em đã gạch đi. Đến tiết 10A5, một cuộc tranh luận khiến bạn nghĩ lại cách chấm bài.",
     "setting": "Một trường THPT công lập, một ngày thứ Ba giữa học kỳ I",
     "time_is_illustrative": true,
     "stats": [
@@ -102,18 +102,27 @@
                 "Theo em, vì sao đèn còn sáng?"
               ]
             },
-            "action": "Kẹp phiếu vào bìa"
+            "action": "Kẹp phiếu vào bìa",
+            "beat": {
+              "kind": "desk"
+            }
           },
           {
-            "text": "Phiếu đã nằm trong bìa 10A5. Mép sổ còn lịch gọi chiều nay với mẹ Linh, học sinh lớp 11A2.",
+            "text": "Đọc thử câu hỏi mới. Liệu hai bạn ngồi cùng bàn có thể trả lời khác nhau không?",
             "crossed": "Bà đang đợi ai?",
             "paper": "Theo em, vì sao đèn còn sáng?",
-            "action": "Xem lại tin nhắn"
+            "action": "Mở tin nhắn của mẹ Linh",
+            "beat": {
+              "kind": "desk"
+            }
           },
           {
             "speaker": "Mẹ Linh · Tối qua",
             "text": "Cô ơi, dạo này con cứ viết rồi xóa. Chiều mai cô rảnh cho chị gọi một lát nhé.",
-            "action": "Mang hai bìa hồ sơ đến trường"
+            "action": "Mang hai bìa hồ sơ đến trường",
+            "beat": {
+              "kind": "desk"
+            }
           }
         ],
         "task": {
@@ -128,26 +137,45 @@
         "id": "s2-chao-co",
         "time": "07:00",
         "title": "Tờ giấy gập của Linh",
-        "narrative": "Linh đứng chờ bên cửa lớp, tay miết góc một tờ giấy gập.",
+        "narrative": "Linh đứng dậy ở bàn đầu, tay miết góc một tờ giấy gập.",
         "basis": {"kind":"fact","text":"Cô Trịnh Thị Hiên chia sẻ rằng cô lắng nghe những lo lắng của học sinh khi làm chủ nhiệm.","source_ids":["S24"],"confidence":"single_source"},
         "pages": [
           {
+            "beat": {
+              "kind": "answer",
+              "npc": "hs-11a2"
+            },
             "speaker": "Linh · 11A2",
-            "text": "Cô ơi, câu em gạch đi, cô có đọc không ạ?",
-            "action": "Hỏi riêng Linh"
+            "text": "Cô ơi, em nộp bài rồi. Câu em gạch đi… cô có đọc không ạ?",
+            "action": "Hỏi nhỏ Linh"
           },
           {
+            "beat": {
+              "kind": "speak"
+            },
             "speaker": "Cô Minh",
-            "text": "Em muốn cô đọc cả câu ấy à?"
+            "text": "Em muốn cô đọc cả câu ấy à?",
+            "action": "Nghe Linh nói"
           },
           {
-            "speaker": "Linh",
-            "text": "Dạ. Nhưng cô đừng đọc trước lớp nhé."
+            "beat": {
+              "kind": "answer",
+              "npc": "hs-11a2"
+            },
+            "speaker": "Linh · 11A2",
+            "text": "Dạ. Em thấy bố giống bố em nên em viết thế. Nhưng cô đừng đọc trước lớp nhé.",
+            "action": "Hứa với Linh"
           },
           {
+            "beat": {
+              "kind": "speak"
+            },
             "speaker": "Cô Minh",
-            "text": "Ừ. Để cô đọc riêng.",
-            "action": "Khép bìa",
+            "text": "Ừ, chỉ cô với em đọc thôi. Cô sẽ ghi vào lề cho em nhé.",
+            "action": "Nhận bài của Linh"
+          },
+          {
+            "text": "Các bạn đang đi ngang qua. Cất bài để giữ lời hứa với Linh.",
             "work": {
               "kind": "file",
               "title": "Giữ riêng bài của Linh",
@@ -155,6 +183,10 @@
                 "Linh · Bài luyện viết",
                 "11A2"
               ]
+            },
+            "action": "Mang phấn sang 10A5",
+            "beat": {
+              "kind": "work"
             }
           }
         ],
@@ -171,26 +203,55 @@
       {
         "id": "s3-len-lop",
         "time": "07:45",
-        "title": "Tiếng cười ở bàn cuối",
-        "narrative": "Bạn vừa hỏi vì sao đèn còn sáng thì có tiếng cười cuối lớp.",
+        "title": "Ngọn đèn ngoài ngõ",
+        "narrative": "Phúc và Mai cùng đọc một đoạn văn mà lại hình dung hai cảnh khác nhau.",
         "basis": {"kind":"fact","text":"Giáo viên có thể gợi ý để học sinh tự đọc, trình bày và thảo luận cách hiểu của mình.","source_ids":["S26"],"confidence":"single_source"},
         "pages": [
           {
-            "text": "Bạn đọc câu hỏi đã soạn. Một bạn đoán bà đợi cháu. Có tiếng cười ở bàn cuối.",
-            "paper": "Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ."
-          },
-          {
-            "speaker": "Phúc · 10A5",
-            "text": "Hay bà quên tắt, cô?",
-            "action": "Mời Phúc giải thích"
-          },
-          {
+            "beat": {
+              "kind": "speak"
+            },
             "speaker": "Cô Minh",
-            "text": "Phúc thử chỉ ra chi tiết khiến em nghĩ vậy nhé."
+            "text": "Các em đọc chậm cùng cô nhé. “Chuyến xe cuối đã về bến. Bà vẫn để đèn ngoài ngõ.”",
+            "action": "Đặt câu hỏi đã soạn"
           },
           {
-            "speaker": "Phúc",
-            "text": "Ơ… em đoán thôi. Nhưng em để ý chữ “vẫn”, rồi cả chỗ “ngoài ngõ” nữa.",
+            "beat": {
+              "kind": "ask"
+            },
+            "speaker": "Cô Minh",
+            "text": "Theo em, vì sao đèn còn sáng?",
+            "action": "Mời Phúc trả lời"
+          },
+          {
+            "beat": {
+              "kind": "answer",
+              "npc": "hs-10a5"
+            },
+            "speaker": "Phúc · 10A5",
+            "text": "Em nghĩ bà quên tắt đèn ạ. Bà em cũng hay quên.",
+            "action": "Hỏi Phúc về chi tiết trong bài"
+          },
+          {
+            "beat": {
+              "kind": "speak"
+            },
+            "speaker": "Cô Minh",
+            "text": "Thử che chữ “vẫn” đi rồi đọc lại nhé. Phúc nghe có gì khác không?",
+            "action": "Nghe Phúc đọc lại"
+          },
+          {
+            "beat": {
+              "kind": "answer",
+              "npc": "hs-10a5"
+            },
+            "speaker": "Phúc · 10A5",
+            "text": "“Bà để đèn ngoài ngõ.” Nghe bình thường quá cô. Có chữ “vẫn” thì như là… đáng lẽ bà tắt rồi mà bà cứ để.",
+            "action": "Quay lại bảng"
+          },
+          {
+            "text": "Gạch dưới chi tiết bạn muốn cả lớp đọc lại trước khi mời Mai phát biểu.",
+            "paper": "Bà vẫn để đèn ngoài ngõ.",
             "work": {
               "kind": "underline",
               "title": "Phấn trắng · 10A5",
@@ -199,17 +260,44 @@
                 "ngoài ngõ"
               ]
             },
-            "paper": "Bà vẫn để đèn ngoài ngõ.",
-            "action": "Mời Mai nói tiếp"
+            "action": "Mời Mai phản biện",
+            "beat": {
+              "kind": "board"
+            }
           },
           {
-            "speaker": "Mai",
-            "text": "Nhưng trong bài có chữ nào nói bà có cháu đâu cô?"
+            "beat": {
+              "kind": "answer",
+              "npc": "hs-10a5-b"
+            },
+            "speaker": "Mai · 10A5",
+            "text": "Thưa cô, nếu chỉ quên thì sao đèn lại ở ngoài ngõ? Em nghĩ bà muốn soi đường cho ai đó.",
+            "action": "Hỏi Mai về người đi đường"
           },
           {
-            "text": "Trống hết tiết vang lên. Trên giáo án, ô luyện viết vẫn trống.",
-            "paper": "10A5 · Viết tiếp tiết sau",
-            "action": "Ghi phần việc còn lại"
+            "beat": {
+              "kind": "speak"
+            },
+            "speaker": "Cô Minh",
+            "text": "Mai thử đọc tiếp câu này nhé. “Bà để đèn đợi cháu.” Chỗ nào là điều mình vừa thêm vào?",
+            "action": "Nghe Mai trả lời"
+          },
+          {
+            "beat": {
+              "kind": "answer",
+              "npc": "hs-10a5-b"
+            },
+            "speaker": "Mai · 10A5",
+            "text": "Chữ “cháu” ạ! Bài đâu có nói người đi đường là ai. Em vừa tự nghĩ ra.",
+            "action": "Chốt ý trên lớp"
+          },
+          {
+            "beat": {
+              "kind": "speak"
+            },
+            "speaker": "Cô Minh",
+            "text": "Đúng rồi. Mình có thể hình dung khác nhau. Khi viết, nhớ chỉ cho người đọc xem chữ nào đã khiến em nghĩ thế nhé.",
+            "action": "Ghi lại phần luyện viết cho tiết sau"
           }
         ],
         "task": {
@@ -230,22 +318,41 @@
         "basis": {"kind":"fact","text":"Giáo viên THPT tham gia hoạt động của tổ chuyên môn và trao đổi kinh nghiệm với đồng nghiệp.","source_ids":["S29","S24"],"confidence":"verified"},
         "pages": [
           {
+            "beat": {
+              "kind": "speak"
+            },
             "speaker": "Cô Minh",
-            "text": "Em định phê thế này. Hồi đi học, em đọc câu đó cũng chẳng biết sửa ở đâu.",
-            "paper": "Cần phân tích sâu hơn."
+            "text": "Em hay viết “Cần phân tích sâu hơn”. Hồi đi học, đọc câu đó em cũng chẳng biết sửa từ đâu.",
+            "action": "Nhờ cô Hạnh góp ý"
           },
           {
+            "beat": {
+              "kind": "speak",
+              "npc": "to-truong"
+            },
             "speaker": "Cô Hạnh · Tổ trưởng",
-            "text": "Thế lúc nãy em hỏi cậu bàn cuối câu gì?"
+            "text": "Sáng nay, lúc học trò đoán bà quên tắt đèn, em làm gì?",
+            "action": "Kể lại tiết 10A5"
           },
           {
+            "beat": {
+              "kind": "speak"
+            },
             "speaker": "Cô Minh",
-            "text": "Em dựa vào chữ nào?"
+            "text": "Em cho Phúc bỏ thử chữ “vẫn”. Đọc lại xong, em ấy tự đổi ý.",
+            "action": "Nghe gợi ý của cô Hạnh"
           },
           {
-            "speaker": "Cô Hạnh",
-            "text": "Đấy. Chị hay hỏi thêm “Đọc đến đấy, em hình dung ra gì?”. Có đứa nói ra được rồi mới viết được.",
-            "action": "Mang phiếu đi chấm bài",
+            "beat": {
+              "kind": "speak",
+              "npc": "to-truong"
+            },
+            "speaker": "Cô Hạnh · Tổ trưởng",
+            "text": "Vậy thử hỏi như lúc đứng lớp xem. Có em phải kể ra cảnh mình hình dung rồi mới viết được đấy.",
+            "action": "Lật mặt sau phiếu"
+          },
+          {
+            "text": "Sắp xếp lời gợi mở theo cách bạn muốn thử khi đọc bài của Linh.",
             "work": {
               "kind": "compose",
               "title": "Mặt sau phiếu",
@@ -253,6 +360,10 @@
                 "Em dựa vào chữ nào?",
                 "Đọc đến đấy, em hình dung ra gì?"
               ]
+            },
+            "action": "Mang phiếu đến bàn chấm bài",
+            "beat": {
+              "kind": "work"
             }
           }
         ],
@@ -281,11 +392,14 @@
             "speaker": "Đề luyện viết · 11A2",
             "text": "Em hiểu thế nào về hành động của người cha?",
             "paper": "Tôi dắt xe ra cổng. Bố quay vào, bảo muộn rồi. Đến đầu ngõ, tôi ngoái lại. Cánh cổng vẫn hé.",
-            "action": "Đọc bài của Linh"
+            "action": "Đọc bài của Linh",
+            "beat": {
+              "kind": "desk"
+            }
           },
           {
             "speaker": "Bài của Linh",
-            "text": "Đọc câu bị gạch, bạn quay lại nhìn chữ “hé”. Lề giấy vừa một lời nhắn. Bạn viết gì?",
+            "text": "Linh đã gạch câu viết về bố. Bạn sẽ giúp em tìm bằng chứng trong bài hay hẹn nghe em kể riêng?",
             "paper": "Người bố rất yêu thương con.",
             "crossed": "Em nghĩ bố cũng muốn đi theo.",
             "choices": [
@@ -299,11 +413,17 @@
                 "Cô đọc rồi. Chi tiết nào khiến em nghĩ bố muốn đi theo? Gạch dưới rồi viết tiếp nhé.",
                 "Cô đọc rồi. Mai trước giờ vào lớp, em kể riêng cho cô nghe lúc ấy em hình dung bố đứng đâu nhé?"
               ]
+            },
+            "beat": {
+              "kind": "desk"
             }
           },
           {
-            "text": "Linh sẽ đọc lời nhắn này khi bạn trả bài tận tay vào ngày mai.",
-            "action": "Khép bìa bài"
+            "text": "Bạn giữ lại nguyên câu Linh gạch đi và viết lời nhắn ngay bên cạnh.",
+            "action": "Khép bìa bài",
+            "beat": {
+              "kind": "grade"
+            }
           }
         ],
         "task": {
@@ -338,19 +458,31 @@
                 "Em nghe đây chị. Chị muốn trao đổi điều gì về bài của Linh?"
               ]
             },
-            "action": "Nghe mẹ Linh"
+            "action": "Nghe mẹ Linh",
+            "beat": {
+              "kind": "phone"
+            }
           },
           {
             "speaker": "Mẹ Linh",
-            "text": "Tối qua cháu cứ hỏi chị xem bài mẫu viết thế nào. Hay cô cho chị xin một đoạn để cháu nhìn vào mà học?"
+            "text": "Tối qua cháu cứ hỏi chị xem bài mẫu viết thế nào. Hay cô cho chị xin một đoạn để cháu nhìn vào mà học?",
+            "beat": {
+              "kind": "phone"
+            }
           },
           {
             "speaker": "Cô Minh",
-            "text": "Cháu có ý riêng rồi chị ạ. Cháu hay xóa đoạn nào nhất, chị có để ý không?"
+            "text": "Cháu có ý riêng rồi chị ạ. Cháu hay xóa đoạn nào nhất, chị có để ý không?",
+            "beat": {
+              "kind": "phone"
+            }
           },
           {
             "speaker": "Mẹ Linh",
-            "text": "Cứ đọc cho chị nghe xong là nó gạch. Chị hay hỏi “Cô có dạy thế không?”. Chắc tại chị hỏi nhiều."
+            "text": "Cứ đọc cho chị nghe xong là nó gạch. Chị hay hỏi “Cô có dạy thế không?”. Chắc tại chị hỏi nhiều.",
+            "beat": {
+              "kind": "phone"
+            }
           },
           {
             "speaker": "Cô Minh",
@@ -358,7 +490,10 @@
             "variants": [
               "mai em trả bài, có đánh dấu chỗ cháu thử viết tiếp. Khi cháu muốn đọc cho chị nghe, chị thử hỏi xem cháu dựa vào đâu nhé.",
               "mai em hẹn nghe cháu kể trước giờ học. Chị đừng bắt cháu chuẩn bị câu trả lời trước nhé."
-            ]
+            ],
+            "beat": {
+              "kind": "phone"
+            }
           },
           {
             "speaker": "Mẹ Linh",
@@ -366,16 +501,25 @@
             "variants": [
               "Để lần này chị nghe hết câu đã.",
               "May cô nói. Chị đang định bảo cháu ngồi viết lại cả bài."
-            ]
+            ],
+            "beat": {
+              "kind": "phone"
+            }
           },
           {
             "speaker": "Mẹ Linh",
-            "text": "Còn bài sắp tới, như vậy cháu có khá hơn không cô?"
+            "text": "Còn bài sắp tới, như vậy cháu có khá hơn không cô?",
+            "beat": {
+              "kind": "phone"
+            }
           },
           {
             "speaker": "Cô Minh",
             "text": "Em chưa biết chị ạ. Để em xem lần tới cháu tự sửa được chỗ nào rồi mình nói tiếp.",
-            "action": "Cất điện thoại, mang bài về"
+            "action": "Cất điện thoại, mang bài về",
+            "beat": {
+              "kind": "phone"
+            }
           }
         ],
         "task": {
@@ -418,6 +562,9 @@
                 "Viết tiếp từ chi tiết vừa gạch",
                 "Viết câu hỏi rồi đổi bài cho bạn"
               ]
+            },
+            "beat": {
+              "kind": "desk"
             }
           },
           {
@@ -426,14 +573,20 @@
               "Trên phiếu, bạn để trống hai dòng “Em nghĩ…” và “Vì trong bài có…”. Bạn chừa chỗ dưới lời phê của Linh.",
               "Làm xong tối nay, sáng mai bạn sẽ rảnh. Bên cạnh dòng “Gặp Linh”, bạn ghi thêm “Để em kể hết”."
             ],
-            "action": "Khép sổ"
+            "action": "Khép sổ",
+            "beat": {
+              "kind": "desk"
+            }
           },
           {
             "speaker": "Cô Minh · Nghĩ thầm",
             "text": "Hôm nay mình cũng gạch đi một câu.",
             "crossed": "Bà đang đợi ai?",
             "paper": "Theo em, vì sao đèn còn sáng?",
-            "action": "Tắt đèn"
+            "action": "Tắt đèn",
+            "beat": {
+              "kind": "desk"
+            }
           }
         ],
         "task": {

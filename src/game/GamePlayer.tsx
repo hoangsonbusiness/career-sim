@@ -12,6 +12,8 @@ import { chooseRenderer } from "../game3d/layout";
 import type { DaySimulation, Item, Segment } from "../types/profession";
 import { advancePage, type PageAction, type PageState } from "./episode";
 
+import { gradeState, spokenLine } from "./practice/performance";
+import styles from "./practice/performance.module.css";
 import { Practice, WorkSummary, LightSwitch } from "./practice/Practice";
 import type { Prop, Results, Result } from "./practice/work";
 
@@ -101,6 +103,12 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   const pages = seg?.pages;
   const page = pages?.[cursor.page];
 
+  const beat = mode === "scene" ? page?.beat : undefined;
+  const speaking = !page?.work && !!beat && ["speak","ask","answer","phone"].includes(beat.kind);
+  const [elapsed, setElapsed] = useState(0);
+  const grade = gradeState(elapsed);
+  const grading = beat?.kind === "grade" && !grade.done;
+
   const lightSwitch = !!results.schedule && !!pages && cursor.page === pages.length - 1 &&
     story.index === story.total - 1;
   const preview = useCallback((prop: Prop | null, word?: string) => {
@@ -108,13 +116,48 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   }, [results]);
 
   useEffect(() => {
-    if (page?.work) return;
+    if (page?.work || beat?.kind === "grade") return;
     if (mode === "scene" && results.call && !results.schedule && pages?.some(p=>p.work?.kind === "call")) {
       preview("phone");
     } else if (mode === "scene" || mode === "walk") {
       preview(null);
     }
-  }, [mode, page, pages, results, preview]);
+  }, [mode, page, pages, results, preview, beat]);
+
+  useEffect(() => {
+    const handle = game.current;
+    if (!beat || !handle?.setBeat) return;
+    const draw = (ms: number) => handle.setBeat?.(beat, ms, results.annotate ?? "");
+    draw(0);
+    if (beat.kind !== "grade") return () => handle.setBeat?.(null,0,"");
+
+    // Dùng cùng đồng hồ cho nét bút và nút tiếp. Tab ẩn không tiêu mất lượt chấm.
+    let start = performance.now(), accumulated = 0, raf = 0;
+    const tick = () => {
+      const value = accumulated + performance.now() - start;
+      draw(value);
+      setElapsed(value);
+      if (!gradeState(value).done) raf = requestAnimationFrame(tick);
+    };
+    const visibility = () => {
+      if (document.hidden) {
+        accumulated += performance.now() - start;
+        cancelAnimationFrame(raf);
+      } else {
+        start = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    if (!document.hidden) raf = requestAnimationFrame(tick);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", visibility);
+      handle.setBeat?.(null,0,"");
+      handle.setWork?.(null);
+      setElapsed(0);
+    };
+  }, [beat, results.annotate]);
 
   const enterSegment = useCallback(async (s: StoryState) => {
     const segment = sim.segments[s.index];
@@ -177,6 +220,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
 
   /** R-7, R-10 */
   const next = useCallback(async (action: PageAction = "next") => {
+    if (grading) return;
     if (storyRef.current.mode === "scene" && pages) {
       const move = advancePage(pages, cursor, action);
       if (move) {
@@ -188,7 +232,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
     const s = dispatch("continue");
     game.current?.focusOn(null);
     if (s.mode === "walk") await enterSegment(s);
-  }, [cursor, dispatch, enterSegment, pages]);
+  }, [cursor, dispatch, enterSegment, pages, grading]);
 
   useEffect(() => {
     if (mode !== "walk" || imeOn) return;
@@ -206,7 +250,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
 
   // R-7: phím Space/Enter/E cũng là "Tiếp tục" khi đang xem cảnh.
   useEffect(() => {
-    if (mode !== "scene" || page?.choices || page?.work || lightSwitch) return;
+    if (mode !== "scene" || grading || page?.choices || page?.work || lightSwitch) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.defaultPrevented || e.target instanceof Element && e.target.closest("a,summary,button")) return;
       if (e.key === " " || e.key === "Enter" || e.key.toLowerCase() === "e") { e.preventDefault(); void next(); }
@@ -214,7 +258,7 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
     // Bỏ qua phím vừa dùng để tương tác mở cảnh.
     const t = setTimeout(() => window.addEventListener("keydown", onKey), 200);
     return () => { clearTimeout(t); window.removeEventListener("keydown", onKey); };
-  }, [mode, next, page, lightSwitch]);
+  }, [mode, next, page, lightSwitch, grading]);
 
   const question = results.revise;
   const revisedSheet = pages?.some(p => p.work?.kind === "revise");
@@ -222,8 +266,18 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
   const questions = sim.reflection_questions ?? [];
   const wide = renderer === "three";
   const place = wide && world3d && ws && seg ? world3d.maps[ws.map] : null;
-  const anchor = useAnchor(game.current, ws?.npc ?? null, mode === "scene" && !page && !wide);
+  const anchor = useAnchor(game.current, speaking ? beat?.npc ?? null : ws?.npc ?? null,
+    speaking || (mode === "scene" && !page && !wide));
   const conf = seg?.basis.confidence ? CONFIDENCE[seg.basis.confidence] : null;
+
+  const links = seg && <>
+    {conf && <span className={`rounded px-1.5 text-xs ${conf.cls}`}>{conf.label}</span>}
+    {(citations[seg.id] ?? []).map((c) => <span key={c.id} className="min-w-0 text-slate-900"><Citation c={c} /></span>)}
+  </>;
+  const source = seg && beat && <>
+    <p className="text-sm">{seg.basis.text}</p>
+    <div className="flex flex-wrap items-center gap-2">{links}</div>
+  </>;
 
   return (
     <div data-renderer={renderer ?? "intro"} data-mode={mode}
@@ -296,20 +350,32 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
       {/* Cảnh (R-4, R-5, R-6) */}
       {mode === "scene" && seg && (
         <>
+          {speaking && page && <div className={styles.bubble} key={cursor.page}
+            style={{"--x":anchor ? anchor.x+"px" : "50%", "--y":anchor ? anchor.y+"px" : "38%"} as React.CSSProperties}
+            aria-live="polite" data-speaker={beat?.npc ?? "player"}>
+            <strong>{page.speaker}</strong>
+            <p>{spokenLine(page,question,cursor.choice)}</p>
+          </div>}
           {!page && !wide && <div
             className="pointer-events-none absolute z-10 w-[min(22rem,80%)] -translate-x-1/2 -translate-y-full"
             style={anchor ? { left: anchor.x, top: anchor.y - 8 } : { left: "50%", top: "40%" }}
           >
             <div className={`${frame} px-3 py-2 text-sm`}>{seg.narrative}</div>
           </div>}
-          <div className="game-panel absolute inset-x-2 bottom-2 z-20 flex max-h-[calc(100%-3rem)] justify-center">
+          <div data-beat={beat?.kind} className="game-panel absolute inset-x-2 bottom-2 z-20 flex max-h-[calc(100%-3rem)] justify-center">
             <div key={cursor.page} className={`${frame} w-full max-w-xl space-y-2 overflow-y-auto p-3`}>
               {wide && !page && <section className="space-y-2 border-b border-[var(--hud-border)] pb-3">
                 <p className="text-sm font-bold text-[var(--hud-accent)]">{seg.title}</p>
                 <p>{seg.narrative}</p>
               </section>}
               {page?.work && <Practice page={page} work={page.work} results={results} preview={preview} onDone={finishWork} />}
-              {page && !page.work && <section aria-live="polite" className="space-y-2 border-b border-[var(--hud-border)] pb-3">
+              {beat?.kind === "grade" && <div className={styles.grading}>
+                <div><strong>{grading ? "Đang chấm bài của Linh" : "Đã ghi lời phê"}</strong>
+                  <span>{grade.remaining} giây</span></div>
+                <progress value={grade.fraction} max={1} aria-label="Tiến độ chấm bài" />
+                <blockquote>{results.annotate}</blockquote>
+              </div>}
+              {page && !page.work && !speaking && beat?.kind !== "grade" && <section aria-live="polite" className="space-y-2 border-b border-[var(--hud-border)] pb-3">
                 <p className="text-sm font-bold text-[var(--hud-accent)]">{page.speaker ?? seg.title}</p>
                 {(page.paper || page.crossed) && (
                   <blockquote className="rounded-sm border-l-4 border-amber-600 bg-amber-50 px-4 py-2 text-base whitespace-pre-line text-slate-900">
@@ -330,13 +396,24 @@ export function GamePlayer({ professionId, name, sim, world, world3d = null, cre
                   </button>
                 ))}
               </section>}
-              <p className="text-xs font-bold uppercase tracking-wide hud-muted">Ngoài đời thật · {seg.title}</p>
-              <p className="text-sm">{seg.basis.text}</p>
-              <div className="flex flex-wrap items-center gap-2">
-                {conf && <span className={`rounded px-1.5 text-xs ${conf.cls}`}>{conf.label}</span>}
-                {(citations[seg.id] ?? []).map((c) => <span key={c.id} className="min-w-0 text-slate-900"><Citation c={c} /></span>)}
-                {lightSwitch && <LightSwitch onOff={() => { preview("off"); void next(); }} />}
-                {!lightSwitch && !page?.work && !page?.choices && <button className={`${primary} ml-auto`} onClick={() => void next()}>{page?.action ?? "Tiếp tục"}</button>}
+              <div className={beat ? styles.actions : "contents"}>
+                {beat ? (
+                  <details className={styles.source}>
+                    <summary className="text-xs font-bold uppercase tracking-wide hud-muted">Ngoài đời thật · {seg.title}</summary>
+                    {source}
+                  </details>
+                ) : <>
+                  <p className="text-xs font-bold uppercase tracking-wide hud-muted">Ngoài đời thật · {seg.title}</p>
+                  <p className="text-sm">{seg.basis.text}</p>
+                </>}
+                <div className={beat ? "contents" : "flex flex-wrap items-center gap-2"}>
+                  {!beat && links}
+                  {lightSwitch && <LightSwitch onOff={() => { preview("off"); void next(); }} />}
+                  {!lightSwitch && !page?.work && !page?.choices &&
+                    <button disabled={grading} className={`${primary} ml-auto`} onClick={() => void next()}>
+                      {page?.action ?? "Tiếp tục"}
+                    </button>}
+                </div>
               </div>
             </div>
           </div>

@@ -4,7 +4,7 @@
 
 | Spec | Ver | Trạng thái | Duyệt | Features | AC có test |
 |---|---|---|---|---|---|
-| [SPEC-001](SPEC-001-content-validation.md) Kiểm tra tự động nội dung nghề (schema + luật trích nguồn) | 3 | implemented | ✓ agent 2026-12-18 | [F2, F5] | 17/17 |
+| [SPEC-001](SPEC-001-content-validation.md) Kiểm tra tự động nội dung nghề (schema + luật trích nguồn) | 4 | implemented | ✓ agent 2026-12-19 | [F2, F5] | 18/18 |
 | [SPEC-002](SPEC-002-day-simulation-engine.md) Engine mô phỏng "một ngày làm việc" (lõi logic, không gồm render) | 2 | implemented | ✓ Son 2026-11-02 | [F3, F7] | 17/17 |
 | [SPEC-003](SPEC-003-app-shell.md) Khung app — Next.js static export, nạp nội dung nghề, sinh type từ schema | 1 | implemented | ✓ Son 2026-11-02 | [F1, F2, F3] | 16/16 |
 | [SPEC-004](SPEC-004-profession-profile.md) Trang hồ sơ nghề và trích dẫn nguồn | 1 | implemented | ✓ Son 2026-11-02 | [F2, F5] | 13/13 |
@@ -17,7 +17,7 @@
 | [SPEC-011](SPEC-011-ke-toan.md) Gói nghề Kế toán (nội dung + bản đồ văn phòng doanh nghiệp) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-012](SPEC-012-ky-su-xay-dung.md) Gói nghề Kỹ sư xây dựng (nội dung + bản đồ công trường) | 2 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 8/8 |
 | [SPEC-013](SPEC-013-nhan-vien-marketing.md) Gói nghề Nhân viên Marketing (nội dung + bản đồ agency) | 1 | implemented | ✓ Son 2026-11-03 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-014](SPEC-014-story-mode.md) Kể chuyện và nhập vai có lựa chọn, không chấm điểm | 6 | implemented | ✓ agent 2026-12-18 | [F3] | 14/14 |
+| [SPEC-014](SPEC-014-story-mode.md) Kể chuyện và nhập vai có lựa chọn, không chấm điểm | 7 | implemented | ✓ agent 2026-12-19 | [F3] | 14/14 |
 | [SPEC-015](SPEC-015-duoc-si.md) Gói nghề Dược sĩ nhà thuốc (nội dung + bản đồ nhà thuốc) | 3 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-016](SPEC-016-luat-su.md) Gói nghề Luật sư (nội dung + bản đồ văn phòng luật) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-017](SPEC-017-thiet-ke-do-hoa.md) Gói nghề Nhà thiết kế đồ họa (nội dung + bản đồ studio) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
@@ -34,7 +34,7 @@
 | [SPEC-028](SPEC-028-nhan-vien-logistics.md) Gói nghề Nhân viên logistics (nội dung + bản đồ văn phòng và kho vận) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-029](SPEC-029-chuyen-vien-phan-tich-du-lieu.md) Gói nghề Chuyên viên phân tích dữ liệu (nội dung + bản đồ văn phòng công ty thương mại điện tử) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
 | [SPEC-030](SPEC-030-chien-si-chua-chay.md) Gói nghề Chiến sĩ chữa cháy và cứu nạn, cứu hộ (nội dung + bản đồ đội chữa cháy và cứu nạn, cứu hộ) | 1 | implemented | ✓ Son 2026-11-04 | [F2, F3, F4, F5] | 7/7 |
-| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề | 11 | implemented | ✓ agent 2026-12-18 | [F3] | 38/38 |
+| [SPEC-031](SPEC-031-world-3d.md) Thế giới 3D sau vai theo mẫu 11A2 cho mọi nghề | 12 | implemented | ✓ agent 2026-12-19 | [F3] | 38/38 |
 | [SPEC-032](SPEC-032-bo-khoa-test.md) Bỏ cơ chế khóa test — quy trình SDD còn cổng hash và phạm vi sở hữu | 2 | implemented | ✓ agent 2026-12-17 | [F1, F2, F3] | 12/12 |
 | [SPEC-033](SPEC-033-bo-cong-nguoi-duyet.md) Bỏ mọi cổng chờ người duyệt — agent tự duyệt spec, tự kiểm nội dung, tự merge | 1 | implemented | ✓ agent 2026-11-08 | [F1, F2, F3] | 14/14 |
 | [SPEC-034](SPEC-034-instancing-3d.md) Gom vật dụng theo mét bằng InstancedMesh | 4 | implemented | ✓ agent 2026-12-18 | [F3] | 7/7 |
@@ -42,6 +42,7 @@
 | [SPEC-036](SPEC-036-pilot-model-blender.md) Nội thất Blender theo tỷ lệ người thật, nén gltfpack | 5 | implemented | ✓ agent 2026-12-18 | [F3] | 9/9 |
 | [SPEC-037](SPEC-037-nut-nhiem-vu-di-tu-dong.md) Bấm nhiệm vụ để đi tới sự kiện trong cả 2D và 3D | 2 | implemented | ✓ agent 2026-12-18 | [F3] | 6/6 |
 | [SPEC-038](SPEC-038-thao-tac-trong-canh.md) Thực hành trên đạo cụ trong kịch bản, thử với Giáo viên THPT | 1 | implemented | ✓ agent 2026-12-18 | [F3] | 4/4 |
+| [SPEC-039](SPEC-039-dien-xuat.md) Nhân vật hành động tại chỗ và đối thoại trong cảnh nghề | 1 | implemented | ✓ agent 2026-12-19 | [F3] | 5/5 |
 
 ## SPEC-001 — Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
 
@@ -64,6 +65,7 @@
 | AC-001-15 | tests/spec-001/episode.test.mjs — "AC-001-15 schema trang có cặp lựa chọn, hệ quả và lời kể" |
 | AC-001-16 | tests/spec-001/episode.test.mjs — "AC-001-16 không nhận tập thiếu nguồn, thiếu trang hay lựa ch" |
 | AC-001-17 | tests/spec-001/work.test.mjs — "AC-001-17 kiểm định đạo cụ và lời phê đi cùng lựa chọn" |
+| AC-001-18 | tests/spec-001/beat.test.mjs — "AC-001-18 kiểm tra chỉ dẫn diễn xuất và thứ tự chấm" |
 
 ## SPEC-002 — Engine mô phỏng "một ngày làm việc" (lõi logic, không gồm render)
 
@@ -608,3 +610,13 @@
 | AC-038-02 | tests/spec-038/practice.test.mjs — "AC-038-02 bảy cảnh làm việc và hai lời phê của cô Minh" |
 | AC-038-03 | tests/spec-038/practice.test.mjs — "AC-038-03 giấy, bảng và điện thoại hỗ trợ bàn phím, kéo và x" |
 | AC-038-04 | tests/spec-038/bug-012.test.mjs — "BUG-012 AC-038-04 khi nhấc máy, điện thoại ở bên tai phải củ"<br>tests/spec-038/practice.test.mjs — "AC-038-04 thao tác 3D đồng bộ bảng, đạo cụ và ánh sáng qua A" |
+
+## SPEC-039 — Nhân vật hành động tại chỗ và đối thoại trong cảnh nghề
+
+| AC | Test |
+|---|---|
+| AC-039-01 | tests/spec-039/performance.test.mjs — "AC-039-01 bảy cảnh nối vai diễn, NPC, bàn ghế và lời phê" |
+| AC-039-02 | tests/spec-039/performance.test.mjs — "AC-039-02 popup dùng câu vừa soạn, kết quả phản hồi theo nhá" |
+| AC-039-03 | tests/spec-039/performance.test.mjs — "AC-039-03 học sinh duỗi chân, đứng dậy và giơ tay theo lượt"<br>tests/spec-039/performance.test.mjs — "AC-039-03 trước và sau nhấc máy đều thấy người nghe bên cửa " |
+| AC-039-04 | tests/spec-039/performance.test.mjs — "AC-039-04 mốc mười giây, chặn đi tiếp và tạm dừng khi ẩn" |
+| AC-039-05 | tests/spec-039/performance.test.mjs — "AC-039-05 ngòi bút chạy trên mặt giấy khi ngồi" |

@@ -1,5 +1,7 @@
 // SPEC-006 — cảnh Phaser: vẽ bản đồ, nhân vật, NPC; di chuyển theo ô; tương tác. Chỉ được tải bằng import() động (R-16).
 // Mọi luật di chuyển/tương tác lấy từ grid.ts/quest.ts; file này chỉ vẽ và nhận thao tác.
+import type { Beat } from "../types/profession";
+import { gradeState } from "./practice/performance";
 import * as Phaser from "phaser";
 import { findPath, routeToTarget, step, type Dir, type Pos } from "./grid";
 import { canInteract } from "./quest";
@@ -13,6 +15,7 @@ export interface GameCallbacks {
 }
 
 export interface GameHandle {
+  setBeat?: (beat: Beat | null, elapsed: number, writing: string) => void;
   setWork?: (prop: import("./practice/work").Prop | null, question?: string, word?: string) => void;
   /** Chuyển bản đồ (mờ dần 300 ms, R-10) và đặt người chơi ở spawn. */
   showMap: (mapId: string, segmentId?: string, time?: string) => Promise<void>;
@@ -210,6 +213,35 @@ class WorldScene extends Phaser.Scene {
     return { x: (host.x - cam.worldView.x) * cam.zoom, y: (host.y - T / 2 - cam.worldView.y) * cam.zoom };
   }
 
+  private active: Phaser.GameObjects.Container | undefined;
+  private pen?: Phaser.GameObjects.Graphics;
+
+  setBeat(beat: Beat | null, elapsed: number) {
+    if (this.active) {
+      this.tweens.killTweensOf(this.active);
+      this.active.setScale(1);
+    }
+    this.pen?.clear();
+    this.active = undefined;
+    if (!beat) return;
+    const actor = beat.npc ? this.npcObjs.get(beat.npc) : this.player;
+    if (!actor) return;
+    this.active = actor;
+    const grade = beat.kind === "grade";
+    const scaleY = grade || beat.kind === "desk" ? .78 : beat.kind === "answer" ? 1.35 : 1;
+    if (grade || this.reduced) actor.setScale(1,scaleY);
+    else this.tweens.add({targets:actor, scaleY, duration:350, ease:"Sine.easeInOut"});
+    if (grade) {
+      const pen = this.pen ??= this.add.graphics().setDepth(101);
+      const t = gradeState(elapsed).fraction;
+      const x = actor.x+4, y = actor.y+1;
+      pen.fillStyle(0xfff7e5).fillRect(x,y,12,9);
+      pen.fillStyle(0xb12330).fillRect(x+1,y+4,10*t,1);
+      const tip = this.reduced ? x+5 : x+1+10*t;
+      pen.lineStyle(1.6,0xbd242e).lineBetween(tip,y+4,tip+4,y-3);
+    }
+  }
+
   blocked(): Pos[] {
     return this.world.npcs.filter((n) => n.map === this.map.id).map((n) => ({ x: n.x, y: n.y }));
   }
@@ -317,6 +349,7 @@ export function mountGame(parent: HTMLElement, world: WorldData, cb: GameCallbac
       s.build(mapId);
       s.cameras.main.fadeIn(300);
     },
+    setBeat: (beat, elapsed) => scene?.setBeat(beat, elapsed),
     setTarget: (t) => { void ready.then((s) => s.setTarget(t)); },
     setWalkEnabled: (on) => { void ready.then((s) => { s.walkEnabled = on; if (!on) { s.route = []; s.autoInteract = null; s.keys.clear(); } }); },
     emote: (id, e) => { void ready.then((s) => s.emote(id, e)); },

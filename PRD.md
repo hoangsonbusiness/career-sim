@@ -57,6 +57,8 @@ Dùng chung schema, nhưng có thể bỏ trống `day_simulation`. Giao diện 
 
 Anh Son duyệt [hướng nhập vai theo kịch bản](specs/adr/ADR-012-nhap-vai-theo-kich-ban.md) ngày 17/12/2026. Người chơi đi đến điểm làm việc hoặc bấm dòng nhiệm vụ để tự đi. Trong tập [Câu em gạch đi](specs/research/2026-12-17-kich-ban-nghe/giao-vien.md), người chơi vào vai cô Minh, chọn lời phê cho Linh rồi thấy hệ quả qua cuộc gọi và việc chuẩn bị buổi tối. Không có đáp án đúng sai hay chấm điểm. Mỗi cảnh có thẻ nguồn. Các nghề chưa có kịch bản tiếp tục kể tuyến tính theo [SPEC-014](specs/SPEC-014-story-mode.md).
 
+Ngày 19/12/2026, [SPEC-039](specs/SPEC-039-dien-xuat.md) bổ sung [diễn xuất trong ngày của cô Minh](specs/research/2026-12-19-dien-xuat/README.md). Cô giảng và hỏi theo phiếu người chơi soạn. Học sinh đứng lên đối đáp, lời thoại hiện cạnh người nói. Sau khi chọn lời phê, người chơi xem cô ngồi chấm bài trong mười giây.
+
 ### 6.2 Hướng 3D đã duyệt ngày 17/12/2026
 
 Anh Son chọn [mẫu lớp 11A2](specs/research/2026-12-17-lop-11a2/README.md) làm chuẩn hình ảnh cho các cảnh 3D. Theo [ADR-011](specs/adr/ADR-011-chuan-3d-11a2.md), dùng tỷ lệ cơ thể tự nhiên, góc nhìn thứ ba sau vai, bước đi liên tục và chất liệu, ánh sáng sát môi trường nghề ở Việt Nam.

@@ -93,7 +93,15 @@ for (const file of files) {
         invalid(`${s.id} thiếu trang`);
         continue;
       }
-      for (const page of s.pages) {
+      for (const [index, page] of s.pages.entries()) {
+        if (page?.beat) {
+          const {kind, npc} = page.beat;
+          if (kind === "answer" && !npc) invalid(s.id + " thiếu người trả lời");
+          if (["speak", "ask", "answer", "phone"].includes(kind) && !page.speaker)
+            invalid(s.id + " thiếu tên người nói");
+          if (kind === "grade" && s.pages[index - 1]?.work?.kind !== "annotate")
+            invalid(s.id + " cần chọn lời phê ngay trước khi chấm");
+        }
         if (page?.work) {
           const {kind, items} = page.work;
           if (kind === "annotate" ? !page.choices || JSON.stringify(items) !== JSON.stringify(page.choices) : page.choices) {

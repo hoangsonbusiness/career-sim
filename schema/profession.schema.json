@@ -160,11 +160,19 @@
         "items": { "$ref": "#/$defs/Pair" }
       }
     },
+    "Beat": {
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["speak", "ask", "answer", "phone", "desk", "grade", "board", "work", "read"] },
+        "npc": { "$ref": "#/$defs/Line" }
+      }
+    },
     "Page": {
       "type": "object", "additionalProperties": false,
       "required": ["text"],
       "properties": {
         "text": { "$ref": "#/$defs/Line" },
+        "beat": { "$ref": "#/$defs/Beat" },
         "speaker": { "$ref": "#/$defs/Line" },
         "paper": { "$ref": "#/$defs/Line" },
         "crossed": { "$ref": "#/$defs/Line" },

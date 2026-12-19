@@ -1,6 +1,7 @@
 // SPEC-031 v8 — khung MakeHuman 56 khớp của mẫu 11A2.
 import * as T from "three";
 import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
+import { bodyPose, writePose } from "./performancePose";
 import { poseTool } from "./poseTool";
 import type { Prop } from "../game/practice/work";
 import type { Model } from "./types";
@@ -147,6 +148,8 @@ export class Person {
   private prop: Prop | null = null;
   private tools = new Map<Prop, T.Mesh>();
 
+  isCalling() { return this.prop === "phone"; }
+
   hold(prop: Prop | null) {
     if (this.prop === prop) return;
     this.prop = prop;
@@ -187,30 +190,17 @@ export class Person {
   }
 
   // Cánh tay, chân và vai cùng pha theo quãng đường thực đi, kể cả khi trượt dọc tường.
-  pose(meters:number, speed:number, seconds:number) {
+  seat = 0;
+  pose(meters:number, speed:number, seconds:number, seat=Number(this.seated), speak=0, writing?:number) {
+    this.seat=seat;
     const phase=stridePhase(meters)*Math.PI*2;
-    const {sin,cos}=Math;
-    const b=this.bones, root=b[0], sit=this.seated;
-    const stride=sin(phase)*speed,breathe=sin(seconds*1.9);
-    root.position.copy(this.rest);
-    root.position.y=sit?.55/this.root.scale.y:this.rest.y+.017*speed*cos(phase*2)+.001*breathe;
-    root.position.x+=.024*stride+(sit?0:.016*(1-speed));
-    root.rotation.z=sit?0:-.016*(1-speed);
-    root.rotation.y=-.082*stride;
-    b[3].rotation.set((sit?.087:-.029)+.006*breathe,.178*stride,.018*stride);
-    b[44].rotation.set(.018+.02*sin(.64*seconds),-.11*stride+.081*sin(.68*seconds),0);
-    for(const s of [1,-1]){
-      const j=s===1?5:24,k=s===1?48:52;
-      const swing=stride*s, fold=Math.max(0,s*cos(phase))**2*speed;
-      b[j].rotation.set(sit?-.44:.31*swing+.073+.034*s,.04*s,(-.535+.016*breathe)*s);
-      b[j+1].rotation.set(sit?-.32:.42-.1*swing,.05*s,.001*s);
-      b[j+2].rotation.set(.01,.02*s,.08*s);
-      b[k].rotation.set(sit?-1.47:-.386*swing-.21*fold-.042,0,-.117*s);
-      b[k+1].rotation.set(sit?1.56:.076+.77*fold,0,.009*s);
-      b[k+2].rotation.set(sit?-.08:.31*swing-.33*fold-.025,0,.038*s);
-    }
-    if (this.prop && this.prop !== "off") {
-      poseTool(b, this.prop, this.tools.get(this.prop)!, seconds);
+    bodyPose(this.bones,this.rest,this.root.scale.y,seat,speak,phase,speed,seconds);
+    if (writing !== undefined && this.prop === "pen") {
+      writePose(this.bones,this.root,this.tools.get("pen")!,writing);
+    } else if (this.prop && this.prop !== "off") {
+      poseTool(this.bones, this.prop, this.tools.get(this.prop)!, seconds);
+    } else if (seat && !this.seated) {
+      this.bones[44].rotation.x = .32 * seat;
     }
   }
 }

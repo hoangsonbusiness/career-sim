@@ -1,15 +1,15 @@
 ---
 id: SPEC-001
 title: Kiểm tra tự động nội dung nghề (schema + luật trích nguồn)
-version: 3
+version: 4
 status: implemented
 features: [F2, F5]
 owns: [scripts/validate.mjs, schema/profession.schema.json]
 owner: anh Son
 created: 2026-11-02
-approved_hash: f1dace665c0a0436
+approved_hash: 410b8e2eb3260367
 approved_by: agent
-approved_at: 2026-12-18
+approved_at: 2026-12-19
 ---
 
 # SPEC-001 — Kiểm tra tự động nội dung nghề
@@ -35,6 +35,8 @@ App hướng nghiệp chỉ có giá trị khi dữ kiện đúng. Agent AI có 
 
 - R-9. Page được thêm work không bắt buộc theo ADR-014. Nếu có, work PHẢI là đối tượng đóng gồm đúng kind thuộc revise, file, underline, compose, annotate, call, schedule, title theo Line và items theo Pair. Để tránh nhánh lệch, annotate PHẢI đi cùng choices và hai items PHẢI trùng choices theo thứ tự. Các loại khác KHÔNG ĐƯỢC đi cùng choices. Sai cấu trúc báo schema, sai quan hệ báo INVALID_EPISODE.
 
+- R-10. Page được thêm beat theo ADR-016. Beat PHẢI là đối tượng đóng có kind thuộc speak, ask, answer, phone, desk, grade, board, work hoặc read, npc không bắt buộc theo Line. Sai hình dạng báo schema. answer thiếu npc, trang speak, ask, answer, phone thiếu speaker hoặc grade không liền sau annotate trong cùng cảnh PHẢI báo INVALID_EPISODE để tránh mất người nói hoặc bỏ qua lựa chọn.
+
 ## 4. Tiêu chí chấp nhận
 
 | ID | Given | When | Then |
@@ -56,6 +58,7 @@ App hướng nghiệp chỉ có giá trị khi dữ kiện đúng. Agent AI có 
 | AC-001-15 | Bản sao hồ sơ có tập theo R-6..8 | Chạy CLI rồi thử cặp thiếu, trùng, chữ trắng, thêm effect | Mẫu đạt exit 0, từng biến thể exit 1 có schema |
 | AC-001-16 | Tập thiếu trang, thiếu tên, thiếu nguồn, thiếu hay lặp lựa chọn, sai thứ tự hoặc thiếu hệ quả, action cạnh choices | Chạy từng ca | Exit 1 có INVALID_EPISODE |
 | AC-001-17 | Trang có work | Thử kind sai, thiếu title, cặp sai và lựa chọn lệch | Mẫu hợp lệ exit 0, lỗi exit 1 theo R-9 |
+| AC-001-18 | Trang có beat | Kiểm hình dạng và thứ tự | Mẫu đạt, lỗi trả exit 1 theo R-10 |
 
 ## 5. Ghi chú kiểm thử
 Integration test: tạo bản sao file mẫu, làm hỏng đúng một chỗ theo từng AC, ghi ra thư mục tạm, chạy CLI, kiểm tra exit code + nội dung stderr. File: `tests/spec-001/validate.test.mjs`.
@@ -72,3 +75,4 @@ Không có.
 | 1 | 2026-11-02 | Sửa: luật "số liệu chỉ dựa trên testimony" báo nhầm khi `source_ids` rỗng | Phát hiện khi test thủ công (nay được AC-001-04 bao phủ) |
 | 2 | 2026-12-17 | Kiểm tra dữ liệu tập và quan hệ lựa chọn với hệ quả | ADR-012 |
 | 3 | 2026-12-18 | Thêm thao tác tự chọn theo trang của SPEC-038 | ADR-014 |
+| 4 | 2026-12-19 | Hỗ trợ diễn xuất theo SPEC-039 | ADR-016 |
